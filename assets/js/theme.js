@@ -1,4 +1,3 @@
-
 function preload_images( images, complete_callback ) {
     var id = '_img_loading_'+( new Date().getTime() );
     jQuery( 'body').append( '<div id="'+id+'"></div>' );
@@ -725,4 +724,12 @@ jQuery(document).ready(function ( $ ) {
         } );
     }
 
+});
+
+var $doc = jQuery('html, body');
+$('a').click(function() {
+    $doc.animate({
+        scrollTop: $( $.attr(this, 'href') ).offset().top
+    }, 500);
+    return false;
 });
