@@ -154,16 +154,57 @@
 			]
 		}
 	},
+	"customTemplates": [
+		{
+			"name": "template-blocks",
+			"title": "Blocks",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "template-fullwidth",
+			"title": "Full Width",
+			"postTypes": [
+				"page"
+			]
+		},
+		{
+			"name": "template-withsidebar",
+			"title": "With Sidebar",
+			"postTypes": [
+				"page",
+				"post"
+			]
+		}
+	],
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Footer",
+			"area": "footer"
+		},
+		{
+			"name": "sidebar",
+			"title": "Sidebar",
+			"area": "uncategorized"
+		}
+	],
 	"styles": {
 		"color": {
-			"background": "var(--wp--preset--color--white)",
-			"text": "#3b484d"
+			"background": "var(--page, var(--wp--preset--color--white))",
+			"text": "var(--text, #3b484d)"
 		},
 		"spacing": {
 			"blockGap": "1.5rem",
 			"padding": {
-				"top": "0",
-				"bottom": "0",
+				"top": "0px",
+				"bottom": "0px",
 				"left": "clamp(1rem, 4vw, 2rem)",
 				"right": "clamp(1rem, 4vw, 2rem)"
 			}
@@ -207,7 +248,7 @@
 			},
 			"heading": {
 				"color": {
-					"text": "var(--wp--preset--color--dark)"
+					"text": "var(--heading, var(--wp--preset--color--dark))"
 				},
 				"typography": {
 					"fontFamily": "var(--wp--preset--font-family--title)",
@@ -248,14 +289,14 @@
 			},
 			"link": {
 				"color": {
-					"text": "var(--wp--preset--color--primary)"
+					"text": "var(--primary-text, var(--wp--preset--color--primary))"
 				},
 				"typography": {
 					"textDecoration": "underline"
 				},
 				":hover": {
 					"color": {
-						"text": "var(--wp--preset--color--secondary)"
+						"text": "var(--heading, var(--wp--preset--color--secondary))"
 					}
 				}
 			}

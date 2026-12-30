@@ -6,7 +6,7 @@
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	// Say that the link opens in a new tab.
-	document.querySelectorAll( '#page a[target="_blank"]' ).forEach( function ( link ) {
+	document.querySelectorAll( '#page a[target="_blank"], .wp-site-blocks a[target="_blank"]' ).forEach( function ( link ) {
 		var name = link.getAttribute( 'aria-label' ), hint;
 		if ( ! texts.new_tab || /nov[ao]|nueva|new (tab|window)/i.test( name || link.textContent ) ) {
 			return;
@@ -98,10 +98,13 @@
 			set( false );
 		}
 	}
-	// After the ready functions of the theme, that create the sliders.
-	$( function () {
-		window.setTimeout( start );
-	} );
+	// After the ready functions of the theme, that create the sliders. The block
+	// templates do not have them, nor jQuery.
+	if ( $ ) {
+		$( function () {
+			window.setTimeout( start );
+		} );
+	}
 	function start() {
 		document.querySelectorAll( '.hero-slideshow-wrapper, .gallery-slider, .gallery-carousel' ).forEach( motion );
 		// The arrows of the sliders are not buttons.
@@ -114,4 +117,4 @@
 			}
 		} );
 	}
-}( jQuery ) );
+}( window.jQuery ) );

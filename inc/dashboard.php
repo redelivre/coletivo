@@ -119,6 +119,7 @@ function coletivo_theme_info_page() {
                                 <a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>" class="button button-primary"><?php esc_html_e('Start Customize', 'coletivo'); ?></a>
                             </p>
                         </div>
+                        <?php coletivo_block_mode_box(); ?>
                         <?php coletivo_block_pages_box(); ?>
                         <?php coletivo_elementor_box(); ?>
                         <div class="theme_link">

@@ -107,7 +107,7 @@ function coletivo_dark_mode_scripts() {
 	}
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	$primary = coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' );
-	$after   = wp_style_is( 'coletivo-variations' ) ? 'coletivo-variations' : 'coletivo-modern';
+	$after   = wp_style_is( 'coletivo-variations' ) ? 'coletivo-variations' : ( coletivo_is_block_template() ? 'coletivo-block-theme' : 'coletivo-modern' );
 	wp_enqueue_style( 'coletivo-dark', get_template_directory_uri() . '/assets/css/modern-dark.css', array( $after ), $version );
 	wp_add_inline_style( 'coletivo-dark', sprintf(
 		':root{--dark-page:%s;--dark-primary-text:%s;--light-primary-text:%s}',

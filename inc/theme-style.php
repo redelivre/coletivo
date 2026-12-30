@@ -63,6 +63,24 @@ function coletivo_get_readable_color( $hex, $contrast = 4.5 ) {
  * @return string
  */
 function coletivo_get_color_mod( $name, $default ) {
+	// In the block mode these colors are the ones of the Site Editor.
+	if ( in_array( $name, array( 'coletivo_primary_color', 'coletivo_secondary_color' ), true ) && did_action( 'init' ) && coletivo_is_block_mode() ) {
+		$color = coletivo_get_palette_color( str_replace( array( 'coletivo_', '_color' ), '', $name ) );
+		return $color ? $color : $default;
+	}
+	return coletivo_get_customizer_color( $name, $default );
+}
+
+/**
+ * Get a color chosen in the Customizer.
+ *
+ * @since 3.0
+ *
+ * @param string $name
+ * @param string $default
+ * @return string
+ */
+function coletivo_get_customizer_color( $name, $default ) {
 	$color = sanitize_hex_color( '#' . ltrim( (string) get_theme_mod( $name ), '#' ) );
 	if ( ! $color ) {
 		return $default;
@@ -104,8 +122,20 @@ function coletivo_get_light_color() {
 	if ( ! coletivo_is_modern_style() ) {
 		return '#f8f9f9';
 	}
+	return coletivo_get_tint( coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' ) );
+}
+
+/**
+ * Get a very light tint of a color, the same of the variable --tint.
+ *
+ * @since 3.0
+ *
+ * @param string $hex Color with 6 digits, with "#".
+ * @return string
+ */
+function coletivo_get_tint( $hex ) {
 	$light = '#';
-	foreach ( str_split( ltrim( coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' ), '#' ), 2 ) as $channel ) {
+	foreach ( str_split( ltrim( $hex, '#' ), 2 ) as $channel ) {
 		$light .= sprintf( '%02x', (int) round( hexdec( $channel ) * 0.07 + 255 * 0.93 ) );
 	}
 	return $light;
@@ -120,7 +150,7 @@ function coletivo_get_modern_variables() {
 	if ( coletivo_is_block_mode() ) {
 		// The colors and the fonts are chosen in the Site Editor.
 		return ':root{--primary:var(--wp--preset--color--primary);--on-primary:var(--wp--preset--color--white);--primary-text:var(--wp--preset--color--primary);'
-			. '--secondary:var(--wp--preset--color--secondary);--on-secondary:var(--wp--preset--color--white);'
+			. '--secondary:var(--wp--preset--color--secondary);--on-secondary:var(--wp--preset--color--white);--heading:var(--wp--preset--color--dark);'
 			. '--font-title:var(--wp--preset--font-family--title);--font-text:var(--wp--preset--font-family--text);}';
 	}
 	$primary   = coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' );

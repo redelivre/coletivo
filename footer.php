@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-    <?php if ( ! coletivo_builder_location( 'footer' ) ) : ?>
+    <?php if ( ! coletivo_builder_location( 'footer' ) && ! coletivo_block_part( 'footer' ) ) : ?>
     <footer id="colophon" class="site-footer" role="contentinfo">
         <?php coletivo_footer_widgets(); ?>
         <?php $coletivo_btt_disable = get_theme_mod( 'coletivo_btt_disable' ); ?>

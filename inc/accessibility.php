@@ -87,7 +87,7 @@ add_filter( 'body_class', 'coletivo_accessibility_body_class' );
  * @return bool
  */
 function coletivo_site_title_is_heading() {
-	return is_front_page() && ! is_home() && ! get_theme_mod( 'coletivo_hide_sitetitle', 0 );
+	return ! coletivo_is_block_mode() && is_front_page() && ! is_home() && ! get_theme_mod( 'coletivo_hide_sitetitle', 0 );
 }
 
 /**

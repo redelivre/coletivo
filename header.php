@@ -13,6 +13,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// In the block mode the header and the footer are the ones of the Site Editor.
+coletivo_block_part( 'header', false );
+coletivo_block_part( 'footer', false );
+
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -33,7 +37,7 @@ if ( ! defined( 'ABSPATH' ) ) {
      *
      * @see coletivo_site_header
      */
-    if ( ! coletivo_builder_location( 'header' ) ) {
+    if ( ! coletivo_builder_location( 'header' ) && ! coletivo_block_part( 'header' ) ) {
         do_action( 'coletivo_site_start' );
     }
     ?>

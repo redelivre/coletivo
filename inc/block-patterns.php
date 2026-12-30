@@ -75,7 +75,7 @@ function coletivo_create_block_page( $name, $status = 'draft' ) {
 		'post_status'   => $status,
 		'post_title'    => $pages[ $name ],
 		'post_content'  => wp_slash( $content ),
-		'page_template' => 'template-blocks.php',
+		'page_template' => coletivo_is_block_mode() ? 'template-blocks' : 'template-blocks.php',
 	) );
 }
 
@@ -126,7 +126,7 @@ function coletivo_block_editor_assets() {
 	}
 	wp_enqueue_script( 'coletivo-block-editor', get_template_directory_uri() . '/assets/js/block-editor.js', array( 'wp-data', 'wp-notices', 'wp-editor', 'wp-block-editor' ), wp_get_theme( get_template() )->get( 'Version' ), true );
 	wp_localize_script( 'coletivo-block-editor', 'coletivoBlockEditor', array(
-		'template' => 'template-blocks.php',
+		'template' => coletivo_is_block_mode() ? 'template-blocks' : 'template-blocks.php',
 		'notice'   => esc_html__( 'The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel.', 'coletivo' ),
 	) );
 }

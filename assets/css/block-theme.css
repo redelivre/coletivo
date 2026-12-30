@@ -1,0 +1,244 @@
+/*
+ * Block mode: what theme.json can not do. Loaded with modern-blocks.css, that
+ * has the variables and the blocks, in the site and in the Site Editor.
+ */
+/* Page
+------------------------------*/
+/* The sections touch each other. */
+.wp-site-blocks > *, .wp-block-post-content > .alignfull, .is-root-container.is-root-container:has(> .wp-block-template-part) > * {
+	margin-block: 0;
+}
+
+main.page-content {
+	padding-bottom: var(--section-space);
+}
+
+/* Templates of the plugins, e.g. the ones of WooCommerce. */
+.wp-site-blocks > main:not(.page-content, .blocks-page) {
+	padding-block: 2rem var(--section-space);
+}
+
+main.page-content > .page-band {
+	margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+main > .wp-block-post-featured-image img {
+	max-height: 32rem;
+	object-fit: cover;
+}
+
+/* The page builders have their own widths. */
+.wp-block-post-content > :is(.elementor, .fl-builder-content, .panel-layout) {
+	max-width: var(--wp--style--global--wide-size, 1110px);
+}
+
+.blocks-page > .wp-block-post-content:has(> :is(.elementor, .fl-builder-content, .panel-layout)) {
+	padding-inline: 0;
+}
+
+.blocks-page > .wp-block-post-content > :is(.elementor, .fl-builder-content, .panel-layout) {
+	max-width: none;
+}
+
+.screen-reader-text:not(:focus) {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+}
+
+:focus-visible:not([tabindex="-1"]) {
+	outline: 3px solid var(--primary-text, currentColor);
+	outline-offset: 3px;
+}
+
+.footer-bar :focus-visible, .wp-block-cover :focus-visible, .has-secondary-background-color :focus-visible {
+	outline-color: currentColor;
+}
+
+/* Header
+------------------------------*/
+.header-bar {
+	border-bottom: 1px solid var(--line);
+}
+
+.header-bar:not(.has-background) {
+	background-color: var(--page, #fff);
+}
+
+header.wp-block-template-part:has(> .is-sticky-header) {
+	position: sticky;
+	z-index: 100;
+	top: var(--wp-admin--admin-bar--height, 0);
+}
+
+@media screen and (max-width: 600px) {
+	header.wp-block-template-part:has(> .is-sticky-header) {
+		top: 0;
+	}
+}
+
+html:has(.is-sticky-header) {
+	scroll-padding-top: 6rem;
+}
+
+.header-bar .wp-block-site-title {
+	font-family: var(--font-title);
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.15;
+}
+
+.header-bar:not(.has-text-color) :is(.wp-block-site-title, .wp-block-navigation) {
+	color: var(--heading);
+}
+
+.header-bar .wp-block-site-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.header-bar .wp-block-navigation {
+	font-size: 1rem;
+	font-weight: 500;
+}
+
+.header-bar .wp-block-buttons {
+	margin: 0;
+}
+
+.header-bar .wp-block-button__link {
+	white-space: nowrap;
+}
+
+.header-bar .wp-block-navigation:not(.has-background) :is(.wp-block-navigation__submenu-container, .wp-block-navigation__responsive-container.is-menu-open) {
+	background-color: var(--surface, #fff);
+	color: var(--heading);
+}
+
+.header-bar .wp-block-navigation .wp-block-navigation__submenu-container {
+	border: 1px solid var(--line);
+	border-radius: var(--radius-small);
+}
+
+.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close {
+	min-width: 44px;
+	min-height: 44px;
+}
+
+.wp-block-navigation__responsive-container-open svg, .wp-block-navigation__responsive-container-close svg {
+	margin: auto;
+}
+
+.scheme-toggle {
+	display: inline-grid;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: none;
+	color: var(--heading);
+	place-items: center;
+}
+
+/* The colors and the icons change in modern-dark.css, that is not loaded in the Site Editor. */
+.scheme-toggle .fa-sun {
+	display: none;
+}
+
+.header-bar .scheme-toggle {
+	position: static;
+	margin: 0;
+	transform: none;
+}
+
+.header-bar.has-text-color .scheme-toggle {
+	color: inherit;
+}
+
+@media screen and (max-width: 600px) {
+	.header-bar .wp-block-buttons, .header-bar .wp-block-site-tagline {
+		display: none;
+	}
+}
+
+/* Posts
+------------------------------*/
+:is(.wp-block-latest-posts, .wp-block-categories, .wp-block-search) + .wp-block-heading {
+	margin-top: 2.5rem;
+}
+
+.wp-block-comment-author-name {
+	color: var(--heading);
+	font-weight: 600;
+}
+
+.has-separator::before {
+	margin-right: 0.5rem;
+	content: "\00b7" / "";
+}
+
+.posts-grid .wp-block-post-title {
+	margin-top: 0.25rem;
+}
+
+.posts-grid .wp-block-post-title a:not(:hover) {
+	color: inherit;
+}
+
+.wp-block-post-excerpt__excerpt {
+	margin-block: 0.5rem;
+}
+
+.post-links {
+	padding-block: 1.5rem;
+	border-block: 1px solid var(--line);
+}
+
+.comments-list ol {
+	padding-left: 0;
+	list-style: none;
+}
+
+.comments-list ol ol {
+	padding-left: clamp(1rem, 4vw, 3rem);
+}
+
+.comments-list li {
+	margin-block: 1.5rem;
+}
+
+.comments-list li > .wp-block-group {
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.wp-block-post-comments-form :is(input:not([type="submit"], [type="checkbox"]), textarea) {
+	padding: 0.75em 1em;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-small);
+	font: inherit;
+}
+
+/* The default color of WooCommerce can not be read. */
+.woocommerce span.onsale {
+	background-color: var(--primary);
+	color: var(--on-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}
