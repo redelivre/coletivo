@@ -28,7 +28,7 @@
 
 /* Links in the texts
 ------------------------------*/
-.accessible-colors :is(.entry-content, .comment-content, .section-desc, .taxonomy-description, .textwidget) :is(p, li, dd, td, figcaption) a:not(.btn, .button, .wp-block-button__link, .wp-element-button),
+.accessible-colors :is(.entry-content, .comment-content, .section-desc, .taxonomy-description, .textwidget) :is(p, li, dd, td, figcaption) a:not(.btn, .button, .wp-block-button__link, .wp-element-button, .wp-block-post-title a, .is-style-coletivo-pills a),
 .accessible-colors :is(.site-info, .logged-in-as, #comments p, #respond p, cite, .product_meta, .contact-text, .address-content) a:not(.back-top-top, .btn) {
 	text-decoration: underline !important;
 	text-underline-offset: .15em;

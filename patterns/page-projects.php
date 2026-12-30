@@ -6,8 +6,8 @@
  * Block Types: core/post-content
  * Post Types: page
  *
- * <!-- wp:pattern {"slug":"coletivo/numbers"} /-->package coletivo
- * <!-- wp:pattern {"slug":"coletivo/numbers"} /-->since 2.2
+ * @package coletivo
+ * @since 2.2
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

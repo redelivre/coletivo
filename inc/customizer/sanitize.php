@@ -87,3 +87,15 @@ function coletivo_sanitize_html_input( $string ) {
 function coletivo_sanitize_emails( $value ) {
 	return implode( "\n", array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', (string) $value ) ) ) );
 }
+
+/**
+ * Sanitize the width of the logo.
+ *
+ * @since 3.1
+ * @param mixed $value
+ * @return int|string
+ */
+function coletivo_sanitize_logo_width( $value ) {
+	$value = absint( $value );
+	return $value ? min( 600, max( 40, $value ) ) : '';
+}

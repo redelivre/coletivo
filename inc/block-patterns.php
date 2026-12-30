@@ -35,6 +35,15 @@ function coletivo_register_block_resources() {
 		'inline_style' => '.wp-block-list.is-style-coletivo-plain{padding-left:0;margin-left:0;list-style:none}',
 	) );
 
+	foreach ( array( 'core/categories', 'core/tag-cloud', 'core/post-terms' ) as $block ) {
+		$class = '.wp-block-' . substr( $block, 5 ) . '.is-style-coletivo-pills';
+		register_block_style( $block, array(
+			'name'         => 'coletivo-pills',
+			'label'        => esc_html__( 'Pills', 'coletivo' ),
+			'inline_style' => "$class{display:flex;flex-wrap:wrap;gap:.6rem;margin-left:0;padding-left:0;list-style:none}$class li{margin:0;padding:0;list-style:none}$class a{display:inline-block;padding:.45em 1.1em;border:1px solid var(--line,#ccc);border-radius:99em;font-size:1rem!important;line-height:1.4;text-decoration:none}$class a:is(:hover,:focus){border-color:currentColor}$class .wp-block-post-terms__separator{display:none}",
+		) );
+	}
+
 	// These styles are in modern-blocks.css.
 	if ( ! coletivo_is_modern_style() ) {
 		unregister_block_pattern( 'coletivo/hero-slides' );
@@ -139,6 +148,7 @@ function coletivo_get_block_pages() {
 		'page-services' => __( 'Services', 'coletivo' ),
 		'page-projects' => __( 'Projects', 'coletivo' ),
 		'page-event'    => __( 'Event', 'coletivo' ),
+		'page-blog'     => __( 'Blog', 'coletivo' ),
 		'page-contact'  => __( 'Contact', 'coletivo' ),
 	);
 }

@@ -267,6 +267,14 @@ p:is(.has-x-large-font-size, .has-xx-large-font-size) {
 	margin-block: 0 0.5rem;
 }
 
+.wp-block-post-date + .wp-block-post-title {
+	margin-top: 0.75rem;
+}
+
+.wp-block-post-template.is-layout-grid > li > .is-style-coletivo-card:only-child {
+	height: 100%;
+}
+
 .wp-block-latest-posts__post-title {
 	font-family: var(--font-title);
 	font-size: 1.25rem;

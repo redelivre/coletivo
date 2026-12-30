@@ -42,3 +42,10 @@ $wp_customize->add_control(
 		'type'          => 'checkbox',
 	)
 );
+coletivo_customize_add_field( $wp_customize, 'coletivo_logo_width', 'title_tagline', array(
+	'type'        => 'number',
+	'label'       => esc_html__( 'Logo width, in pixels', 'coletivo' ),
+	'description' => esc_html__( 'Leave empty to use the size of the image. Send an image with twice this width to be sharp on all screens.', 'coletivo' ),
+	'input_attrs' => array( 'min' => 40, 'max' => 600, 'step' => 1 ),
+	'priority'    => 9,
+), '', 'coletivo_sanitize_logo_width' );

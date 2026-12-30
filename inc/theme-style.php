@@ -338,3 +338,16 @@ function coletivo_modern_tinymce_settings( $settings ) {
 	return $settings;
 }
 add_filter( 'tiny_mce_before_init', 'coletivo_modern_tinymce_settings' );
+
+/**
+ * Print the width of the logo chosen in the Customizer.
+ *
+ * @since 3.1
+ */
+function coletivo_logo_width_style() {
+	$width = absint( get_theme_mod( 'coletivo_logo_width' ) );
+	if ( $width && ! coletivo_is_block_mode() ) {
+		echo '<style id="coletivo-logo-width">.site-branding .custom-logo{width:' . $width . 'px;max-width:100%;height:auto}</style>' . "\n";
+	}
+}
+add_action( 'wp_head', 'coletivo_logo_width_style', 101 );
