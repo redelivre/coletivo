@@ -2546,3 +2546,94 @@ msgctxt "Style variation name"
 msgid "System fonts"
 msgstr "Fuentes del sistema"
 
+msgid "System"
+msgstr "Sistema"
+
+msgid "News"
+msgstr "Noticias"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Dark mode button"
+msgstr "Botón del modo oscuro"
+
+msgid "It is shown when the button of the dark mode is on in the Customizer, in Theme Options."
+msgstr "Aparece cuando el botón del modo oscuro está activado en el Personalizador, en Opciones del Tema."
+
+msgid "You are not allowed to change the theme."
+msgstr "No tienes permiso para cambiar el tema."
+
+msgid "Site Editor"
+msgstr "Editor del sitio"
+
+msgid "The header, the footer and the templates are changed in the Site Editor. The sections of the front page, the dark mode and the accessibility are still in the Customizer."
+msgstr "El encabezado, el pie de página y las plantillas se cambian en el Editor del sitio. Las secciones de la página de inicio, el modo oscuro y la accesibilidad siguen en el Personalizador."
+
+msgid "Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are not: they can be added again as blocks. You can go back at any time."
+msgstr "Cambia el encabezado, el pie de página y las plantillas con bloques. Se mantienen los colores, el logo y el menú del sitio, y también las secciones de la página de inicio. Los widgets no: se pueden añadir de nuevo como bloques. Puedes volver cuando quieras."
+
+msgid "Open the Site Editor"
+msgstr "Abrir el Editor del sitio"
+
+msgid "Go back to the Customizer"
+msgstr "Volver al Personalizador"
+
+msgid "Turn on"
+msgstr "Activar"
+
+msgid "See how it looks"
+msgstr "Ver cómo queda"
+
+msgctxt "Pattern title"
+msgid "Page not found (block mode)"
+msgstr "Página no encontrada (modo de bloques)"
+
+msgctxt "Pattern title"
+msgid "Title of the blog (block mode)"
+msgstr "Título del blog (modo de bloques)"
+
+msgctxt "Pattern title"
+msgid "Comments (block mode)"
+msgstr "Comentarios (modo de bloques)"
+
+msgctxt "Pattern title"
+msgid "Footer (block mode)"
+msgstr "Pie de página (modo de bloques)"
+
+msgctxt "Pattern title"
+msgid "Header (block mode)"
+msgstr "Encabezado (modo de bloques)"
+
+msgctxt "Pattern title"
+msgid "List of posts (block mode)"
+msgstr "Lista de entradas (modo de bloques)"
+
+msgctxt "Pattern title"
+msgid "Sidebar (block mode)"
+msgstr "Barra lateral (modo de bloques)"
+
+msgctxt "Custom template name"
+msgid "Blocks"
+msgstr "Bloques"
+
+msgctxt "Custom template name"
+msgid "Full Width"
+msgstr "Ancho completo"
+
+msgctxt "Custom template name"
+msgid "With Sidebar"
+msgstr "Con barra lateral"
+
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Encabezado"
+
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Pie de página"
+
+msgctxt "Template part name"
+msgid "Sidebar"
+msgstr "Barra lateral"
+

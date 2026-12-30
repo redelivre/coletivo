@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T19:24:37+00:00\n"
+"POT-Creation-Date: 2026-12-30T19:34:08+00:00\n"
 "Project-Id-Version: Tema Coletivo 2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
@@ -40,10 +40,12 @@ msgid "http://redelivre.org"
 msgstr ""
 
 #: 404.php:18
+#: patterns/block-404.php:22
 msgid "Oops! That page can&rsquo;t be found."
 msgstr ""
 
 #: 404.php:25
+#: patterns/block-404.php:26
 msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
 msgstr ""
 
@@ -79,6 +81,7 @@ msgid "Comments are closed."
 msgstr ""
 
 #: footer.php:24
+#: patterns/block-footer.php:36
 msgid "Back To Top"
 msgstr ""
 
@@ -171,11 +174,12 @@ msgctxt "Raleway font: on or off"
 msgid "on"
 msgstr ""
 
-#: header.php:29
+#: header.php:33
 msgid "Skip to content"
 msgstr ""
 
 #: inc/accessibility.php:35
+#: inc/block-theme.php:214
 msgid "opens in a new tab"
 msgstr ""
 
@@ -359,6 +363,57 @@ msgstr ""
 msgid "The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel."
 msgstr ""
 
+#: inc/block-theme.php:122
+#: inc/block-theme.php:127
+msgid "System"
+msgstr ""
+
+#: inc/block-theme.php:320
+#: inc/block-theme.php:363
+msgid "Dark mode button"
+msgstr ""
+
+#: inc/block-theme.php:337
+#: inc/dark-mode.php:158
+msgid "Dark mode"
+msgstr ""
+
+#: inc/block-theme.php:364
+msgid "It is shown when the button of the dark mode is on in the Customizer, in Theme Options."
+msgstr ""
+
+#: inc/block-theme.php:420
+msgid "You are not allowed to change the theme."
+msgstr ""
+
+#: inc/block-theme.php:435
+msgid "Site Editor"
+msgstr ""
+
+#: inc/block-theme.php:437
+msgid "The header, the footer and the templates are changed in the Site Editor. The sections of the front page, the dark mode and the accessibility are still in the Customizer."
+msgstr ""
+
+#: inc/block-theme.php:439
+msgid "Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are not: they can be added again as blocks. You can go back at any time."
+msgstr ""
+
+#: inc/block-theme.php:446
+msgid "Open the Site Editor"
+msgstr ""
+
+#: inc/block-theme.php:447
+msgid "Go back to the Customizer"
+msgstr ""
+
+#: inc/block-theme.php:449
+msgid "Turn on"
+msgstr ""
+
+#: inc/block-theme.php:450
+msgid "See how it looks"
+msgstr ""
+
 #: inc/customizer.php:25
 msgid "Site Title, Tagline & Logo"
 msgstr ""
@@ -372,6 +427,9 @@ msgid "Select member"
 msgstr ""
 
 #: inc/customizer.php:137
+#: patterns/block-404.php:29
+#: patterns/block-posts.php:40
+#: patterns/block-sidebar.php:17
 msgid "Search"
 msgstr ""
 
@@ -711,6 +769,7 @@ msgstr ""
 
 #: inc/customizer/options.php:270
 #: inc/template-tags.php:1246
+#: patterns/block-footer.php:16
 msgid "Few Rights Reserved"
 msgstr ""
 
@@ -1768,10 +1827,6 @@ msgstr ""
 msgid "Automatic, same as the device of the visitor"
 msgstr ""
 
-#: inc/dark-mode.php:158
-msgid "Dark mode"
-msgstr ""
-
 #: inc/dark-mode.php:223
 msgid "The site opens in the mode"
 msgstr ""
@@ -1847,55 +1902,55 @@ msgstr ""
 msgid "Start Customize"
 msgstr ""
 
-#: inc/dashboard.php:125
+#: inc/dashboard.php:126
 msgid "Theme Documentation"
 msgstr ""
 
-#: inc/dashboard.php:126
+#: inc/dashboard.php:127
 #, php-format
 msgid "Need any help to setup and configure %s? Please have a look at our documentations instructions."
 msgstr ""
 
-#: inc/dashboard.php:128
+#: inc/dashboard.php:129
 msgid "Coletivo Documentation"
 msgstr ""
 
-#: inc/dashboard.php:147
-#: inc/dashboard.php:160
+#: inc/dashboard.php:148
+#: inc/dashboard.php:161
 msgid "Dismiss"
 msgstr ""
 
-#: inc/dashboard.php:148
+#: inc/dashboard.php:149
 msgid "Switch \"Front page displays\" to \"A static page\""
 msgstr ""
 
-#: inc/dashboard.php:150
+#: inc/dashboard.php:151
 msgid "In order to have the one page look for your website, please go to Customize -&gt; Static Front Page and switch \"Front page displays\" to \"A static page\"."
 msgstr ""
 
-#: inc/dashboard.php:153
-#: inc/dashboard.php:171
+#: inc/dashboard.php:154
+#: inc/dashboard.php:172
 msgid "Setup front page displays"
 msgstr ""
 
-#: inc/dashboard.php:161
+#: inc/dashboard.php:162
 msgid "Set your homepage page template to \"Frontpage\"."
 msgstr ""
 
-#: inc/dashboard.php:164
+#: inc/dashboard.php:165
 msgid "In order to change homepage section contents, you will need to set template \"Frontpage\" for your homepage."
 msgstr ""
 
-#: inc/dashboard.php:178
+#: inc/dashboard.php:179
 msgid "Change homepage page template"
 msgstr ""
 
-#: inc/dashboard.php:187
+#: inc/dashboard.php:188
 #, php-format
 msgid "Keep update with %s"
 msgstr ""
 
-#: inc/dashboard.php:188
+#: inc/dashboard.php:189
 msgid "Hooray! There are no required actions for you right now."
 msgstr ""
 
@@ -2101,6 +2156,7 @@ msgid "%2$s %1$s"
 msgstr ""
 
 #: inc/template-tags.php:1254
+#: patterns/block-footer.php:30
 #, php-format
 msgid "Proudly Powered by %1$s"
 msgstr ""
@@ -2109,23 +2165,23 @@ msgstr ""
 msgid "Breadcrumbs"
 msgstr ""
 
-#: inc/theme-style.php:255
+#: inc/theme-style.php:285
 msgid "Small"
 msgstr ""
 
-#: inc/theme-style.php:260
+#: inc/theme-style.php:290
 msgid "Medium"
 msgstr ""
 
-#: inc/theme-style.php:265
+#: inc/theme-style.php:295
 msgid "Large"
 msgstr ""
 
-#: inc/theme-style.php:270
+#: inc/theme-style.php:300
 msgid "Extra large"
 msgstr ""
 
-#: inc/theme-style.php:275
+#: inc/theme-style.php:305
 msgid "Huge"
 msgstr ""
 
@@ -2260,6 +2316,55 @@ msgstr ""
 
 #: patterns/about.php:38
 msgid "Meet the team"
+msgstr ""
+
+#: patterns/block-404.php:3
+msgctxt "Pattern title"
+msgid "Page not found (block mode)"
+msgstr ""
+
+#: patterns/block-404.php:32
+#: patterns/block-sidebar.php:20
+msgid "News"
+msgstr ""
+
+#: patterns/block-blog-title.php:3
+msgctxt "Pattern title"
+msgid "Title of the blog (block mode)"
+msgstr ""
+
+#: patterns/block-comments.php:3
+msgctxt "Pattern title"
+msgid "Comments (block mode)"
+msgstr ""
+
+#: patterns/block-footer.php:3
+msgctxt "Pattern title"
+msgid "Footer (block mode)"
+msgstr ""
+
+#: patterns/block-header.php:3
+msgctxt "Pattern title"
+msgid "Header (block mode)"
+msgstr ""
+
+#: patterns/block-posts.php:3
+msgctxt "Pattern title"
+msgid "List of posts (block mode)"
+msgstr ""
+
+#: patterns/block-posts.php:37
+#: template-parts/content-none.php:31
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr ""
+
+#: patterns/block-sidebar.php:3
+msgctxt "Pattern title"
+msgid "Sidebar (block mode)"
+msgstr ""
+
+#: patterns/block-sidebar.php:26
+msgid "Categories"
 msgstr ""
 
 #: patterns/call-to-action.php:3
@@ -2799,10 +2904,6 @@ msgstr ""
 msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
-#: template-parts/content-none.php:31
-msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
-msgstr ""
-
 #. Template Name of the theme
 #: template-withsidebar.php:4
 msgid "With Sidebar"
@@ -2930,6 +3031,36 @@ msgstr ""
 #: theme.json
 msgctxt "Font size name"
 msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Blocks"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Full Width"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "With Sidebar"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Sidebar"
 msgstr ""
 
 #: styles/colors/amber.json
