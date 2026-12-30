@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T18:46:29+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.3\n"
+"POT-Creation-Date: 2026-12-30T18:52:01+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -422,6 +422,7 @@ msgstr ""
 
 #: inc/customizer/helpers.php:106
 #: inc/customizer/section-gallery.php:139
+#: inc/variations.php:220
 msgid "Layout"
 msgstr ""
 
@@ -431,6 +432,7 @@ msgid "List"
 msgstr ""
 
 #: inc/customizer/helpers.php:109
+#: inc/variations.php:213
 msgid "Cards"
 msgstr ""
 
@@ -581,7 +583,7 @@ msgid "Footer"
 msgstr ""
 
 #: inc/customizer/options.php:270
-#: inc/template-tags.php:1242
+#: inc/template-tags.php:1244
 msgid "Few Rights Reserved"
 msgstr ""
 
@@ -1222,7 +1224,7 @@ msgid "Danger"
 msgstr ""
 
 #: inc/customizer/section-hero.php:324
-#: section-parts/section-hero.php:82
+#: section-parts/section-hero.php:87
 msgid "Get Started"
 msgstr ""
 
@@ -1231,7 +1233,7 @@ msgid "Button #2 Text"
 msgstr ""
 
 #: inc/customizer/section-hero.php:337
-#: section-parts/section-hero.php:83
+#: section-parts/section-hero.php:88
 msgid "#contact"
 msgstr ""
 
@@ -1410,7 +1412,7 @@ msgid "services"
 msgstr ""
 
 #: inc/customizer/section-services.php:65
-#: section-parts/section-hero.php:80
+#: section-parts/section-hero.php:85
 #: section-parts/section-services.php:8
 msgid "Our Services"
 msgstr ""
@@ -1525,6 +1527,7 @@ msgid "Show only products on sale?"
 msgstr ""
 
 #: inc/customizer/section-store.php:68
+#: inc/variations.php:226
 msgid "Button text"
 msgstr ""
 
@@ -1853,86 +1856,86 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: inc/template-tags.php:135
+#: inc/template-tags.php:137
 #, php-format
 msgid "Posted on %s"
 msgstr ""
 
-#: inc/template-tags.php:140
+#: inc/template-tags.php:142
 #, php-format
 msgid "by %s"
 msgstr ""
 
 #. translators: used between list items, there is a space after the comma
-#: inc/template-tags.php:159
-#: inc/template-tags.php:165
+#: inc/template-tags.php:161
+#: inc/template-tags.php:167
 msgid ", "
 msgstr ""
 
-#: inc/template-tags.php:161
+#: inc/template-tags.php:163
 #, php-format
 msgid "Posted in %1$s"
 msgstr ""
 
-#: inc/template-tags.php:167
+#: inc/template-tags.php:169
 #, php-format
 msgid "Tagged %1$s"
 msgstr ""
 
-#: inc/template-tags.php:173
+#: inc/template-tags.php:175
 msgid "Leave a comment"
 msgstr ""
 
-#: inc/template-tags.php:173
+#: inc/template-tags.php:175
 msgid "1 Comment"
 msgstr ""
 
-#: inc/template-tags.php:173
+#: inc/template-tags.php:175
 msgid "% Comments"
 msgstr ""
 
-#: inc/template-tags.php:244
+#: inc/template-tags.php:246
 msgid "Pingback:"
 msgstr ""
 
-#: inc/template-tags.php:244
+#: inc/template-tags.php:246
 msgid "(Edit)"
 msgstr ""
 
-#: inc/template-tags.php:263
+#: inc/template-tags.php:265
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: inc/template-tags.php:269
+#: inc/template-tags.php:271
 #, php-format
 msgid "%1$s"
 msgstr ""
 
-#: inc/template-tags.php:271
+#: inc/template-tags.php:273
 msgid "Reply"
 msgstr ""
 
-#: inc/template-tags.php:272
+#: inc/template-tags.php:274
 msgid "Edit"
 msgstr ""
 
-#: inc/template-tags.php:277
+#: inc/template-tags.php:279
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
 #. translators: %s: logo or name of the developer
-#: inc/template-tags.php:1230
+#: inc/template-tags.php:1232
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: inc/template-tags.php:1248
+#: inc/template-tags.php:1250
 #, php-format
 msgid "%2$s %1$s"
 msgstr ""
 
-#: inc/template-tags.php:1250
+#: inc/template-tags.php:1252
 #, php-format
 msgid "Proudly Powered by %1$s"
 msgstr ""
@@ -1955,6 +1958,122 @@ msgstr ""
 
 #: inc/theme-style.php:268
 msgid "Huge"
+msgstr ""
+
+#: inc/variations.php:23
+msgid "Lagoon"
+msgstr ""
+
+#: inc/variations.php:24
+msgid "Forest"
+msgstr ""
+
+#: inc/variations.php:25
+msgid "Clay"
+msgstr ""
+
+#: inc/variations.php:26
+msgid "Amber"
+msgstr ""
+
+#: inc/variations.php:27
+msgid "Wine"
+msgstr ""
+
+#: inc/variations.php:28
+msgid "Flamingo"
+msgstr ""
+
+#: inc/variations.php:29
+msgid "Night"
+msgstr ""
+
+#: inc/variations.php:30
+msgid "Graphite"
+msgstr ""
+
+#: inc/variations.php:41
+msgid "Default of the style"
+msgstr ""
+
+#: inc/variations.php:45
+msgid "Text on the left"
+msgstr ""
+
+#: inc/variations.php:46
+msgid "Text in the center"
+msgstr ""
+
+#: inc/variations.php:47
+msgid "Text in a box"
+msgstr ""
+
+#: inc/variations.php:48
+msgid "Photo on the side"
+msgstr ""
+
+#: inc/variations.php:49
+msgid "Solid color, without photo"
+msgstr ""
+
+#: inc/variations.php:53
+msgid "With border"
+msgstr ""
+
+#: inc/variations.php:54
+msgid "With shadow"
+msgstr ""
+
+#: inc/variations.php:55
+msgid "With background color"
+msgstr ""
+
+#: inc/variations.php:56
+msgid "Without background"
+msgstr ""
+
+#: inc/variations.php:60
+msgid "Menu beside the logo"
+msgstr ""
+
+#: inc/variations.php:61
+msgid "Logo in the center, menu below"
+msgstr ""
+
+#: inc/variations.php:205
+msgid "Color palettes"
+msgstr ""
+
+#: inc/variations.php:206
+msgid "Choose one to fill in the colors below. You can still change them."
+msgstr ""
+
+#: inc/variations.php:214
+msgid "Features, Services, Team and the posts shown as cards."
+msgstr ""
+
+#: inc/variations.php:221
+msgid "For computers. The menu of the small screens is the same."
+msgstr ""
+
+#: inc/variations.php:227
+msgid "A button at the end of the menu. Leave it empty to hide the button."
+msgstr ""
+
+#: inc/variations.php:231
+msgid "Button link"
+msgstr ""
+
+#: inc/variations.php:232
+msgid "A page or a section, e.g. #contact"
+msgstr ""
+
+#: inc/variations.php:237
+msgid "Look"
+msgstr ""
+
+#: inc/variations.php:238
+msgid "The photo on the side works in the Layout 1."
 msgstr ""
 
 #: patterns/about.php:3
@@ -2459,7 +2578,7 @@ msgstr ""
 msgid "Why choose Us"
 msgstr ""
 
-#: section-parts/section-hero.php:81
+#: section-parts/section-hero.php:86
 msgid "#services"
 msgstr ""
 

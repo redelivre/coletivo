@@ -11,7 +11,7 @@ by Fame Themes.
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 2.3
+* Stable tag: 2.4
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,10 @@ For each section, you will need to create a text link menu with anchor point to 
 	http://yourdomain.com/#news
 	http://yourdomain.com/#contact
 You can also change the section ID by going to Customizer -> Section: About ( for example. ) -> Section Settings -> Section ID.
+
+### How to change the look of the site?
+
+In Customizer > Theme Options > Global choose the style (Classic or Modern), a color palette and the look of the cards. The layout and the button of the header are in Theme Options > Header, and the look of the Hero in Section: Hero > Hero Content Layout.
 
 ### How to build a page with blocks?
 

@@ -2243,3 +2243,90 @@ msgstr "Usa los colores y las fuentes del tema en Elementor y empieza las págin
 msgid "Use the look of the theme"
 msgstr "Usar el aspecto del tema"
 
+msgid "Lagoon"
+msgstr "Laguna"
+
+msgid "Forest"
+msgstr "Bosque"
+
+msgid "Clay"
+msgstr "Arcilla"
+
+msgid "Amber"
+msgstr "Ámbar"
+
+msgid "Wine"
+msgstr "Vino"
+
+msgid "Flamingo"
+msgstr "Flamenco"
+
+msgid "Night"
+msgstr "Noche"
+
+msgid "Graphite"
+msgstr "Grafito"
+
+msgid "Default of the style"
+msgstr "Predeterminado del estilo"
+
+msgid "Text on the left"
+msgstr "Texto a la izquierda"
+
+msgid "Text in the center"
+msgstr "Texto en el centro"
+
+msgid "Text in a box"
+msgstr "Texto en un recuadro"
+
+msgid "Photo on the side"
+msgstr "Foto al lado"
+
+msgid "Solid color, without photo"
+msgstr "Color sólido, sin foto"
+
+msgid "With border"
+msgstr "Con borde"
+
+msgid "With shadow"
+msgstr "Con sombra"
+
+msgid "With background color"
+msgstr "Con color de fondo"
+
+msgid "Without background"
+msgstr "Sin fondo"
+
+msgid "Menu beside the logo"
+msgstr "Menú junto al logotipo"
+
+msgid "Logo in the center, menu below"
+msgstr "Logotipo en el centro, menú debajo"
+
+msgid "Color palettes"
+msgstr "Paletas de colores"
+
+msgid "Choose one to fill in the colors below. You can still change them."
+msgstr "Elige una para completar los colores de abajo. Todavía puedes cambiarlos."
+
+msgid "Features, Services, Team and the posts shown as cards."
+msgstr "Características, Servicios, Equipo y las entradas mostradas en tarjetas."
+
+msgid "For computers. The menu of the small screens is the same."
+msgstr "Para computadoras. El menú de las pantallas pequeñas es el mismo."
+
+msgid "A button at the end of the menu. Leave it empty to hide the button."
+msgstr "Un botón al final del menú. Déjalo vacío para ocultar el botón."
+
+msgid "Button link"
+msgstr "Enlace del botón"
+
+msgid "A page or a section, e.g. #contact"
+msgstr "Una página o una sección, p. ej. #contact"
+
+msgid "Look"
+msgstr "Aspecto"
+
+msgid "The photo on the side works in the Layout 1."
+msgstr "La foto al lado funciona en el Diseño 1."
+

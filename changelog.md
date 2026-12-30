@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+## 2.4
+* Color palettes: eight ready combinations in Customizer > Theme Options > Global, for the Classic and Modern styles
+* Hero: text on the left, in the center or in a box, photo on the side and solid color without photo, in Customizer > Section: Hero > Hero Content Layout
+* Cards: with border, shadow, background color or without background, in Features, Services, Team and the posts shown as cards
+* Header: menu beside the logo or logo in the center with the menu below, and an optional button at the end of the menu
+* Nothing changes in the sites that do not choose a variation
+
 ## 2.3
 * Page builders: Elementor, Beaver Builder and SiteOrigin work in the Blocks template with rows in full width, in the Classic and Modern styles
 * Elementor: one click in Appearance > Coletivo Theme applies the colors and fonts of the theme and starts the new pages in full width
