@@ -120,6 +120,7 @@ function coletivo_theme_info_page() {
                             </p>
                         </div>
                         <?php coletivo_block_pages_box(); ?>
+                        <?php coletivo_elementor_box(); ?>
                         <div class="theme_link">
                             <h3><?php esc_html_e( 'Theme Documentation', 'coletivo' ); ?></h3>
                             <p class="about"><?php printf(esc_html__('Need any help to setup and configure %s? Please have a look at our documentations instructions.', 'coletivo'), esc_html( $theme_data->Name ) ); ?></p>

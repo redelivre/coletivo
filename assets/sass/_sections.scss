@@ -1494,3 +1494,15 @@ div.wpcf7-response-output {
 	padding: 1rem 0;
 	border-bottom: 1px solid #e9e9e9;
 }
+
+/* The builders control the width of their own rows. */
+.blocks-page .entry-content > :is(.elementor, .fl-builder-content, .et-boc, .et_builder_inner_content, .brz) {
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* The titles follow the font color of the row, in SiteOrigin. */
+.coletivo-font-color :is(h1, h2, h3, h4, h5, h6, .widget-title) {
+	color: inherit;
+}

@@ -19,6 +19,18 @@ a {
 	color: var(--primary-text);
 }
 
+/* Quotes of the classic editor. */
+.mce-content-body blockquote {
+	margin: 20px 0;
+	padding: 30px;
+	border-left: 3px solid var(--primary);
+	background: #f8f9f9;
+	color: inherit;
+	font-size: inherit;
+	font-weight: 400;
+	line-height: inherit;
+}
+
 /* The sections touch each other, as in the Blocks template. */
 [data-align="full"] {
 	margin-block: 0;

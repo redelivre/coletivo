@@ -33,5 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
      *
      * @see coletivo_site_header
      */
-    do_action( 'coletivo_site_start' );
+    if ( ! coletivo_builder_location( 'header' ) ) {
+        do_action( 'coletivo_site_start' );
+    }
     ?>

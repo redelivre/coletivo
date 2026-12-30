@@ -4,7 +4,7 @@ Theme URI: http://tema.coletivowp.com.br/
 Author: Rede Livre
 Author URI: http://redelivre.org
 Description: Coletivo theme is an outstanding creative and flexible WordPress one page theme well suited for business, portfolio, digital agency, product showcase, freelancers and everyone else who appreciate good design.
-Version: 2.2
+Version: 2.3
 Tested up to: 7.2
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -2751,6 +2751,18 @@ section > .customize-partial-edit-shortcut {
 .blocks-page .wp-block-details {
 	padding: 1rem 0;
 	border-bottom: 1px solid #e9e9e9;
+}
+
+/* The builders control the width of their own rows. */
+.blocks-page .entry-content > :is(.elementor, .fl-builder-content, .et-boc, .et_builder_inner_content, .brz) {
+	max-width: none;
+	margin-left: 0;
+	margin-right: 0;
+}
+
+/* The titles follow the font color of the row, in SiteOrigin. */
+.coletivo-font-color :is(h1, h2, h3, h4, h5, h6, .widget-title) {
+	color: inherit;
 }
 
 /* Section: Your Slider
