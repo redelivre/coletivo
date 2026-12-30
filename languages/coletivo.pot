@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T18:36:46+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.2\n"
+"POT-Creation-Date: 2026-12-30T18:46:29+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -78,7 +78,7 @@ msgstr ""
 msgid "Comments are closed."
 msgstr ""
 
-#: footer.php:23
+#: footer.php:24
 msgid "Back To Top"
 msgstr ""
 
@@ -92,11 +92,13 @@ msgstr ""
 
 #: functions.php:109
 #: inc/customizer/options.php:73
+#: inc/page-builders.php:187
 msgid "Primary Color"
 msgstr ""
 
 #: functions.php:114
 #: inc/customizer/options.php:52
+#: inc/page-builders.php:177
 msgid "Secondary Color"
 msgstr ""
 
@@ -579,7 +581,7 @@ msgid "Footer"
 msgstr ""
 
 #: inc/customizer/options.php:270
-#: incemplate-tags.php:1242
+#: inc/template-tags.php:1242
 msgid "Few Rights Reserved"
 msgstr ""
 
@@ -999,7 +1001,7 @@ msgstr ""
 
 #. Template Name of the theme
 #: inc/customizer/section-gallery.php:145
-#: emplate-fullwidth.php:3
+#: template-fullwidth.php:3
 msgid "Full Width"
 msgstr ""
 
@@ -1687,56 +1689,84 @@ msgstr ""
 msgid "Start Customize"
 msgstr ""
 
-#: inc/dashboard.php:124
+#: inc/dashboard.php:125
 msgid "Theme Documentation"
 msgstr ""
 
-#: inc/dashboard.php:125
+#: inc/dashboard.php:126
 #, php-format
 msgid "Need any help to setup and configure %s? Please have a look at our documentations instructions."
 msgstr ""
 
-#: inc/dashboard.php:127
+#: inc/dashboard.php:128
 msgid "Coletivo Documentation"
 msgstr ""
 
-#: inc/dashboard.php:146
-#: inc/dashboard.php:159
+#: inc/dashboard.php:147
+#: inc/dashboard.php:160
 msgid "Dismiss"
 msgstr ""
 
-#: inc/dashboard.php:147
+#: inc/dashboard.php:148
 msgid "Switch \"Front page displays\" to \"A static page\""
 msgstr ""
 
-#: inc/dashboard.php:149
+#: inc/dashboard.php:150
 msgid "In order to have the one page look for your website, please go to Customize -&gt; Static Front Page and switch \"Front page displays\" to \"A static page\"."
 msgstr ""
 
-#: inc/dashboard.php:152
-#: inc/dashboard.php:170
+#: inc/dashboard.php:153
+#: inc/dashboard.php:171
 msgid "Setup front page displays"
 msgstr ""
 
-#: inc/dashboard.php:160
+#: inc/dashboard.php:161
 msgid "Set your homepage page template to \"Frontpage\"."
 msgstr ""
 
-#: inc/dashboard.php:163
+#: inc/dashboard.php:164
 msgid "In order to change homepage section contents, you will need to set template \"Frontpage\" for your homepage."
 msgstr ""
 
-#: inc/dashboard.php:177
+#: inc/dashboard.php:178
 msgid "Change homepage page template"
 msgstr ""
 
-#: inc/dashboard.php:186
+#: inc/dashboard.php:187
 #, php-format
 msgid "Keep update with %s"
 msgstr ""
 
-#: inc/dashboard.php:187
+#: inc/dashboard.php:188
 msgid "Hooray! There are no required actions for you right now."
+msgstr ""
+
+#: inc/page-builders.php:172
+msgid "Titles"
+msgstr ""
+
+#: inc/page-builders.php:182
+msgid "Text"
+msgstr ""
+
+#: inc/page-builders.php:200
+msgid "You are not allowed to change the options of the theme."
+msgstr ""
+
+#: inc/page-builders.php:238
+msgid "Elementor"
+msgstr ""
+
+#: inc/page-builders.php:240
+msgid "Done. Elementor now uses the colors and fonts of the theme."
+msgstr ""
+
+#: inc/page-builders.php:242
+msgid "Use the colors and fonts of the theme in Elementor and start the new pages in full width. It replaces the four global colors and fonts of Elementor."
+msgstr ""
+
+#: inc/page-builders.php:246
+msgid "Use the look of the theme"
 msgstr ""
 
 #: inc/page-options.php:17
@@ -1819,111 +1849,111 @@ msgstr ""
 msgid "Section text color"
 msgstr ""
 
-#: incemplate-tags.php:77
+#: inc/template-tags.php:77
 msgid "Menu"
 msgstr ""
 
-#: incemplate-tags.php:135
+#: inc/template-tags.php:135
 #, php-format
 msgid "Posted on %s"
 msgstr ""
 
-#: incemplate-tags.php:140
+#: inc/template-tags.php:140
 #, php-format
 msgid "by %s"
 msgstr ""
 
 #. translators: used between list items, there is a space after the comma
-#: incemplate-tags.php:159
-#: incemplate-tags.php:165
+#: inc/template-tags.php:159
+#: inc/template-tags.php:165
 msgid ", "
 msgstr ""
 
-#: incemplate-tags.php:161
+#: inc/template-tags.php:161
 #, php-format
 msgid "Posted in %1$s"
 msgstr ""
 
-#: incemplate-tags.php:167
+#: inc/template-tags.php:167
 #, php-format
 msgid "Tagged %1$s"
 msgstr ""
 
-#: incemplate-tags.php:173
+#: inc/template-tags.php:173
 msgid "Leave a comment"
 msgstr ""
 
-#: incemplate-tags.php:173
+#: inc/template-tags.php:173
 msgid "1 Comment"
 msgstr ""
 
-#: incemplate-tags.php:173
+#: inc/template-tags.php:173
 msgid "% Comments"
 msgstr ""
 
-#: incemplate-tags.php:244
+#: inc/template-tags.php:244
 msgid "Pingback:"
 msgstr ""
 
-#: incemplate-tags.php:244
+#: inc/template-tags.php:244
 msgid "(Edit)"
 msgstr ""
 
-#: incemplate-tags.php:263
+#: inc/template-tags.php:263
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: incemplate-tags.php:269
+#: inc/template-tags.php:269
 #, php-format
 msgid "%1$s"
 msgstr ""
 
-#: incemplate-tags.php:271
+#: inc/template-tags.php:271
 msgid "Reply"
 msgstr ""
 
-#: incemplate-tags.php:272
+#: inc/template-tags.php:272
 msgid "Edit"
 msgstr ""
 
-#: incemplate-tags.php:277
+#: inc/template-tags.php:277
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
 #. translators: %s: logo or name of the developer
-#: incemplate-tags.php:1230
+#: inc/template-tags.php:1230
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: incemplate-tags.php:1248
+#: inc/template-tags.php:1248
 #, php-format
 msgid "%2$s %1$s"
 msgstr ""
 
-#: incemplate-tags.php:1250
+#: inc/template-tags.php:1250
 #, php-format
 msgid "Proudly Powered by %1$s"
 msgstr ""
 
-#: incheme-style.php:248
+#: inc/theme-style.php:248
 msgid "Small"
 msgstr ""
 
-#: incheme-style.php:253
+#: inc/theme-style.php:253
 msgid "Medium"
 msgstr ""
 
-#: incheme-style.php:258
+#: inc/theme-style.php:258
 msgid "Large"
 msgstr ""
 
-#: incheme-style.php:263
+#: inc/theme-style.php:263
 msgid "Extra large"
 msgstr ""
 
-#: incheme-style.php:268
+#: inc/theme-style.php:268
 msgid "Huge"
 msgstr ""
 
@@ -2026,7 +2056,7 @@ msgstr ""
 
 #: patterns/features.php:29
 #: patterns/schedule.php:27
-#: patternseam.php:51
+#: patterns/team.php:51
 msgid "Workshops"
 msgstr ""
 
@@ -2354,59 +2384,69 @@ msgstr ""
 msgid "Bring only what you want to use."
 msgstr ""
 
-#: patternseam.php:18
+#: patterns/team.php:3
+msgctxt "Pattern title"
+msgid "Team"
+msgstr ""
+
+#: patterns/team.php:18
 msgid "Who makes it"
 msgstr ""
 
-#: patternseam.php:22
+#: patterns/team.php:22
 msgid "A small team and many people around."
 msgstr ""
 
-#: patternseam.php:33
+#: patterns/team.php:33
 msgid "Alex"
 msgstr ""
 
-#: patternseam.php:37
+#: patterns/team.php:37
 msgid "Coordination"
 msgstr ""
 
-#: patternseam.php:47
+#: patterns/team.php:47
 msgid "Sam"
 msgstr ""
 
-#: patternseam.php:61
+#: patterns/team.php:61
 msgid "Kim"
 msgstr ""
 
-#: patternseam.php:65
+#: patterns/team.php:65
 msgid "Communication"
 msgstr ""
 
-#: patternsestimonials.php:17
+#: patterns/testimonials.php:3
+msgctxt "Pattern title"
+msgid "Testimonials in cards"
+msgstr ""
+
+#: patterns/testimonials.php:17
 msgid "Who took part tells"
 msgstr ""
 
-#: patternsestimonials.php:24
+#: patterns/testimonials.php:24
 msgid "One sentence about what changed after the workshop."
 msgstr ""
 
-#: patternsestimonials.php:28
+#: patterns/testimonials.php:28
 msgid "Name, workshop"
 msgstr ""
 
-#: patternsestimonials.php:36
+#: patterns/testimonials.php:36
 msgid "One sentence about how the person was received."
 msgstr ""
 
-#: patternsestimonials.php:40
+#: patterns/testimonials.php:40
 msgid "Name, neighborhood"
 msgstr ""
 
-#: patternsestimonials.php:48
+#: patterns/testimonials.php:48
 msgid "One sentence about what the person made here."
 msgstr ""
 
-#: patternsestimonials.php:52
+#: patterns/testimonials.php:52
 msgid "Name, project"
 msgstr ""
 
@@ -2442,40 +2482,40 @@ msgid "Next <i class=\"fa fa-caret-right\" aria-hidden=\"true\"></i>"
 msgstr ""
 
 #. Template Name of the theme
-#: emplate-blocks.php:3
+#: template-blocks.php:3
 msgid "Blocks"
 msgstr ""
 
 #. Template Name of the theme
-#: emplate-frontpage.php:3
+#: template-frontpage.php:3
 msgid "Frontpage"
 msgstr ""
 
-#: emplate-parts/content-list.php:42
-#: emplate-parts/content-page.php:25
-#: emplate-parts/content-single.php:22
-#: emplate-parts/content.php:55
+#: template-parts/content-list.php:42
+#: template-parts/content-page.php:25
+#: template-parts/content-single.php:22
+#: template-parts/content.php:55
 msgid "Pages:"
 msgstr ""
 
-#: emplate-parts/content-none.php:18
+#: template-parts/content-none.php:18
 msgid "Nothing Found"
 msgstr ""
 
-#: emplate-parts/content-none.php:22
+#: template-parts/content-none.php:22
 #, php-format
 msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
-#: emplate-parts/content-none.php:26
+#: template-parts/content-none.php:26
 msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
-#: emplate-parts/content-none.php:31
+#: template-parts/content-none.php:31
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
 #. Template Name of the theme
-#: emplate-withsidebar.php:4
+#: template-withsidebar.php:4
 msgid "With Sidebar"
 msgstr ""

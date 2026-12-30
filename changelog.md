@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+## 2.3
+* Page builders: Elementor, Beaver Builder and SiteOrigin work in the Blocks template with rows in full width, in the Classic and Modern styles
+* Elementor: one click in Appearance > Coletivo Theme applies the colors and fonts of the theme and starts the new pages in full width
+* Elementor Pro and Beaver Themer: support for a header and a footer made in the builder
+* Beaver Builder: the colors of the theme are in the color picker
+* SiteOrigin: the titles follow the font color of the row
+* Pages with the Frontpage template can be opened in the builders. When a content made in the builder is published, the page changes to the Blocks template
+* Classic editor: quotes look the same as in the site, in the Modern style
+
 ## 2.2
 * Block patterns: 19 sections ready to use in the block editor (Heroes, Features, About, Services, Steps, Prices, Projects, Gallery, Numbers, Team, Testimonials, Schedule, Latest posts, Questions, Notice, Call to action and Contact), in the Classic and Modern styles
 * Pages ready to use: Home, About, Services, Projects, Event and Contact. Create them with one click in Appearance > Coletivo Theme, or choose one when a new page is created

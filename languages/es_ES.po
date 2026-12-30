@@ -2222,3 +2222,24 @@ msgctxt "Pattern title"
 msgid "Notice"
 msgstr "Aviso"
 
+msgid "You are not allowed to change the options of the theme."
+msgstr "No tienes permiso para cambiar las opciones del tema."
+
+msgid "Titles"
+msgstr "Títulos"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Elementor"
+msgstr "Elementor"
+
+msgid "Done. Elementor now uses the colors and fonts of the theme."
+msgstr "Listo. Elementor ahora usa los colores y las fuentes del tema."
+
+msgid "Use the colors and fonts of the theme in Elementor and start the new pages in full width. It replaces the four global colors and fonts of Elementor."
+msgstr "Usa los colores y las fuentes del tema en Elementor y empieza las páginas nuevas a todo el ancho. Esto reemplaza los cuatro colores y fuentes globales de Elementor."
+
+msgid "Use the look of the theme"
+msgstr "Usar el aspecto del tema"
+

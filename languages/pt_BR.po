@@ -2329,6 +2329,27 @@ msgctxt "Pattern title"
 msgid "Notice"
 msgstr "Aviso"
 
+msgid "You are not allowed to change the options of the theme."
+msgstr "Você não tem permissão para mudar as opções do tema."
+
+msgid "Titles"
+msgstr "Títulos"
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Elementor"
+msgstr "Elementor"
+
+msgid "Done. Elementor now uses the colors and fonts of the theme."
+msgstr "Pronto. O Elementor agora usa as cores e fontes do tema."
+
+msgid "Use the colors and fonts of the theme in Elementor and start the new pages in full width. It replaces the four global colors and fonts of Elementor."
+msgstr "Use as cores e fontes do tema no Elementor e comece as páginas novas em largura total. Isso substitui as quatro cores e fontes globais do Elementor."
+
+msgid "Use the look of the theme"
+msgstr "Usar o visual do tema"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 

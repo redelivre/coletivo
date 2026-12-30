@@ -11,7 +11,7 @@ by Fame Themes.
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 2.2
+* Stable tag: 2.3
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ You can also change the section ID by going to Customizer -> Section: About ( fo
 ### How to build a page with blocks?
 
 Create a page, choose the Blocks template and open the Patterns tab of the inserter: the sections of the theme are in the Coletivo category. There are also complete pages: Home, About, Services, Projects, Event and Contact. To start from one of them, use the buttons in Appearance > Coletivo Theme. The options of the Customizer sections are not changed.
+
+### Can I use Elementor, Beaver Builder or another page builder?
+
+Yes. Choose the Blocks template in the page and open it in the builder: the header and the footer of the theme stay, and the content uses the full width. With Elementor, use the button in Appearance > Coletivo Theme to apply the colors and fonts of the theme. Sites that use the Customizer sections in the home page keep them until a content made in the builder is published in that page.
 
 ### How to try the theme without installing it?
 
