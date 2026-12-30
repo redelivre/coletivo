@@ -251,42 +251,42 @@ $wp_customize->add_control( 'coletivo_contact_email',
 	)
 );
 // Contact Social Networks
-$wp_customize->add_setting( 'coletivo_contact_fb',
+$wp_customize->add_setting( 'coletivo_contact_profiles',
 	array(
-		'sanitize_callback' => 'coletivo_sanitize_text',
-		'default'           => '',
+		'sanitize_callback' => 'coletivo_sanitize_repeatable_data_field',
+		'default'           => (array) coletivo_get_old_contact_profiles(),
 	)
 );
-$wp_customize->add_control( 'coletivo_contact_fb',
-	array(
-		'label'     	=> esc_html__('Facebook', 'coletivo'),
-		'section' 		=> 'coletivo_contact_content',
-		'description'   => esc_html__('Enter the name of the page url after the "/" (example of url https://www.facebook.com/facebook, just put facebook)', 'coletivo')
+$wp_customize->add_control(
+	new coletivo_Customize_Repeatable_Control(
+		$wp_customize,
+		'coletivo_contact_profiles',
+		array(
+			'label'         => esc_html__( 'Social networks', 'coletivo' ),
+			'description'   => esc_html__( 'Leave the icon empty to use the one of the network.', 'coletivo' ),
+			'section'       => 'coletivo_contact_content',
+			'live_title_id' => 'network',
+			'title_format'  => esc_html__( '[live_title]', 'coletivo' ),
+			'max_item'      => 9,
+			'limited_msg'   => esc_html__( 'Only 9 social networks allowed', 'coletivo' ),
+			'fields'        => array(
+				'network' => array(
+					'title' => esc_html__( 'Social network', 'coletivo' ),
+					'type'  => 'text',
+				),
+				'icon'    => array(
+					'title' => esc_html__( 'Icon', 'coletivo' ),
+					'type'  => 'icon',
+				),
+				'link'    => array(
+					'title' => esc_html__( 'URL', 'coletivo' ),
+					'type'  => 'text',
+				),
+				'text'    => array(
+					'title' => esc_html__( 'Text of the link, for example: @name', 'coletivo' ),
+					'type'  => 'text',
+				),
+			),
 		)
-);
-$wp_customize->add_setting( 'coletivo_contact_instagram',
-	array(
-		'sanitize_callback' => 'coletivo_sanitize_text',
-		'default'           => '',
-	)
-);
-$wp_customize->add_control( 'coletivo_contact_instagram',
-	array(
-		'label'     	=> esc_html__('Instagram', 'coletivo'),
-		'section' 		=> 'coletivo_contact_content',
-		'description'   => esc_html__('Enter your Instagram username', 'coletivo')
-	)
-);
-$wp_customize->add_setting( 'coletivo_contact_twitter',
-	array(
-		'sanitize_callback' => 'coletivo_sanitize_text',
-		'default'           => '',
-	)
-);
-$wp_customize->add_control( 'coletivo_contact_twitter',
-	array(
-		'label'     	=> esc_html__('Twitter', 'coletivo'),
-		'section' 		=> 'coletivo_contact_content',
-		'description'   => esc_html__('Enter your Twitter username', 'coletivo')
 	)
 );

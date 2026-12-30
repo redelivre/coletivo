@@ -2841,6 +2841,15 @@ msgctxt "Template part name"
 msgid "Sidebar of the pages"
 msgstr "Barra lateral das páginas"
 
+msgid "Social networks"
+msgstr "Redes sociais"
+
+msgid "Leave the icon empty to use the one of the network."
+msgstr "Deixe o ícone vazio para usar o da própria rede."
+
+msgid "Text of the link, for example: @name"
+msgstr "Texto do link, por exemplo: @nome"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 

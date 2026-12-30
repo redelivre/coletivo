@@ -15,15 +15,13 @@ $coletivo_contact_address       = get_theme_mod( 'coletivo_contact_address' );
 $coletivo_contact_phone         = get_theme_mod( 'coletivo_contact_phone' );
 $coletivo_contact_whats         = get_theme_mod( 'coletivo_contact_whats' );
 $coletivo_contact_email         = get_theme_mod( 'coletivo_contact_email' );
-$coletivo_contact_fb            = get_theme_mod( 'coletivo_contact_fb' );
-$coletivo_contact_instagram     = get_theme_mod( 'coletivo_contact_instagram' );
-$coletivo_contact_twitter       = get_theme_mod( 'coletivo_contact_twitter' );
+$coletivo_contact_profiles      = coletivo_get_contact_profiles();
 
 if ( coletivo_is_selective_refresh() ) {
     $coletivo_contact_disable = false;
 }
 
-if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_address_title || $coletivo_contact_address || $coletivo_contact_phone || $coletivo_contact_whats || $coletivo_contact_email || $coletivo_contact_fb || $coletivo_contact_instagram || $coletivo_contact_twitter ) {
+if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_address_title || $coletivo_contact_address || $coletivo_contact_phone || $coletivo_contact_whats || $coletivo_contact_email || $coletivo_contact_profiles ) {
     $desc = get_theme_mod( 'coletivo_contact_desc' );
     ?>
     <?php if (!$coletivo_contact_disable) : ?>
@@ -104,29 +102,13 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 </div>
                             <?php endif; ?>
 
-                            <?php if ($coletivo_contact_fb != ''): ?>
+                            <?php foreach ( $coletivo_contact_profiles as $profile ) : ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-facebook fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="<?php echo esc_attr( coletivo_icon_class( $profile['icon'] ) ); ?> fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><a href="<?php echo esc_url( 'https://www.facebook.com/' . $coletivo_contact_fb ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_fb); ?></a></div>
+                                    <div class="address-content"><a href="<?php echo esc_url( $profile['link'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $profile['text'] ); ?></a></div>
                                 </div>
-                            <?php endif; ?>
-
-                            <?php if ($coletivo_contact_instagram != ''): ?>
-                                <div class="address-contact">
-                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-instagram fa-stack-1x fa-inverse"></i></span>
-
-                                    <div class="address-content"><a href="<?php echo esc_url( 'https://www.instagram.com/' . $coletivo_contact_instagram ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_instagram); ?></a></div>
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if ($coletivo_contact_twitter != ''): ?>
-                                <div class="address-contact">
-                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa-brands fa-x-twitter fa-stack-1x fa-inverse"></i></span>
-
-                                    <div class="address-content"><a href="<?php echo esc_url( 'https://x.com/' . $coletivo_contact_twitter ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_twitter); ?></a></div>
-                                </div>
-                            <?php endif; ?>
+                            <?php endforeach; ?>
 
                         </div>
                     </div>

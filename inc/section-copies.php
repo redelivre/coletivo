@@ -126,6 +126,13 @@ function coletivo_get_suffixed_mod( $name, $suffixes, $original, $copy ) {
 		if ( $missing !== $value ) {
 			return $value;
 		}
+		if ( 'coletivo_contact_profiles' === $name ) {
+			// A copy can still have the separate fields used before the list.
+			$old = coletivo_get_old_contact_profiles( $suffix );
+			if ( null !== $old ) {
+				return $old;
+			}
+		}
 	}
 	if ( $copy && $is_disable ) {
 		return 0;
@@ -203,6 +210,9 @@ function coletivo_get_suffixed_names( $type, $suffixes ) {
 		return array();
 	}
 	$names = array( 'coletivo_' . $type . '_id', 'coletivo_' . $type . '_disable' );
+	if ( 'contact' === $type ) {
+		$names[] = 'coletivo_contact_profiles';
+	}
 	$ids   = array_keys( (array) get_theme_mods() );
 	if ( is_customize_preview() ) {
 		$ids = array_merge( $ids, array_keys( $wp_customize->settings() ) );

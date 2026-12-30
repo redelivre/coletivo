@@ -2781,3 +2781,13 @@ msgstr "Los primeros textos están en camino."
 msgctxt "Pattern title"
 msgid "Blog page"
 msgstr "Página de blog"
+
+msgid "Social networks"
+msgstr "Redes sociales"
+
+msgid "Leave the icon empty to use the one of the network."
+msgstr "Deja el icono vacío para usar el de la propia red."
+
+msgid "Text of the link, for example: @name"
+msgstr "Texto del enlace, por ejemplo: @nombre"
+

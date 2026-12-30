@@ -738,27 +738,7 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
                     'link' => '',
                 ));
 
-                //Get/Set social icons
-                // If icon isset
-                $icons = array();
-                $array[$k]['icon'] = trim($array[$k]['icon']);
-                if ($array[$k]['icon'] != '' && strpos($array[$k]['icon'], 'fa') !== 0) {
-                    $icons[$array[$k]['icon']] = 'fa-' . $array[$k]['icon'];
-                } else {
-                    $icons[$array[$k]['icon']] = $array[$k]['icon'];
-                }
-                $network = ($array[$k]['network']) ? sanitize_title($array[$k]['network']) : false;
-                if ( $network && ! $array[$k]['icon'] ) {   
-                    // Networks newer than Font Awesome 4 need the brands style.
-                    $brands = array( 'x' => 'x-twitter', 'twitter' => 'x-twitter' );
-                    foreach ( array( 'x-twitter', 'tiktok', 'threads', 'bluesky', 'mastodon', 'discord', 'signal-messenger' ) as $brand ) {
-                        $brands[ $brand ] = $brand;
-                    }
-                    $icons[ 'fa-' . $network ] = isset( $brands[ $network ] ) ? 'fa-brands fa-' . $brands[ $network ] : 'fa-' . $network;
-                }
-
-                $array[$k]['icon'] = join(' ', $icons);
-
+                $array[$k]['icon'] = coletivo_get_social_icon( $array[$k] );
             }
         }
 
@@ -772,6 +752,101 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
     }
 }
 
+
+if ( ! function_exists( 'coletivo_get_social_icon' ) ) {
+    /**
+     * Get the icon of a social network: the chosen one or the one of its name.
+     *
+     * @since 3.1
+     *
+     * @param array $profile With "network" and "icon".
+     * @return string Empty when there is no icon and no name.
+     */
+    function coletivo_get_social_icon( $profile ) {
+        $icon = trim( $profile['icon'] );
+        if ( '' !== $icon ) {
+            return 0 === strpos( $icon, 'fa' ) ? $icon : 'fa-' . $icon;
+        }
+        $network = sanitize_title( $profile['network'] );
+        if ( ! $network ) {
+            return '';
+        }
+        // Networks newer than Font Awesome 4 need the brands style.
+        $brands = array( 'x' => 'x-twitter', 'twitter' => 'x-twitter', 'signal' => 'signal-messenger' );
+        foreach ( array( 'x-twitter', 'tiktok', 'threads', 'bluesky', 'mastodon', 'discord', 'signal-messenger' ) as $brand ) {
+            $brands[ $brand ] = $brand;
+        }
+        return isset( $brands[ $network ] ) ? 'fa-brands fa-' . $brands[ $network ] : 'fa-' . $network;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_contact_profiles' ) ) {
+    /**
+     * Get the social networks of the Contact section.
+     *
+     * @since 3.1
+     *
+     * @return array Items with "network", "icon", "link" and "text".
+     */
+    function coletivo_get_contact_profiles() {
+        $items = get_theme_mod( 'coletivo_contact_profiles', (array) coletivo_get_old_contact_profiles() );
+        if ( is_string( $items ) ) {
+            $items = json_decode( $items, true );
+        }
+        $profiles = array();
+        foreach ( is_array( $items ) ? array_filter( $items, 'is_array' ) : array() as $item ) {
+            $item = array_map( 'trim', array_map( 'strval', wp_parse_args( $item, array( 'network' => '', 'icon' => '', 'link' => '', 'text' => '' ) ) ) );
+            if ( '' === $item['text'] ) {
+                $item['text'] = '' === $item['network'] ? $item['link'] : $item['network'];
+            }
+            // Without a valid address there is nothing to open.
+            if ( '' !== esc_url( $item['link'] ) ) {
+                $item['icon'] = coletivo_get_social_icon( $item ) ?: 'fa-solid fa-link';
+                $profiles[]   = $item;
+            }
+        }
+        return $profiles;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_old_contact_profiles' ) ) {
+    /**
+     * Get the social networks filled in the separate fields of the Contact
+     * section, used until version 3.0.
+     *
+     * @since 3.1
+     *
+     * @param string $suffix Copy or page, see inc/section-copies.php.
+     * @return array|null Null when none of the fields was saved.
+     */
+    function coletivo_get_old_contact_profiles( $suffix = '' ) {
+        $networks = array(
+            'fb'        => array( 'Facebook', 'fa fa-facebook', 'https://www.facebook.com/' ),
+            'instagram' => array( 'Instagram', 'fa fa-instagram', 'https://www.instagram.com/' ),
+            'twitter'   => array( 'X', 'fa-brands fa-x-twitter', 'https://x.com/' ),
+        );
+        $profiles = array();
+        $found    = false;
+        foreach ( $networks as $name => $network ) {
+            $user  = get_theme_mod( 'coletivo_contact_' . $name . $suffix, null );
+            $found = $found || null !== $user;
+            if ( null === $user ) {
+                // The copies follow the original in the fields never changed.
+                $user = get_theme_mod( 'coletivo_contact_' . $name );
+            }
+            $user = trim( wp_strip_all_tags( (string) $user ) );
+            if ( '' !== $user ) {
+                $profiles[] = array(
+                    'network' => $network[0],
+                    'icon'    => $network[1],
+                    'link'    => $network[2] . $user,
+                    'text'    => $user,
+                );
+            }
+        }
+        return $found ? $profiles : null;
+    }
+}
 
 if ( ! function_exists( 'coletivo_icon_class' ) ) {
     /**

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T20:43:29+00:00\n"
+"POT-Creation-Date: 2026-12-30T21:57:07+00:00\n"
 "Project-Id-Version: Tema Coletivo 3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
@@ -209,78 +209,78 @@ msgstr ""
 msgid "Follows ABNT NBR 17225 and WCAG 2.2 AA: darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines."
 msgstr ""
 
-#: inc/ai-agents.php:274
+#: inc/ai-agents.php:267
 msgid "Pages"
 msgstr ""
 
-#: inc/ai-agents.php:275
+#: inc/ai-agents.php:268
 msgid "Portfolio"
 msgstr ""
 
-#: inc/ai-agents.php:276
+#: inc/ai-agents.php:269
 #: inc/customizer/section-store.php:28
 msgid "Products"
 msgstr ""
 
-#: inc/ai-agents.php:277
+#: inc/ai-agents.php:270
 msgid "Posts"
 msgstr ""
 
-#: inc/ai-agents.php:303
+#: inc/ai-agents.php:296
 #: inc/block-patterns.php:152
 #: patterns/contact.php:18
 msgid "Contact"
 msgstr ""
 
-#: inc/ai-agents.php:399
+#: inc/ai-agents.php:392
 msgid "Search and AI agents"
 msgstr ""
 
-#: inc/ai-agents.php:400
+#: inc/ai-agents.php:393
 msgid "Helps search engines and AI assistants to understand the site."
 msgstr ""
 
-#: inc/ai-agents.php:405
+#: inc/ai-agents.php:398
 msgid "The site belongs to"
 msgstr ""
 
-#: inc/ai-agents.php:406
+#: inc/ai-agents.php:399
 msgid "Used in the structured data (schema.org), with the logo, the social networks and the contact shown in the site."
 msgstr ""
 
-#: inc/ai-agents.php:408
+#: inc/ai-agents.php:401
 msgid "An organization, company or collective"
 msgstr ""
 
-#: inc/ai-agents.php:409
+#: inc/ai-agents.php:402
 msgid "A person"
 msgstr ""
 
-#: inc/ai-agents.php:414
+#: inc/ai-agents.php:407
 msgid "Disable the structured data"
 msgstr ""
 
-#: inc/ai-agents.php:416
+#: inc/ai-agents.php:409
 msgid "Your SEO plugin already creates it, so the theme does not."
 msgstr ""
 
-#: inc/ai-agents.php:417
+#: inc/ai-agents.php:410
 msgid "It is turned off by itself when a SEO plugin is active."
 msgstr ""
 
-#: inc/ai-agents.php:421
+#: inc/ai-agents.php:414
 msgid "Create the llms.txt file"
 msgstr ""
 
-#: inc/ai-agents.php:422
+#: inc/ai-agents.php:415
 msgid "A summary of the public pages, posts and products for AI assistants, in the address /llms.txt. It needs friendly permalinks."
 msgstr ""
 
-#: inc/ai-agents.php:426
+#: inc/ai-agents.php:419
 msgid "Introduction of the llms.txt file"
 msgstr ""
 
-#: inc/ai-agents.php:427
+#: inc/ai-agents.php:420
 msgid "What the site is, who it is for and what is important to know."
 msgstr ""
 
@@ -438,24 +438,30 @@ msgstr ""
 msgid "Our Team"
 msgstr ""
 
-#: inc/block-converter.php:1145
+#: inc/block-converter.php:1144
+#: inc/customizer/section-contact.php:274
+#: inc/customizer/section-social.php:120
+msgid "Social network"
+msgstr ""
+
+#: inc/block-converter.php:1149
 #: inc/customizer/section-contact.php:204
 #: patterns/contact.php:29
 msgid "Address"
 msgstr ""
 
-#: inc/block-converter.php:1146
+#: inc/block-converter.php:1150
 #: inc/customizer/section-contact.php:218
 #: patterns/contact.php:39
 msgid "Phone"
 msgstr ""
 
-#: inc/block-converter.php:1148
+#: inc/block-converter.php:1152
 #: patterns/contact.php:49
 msgid "E-mail"
 msgstr ""
 
-#: inc/block-converter.php:1156
+#: inc/block-converter.php:1158
 #: inc/customizer/section-contact.php:80
 #: patterns/call-to-action.php:29
 #: patterns/hero-slides.php:37
@@ -465,7 +471,7 @@ msgstr ""
 msgid "Get in touch"
 msgstr ""
 
-#: inc/block-converter.php:1189
+#: inc/block-converter.php:1191
 #: inc/customizer/section-social.php:56
 #: patterns/social.php:17
 #: section-parts/section-social.php:8
@@ -473,37 +479,37 @@ msgid "Keep Updated"
 msgstr ""
 
 #. translators: %s: name of a section
-#: inc/block-converter.php:1252
+#: inc/block-converter.php:1254
 #, php-format
 msgid "The section \"%s\" is not from the theme and was not copied."
 msgstr ""
 
 #. translators: %s: title of a page
-#: inc/block-converter.php:1302
+#: inc/block-converter.php:1304
 #, php-format
 msgid "%s (blocks)"
 msgstr ""
 
-#: inc/block-converter.php:1318
+#: inc/block-converter.php:1320
 #: inc/block-patterns.php:188
 msgid "You are not allowed to create pages."
 msgstr ""
 
-#: inc/block-converter.php:1337
+#: inc/block-converter.php:1339
 msgid "Convert the sections to blocks"
 msgstr ""
 
-#: inc/block-converter.php:1338
+#: inc/block-converter.php:1340
 msgid "Create a draft with everything you filled in the sections of the Customizer, now in blocks. The current page is not changed: compare the two and publish the new one when you like it."
 msgstr ""
 
 #. translators: %s: title of a page
-#: inc/block-converter.php:1345
+#: inc/block-converter.php:1347
 #, php-format
 msgid "Convert \"%s\""
 msgstr ""
 
-#: inc/block-converter.php:1365
+#: inc/block-converter.php:1367
 msgid "This draft was made with the sections of the Customizer. Your current page was not changed. To use the new one, publish it and choose it as the homepage in Settings > Reading."
 msgstr ""
 
@@ -517,6 +523,7 @@ msgid "The same icons of the sections of the Customizer."
 msgstr ""
 
 #: inc/block-icon.php:57
+#: inc/customizer/section-contact.php:278
 #: inc/customizer/section-features.php:162
 #: inc/customizer/section-features.php:167
 #: inc/customizer/section-services.php:157
@@ -1018,7 +1025,7 @@ msgid "Footer"
 msgstr ""
 
 #: inc/customizer/options.php:270
-#: inc/template-tags.php:1246
+#: inc/template-tags.php:1321
 #: patterns/block-footer.php:16
 msgid "Few Rights Reserved"
 msgstr ""
@@ -1174,28 +1181,34 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: inc/customizer/section-contact.php:262
-msgid "Facebook"
+#: inc/customizer/section-contact.php:265
+msgid "Social networks"
 msgstr ""
 
-#: inc/customizer/section-contact.php:264
-msgid "Enter the name of the page url after the \"/\" (example of url https://www.facebook.com/facebook, just put facebook)"
+#: inc/customizer/section-contact.php:266
+msgid "Leave the icon empty to use the one of the network."
 msgstr ""
 
-#: inc/customizer/section-contact.php:275
-msgid "Instagram"
+#: inc/customizer/section-contact.php:269
+#: inc/customizer/section-features.php:150
+#: inc/customizer/section-services.php:149
+#: inc/customizer/section-social.php:115
+#: inc/customizer/section-team.php:149
+msgid "[live_title]"
 msgstr ""
 
-#: inc/customizer/section-contact.php:277
-msgid "Enter your Instagram username"
+#: inc/customizer/section-contact.php:271
+#: inc/customizer/section-social.php:117
+msgid "Only 9 social networks allowed"
 msgstr ""
 
-#: inc/customizer/section-contact.php:288
-msgid "Twitter"
+#: inc/customizer/section-contact.php:282
+#: inc/customizer/section-social.php:128
+msgid "URL"
 msgstr ""
 
-#: inc/customizer/section-contact.php:290
-msgid "Enter your Twitter username"
+#: inc/customizer/section-contact.php:286
+msgid "Text of the link, for example: @name"
 msgstr ""
 
 #: inc/customizer/section-content.php:15
@@ -1331,13 +1344,6 @@ msgstr ""
 
 #: inc/customizer/section-features.php:146
 msgid "Features content"
-msgstr ""
-
-#: inc/customizer/section-features.php:150
-#: inc/customizer/section-services.php:149
-#: inc/customizer/section-social.php:115
-#: inc/customizer/section-team.php:149
-msgid "[live_title]"
 msgstr ""
 
 #: inc/customizer/section-features.php:152
@@ -1826,18 +1832,6 @@ msgstr ""
 msgid "Socials"
 msgstr ""
 
-#: inc/customizer/section-social.php:117
-msgid "Only 9 social networks allowed"
-msgstr ""
-
-#: inc/customizer/section-social.php:120
-msgid "Social network"
-msgstr ""
-
-#: inc/customizer/section-social.php:128
-msgid "URL"
-msgstr ""
-
 #: inc/customizer/section-store.php:18
 msgid "Section: Store"
 msgstr ""
@@ -2152,15 +2146,15 @@ msgstr ""
 msgid "Hide Page Title"
 msgstr ""
 
-#: inc/protect-email.php:46
+#: inc/protect-email.php:56
 msgid "Show e-mail"
 msgstr ""
 
-#: inc/protect-email.php:71
+#: inc/protect-email.php:90
 msgid "Hide the e-mails from robots"
 msgstr ""
 
-#: inc/protect-email.php:72
+#: inc/protect-email.php:91
 msgid "The links to e-mails become buttons that show the address after a click. It reduces spam without the need of a form."
 msgstr ""
 
@@ -2216,11 +2210,11 @@ msgstr ""
 msgid "Install"
 msgstr ""
 
-#: inc/section-copies.php:281
+#: inc/section-copies.php:291
 msgid "Use its own sections"
 msgstr ""
 
-#: inc/section-copies.php:284
+#: inc/section-copies.php:294
 msgid "For pages with the Frontpage template. The sections start as a copy of the shared ones and are edited in the Customizer, while the page is displayed."
 msgstr ""
 
@@ -2313,29 +2307,29 @@ msgid "Your comment is awaiting moderation."
 msgstr ""
 
 #. translators: %d: number of the photo.
-#: inc/template-tags.php:1119
+#: inc/template-tags.php:1194
 #, php-format
 msgid "Photo %d"
 msgstr ""
 
 #. translators: %s: logo or name of the developer
-#: inc/template-tags.php:1234
+#: inc/template-tags.php:1309
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: inc/template-tags.php:1252
+#: inc/template-tags.php:1327
 #, php-format
 msgid "%2$s %1$s"
 msgstr ""
 
-#: inc/template-tags.php:1254
+#: inc/template-tags.php:1329
 #: patterns/block-footer.php:30
 #, php-format
 msgid "Proudly Powered by %1$s"
 msgstr ""
 
-#: inc/template-tags.php:1268
+#: inc/template-tags.php:1343
 msgid "Breadcrumbs"
 msgstr ""
 
@@ -3121,7 +3115,7 @@ msgstr ""
 msgid "Frontpage"
 msgstr ""
 
-#: template-parts/content-list.php:42
+#: template-parts/content-list.php:44
 #: template-parts/content-page.php:25
 #: template-parts/content-single.php:22
 #: template-parts/content.php:55

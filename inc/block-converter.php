@@ -1139,6 +1139,10 @@ function coletivo_convert_contact() {
 	foreach ( array_filter( array_map( 'sanitize_email', preg_split( '/\s+/', $get( 'email' ) ) ) ) as $mail ) {
 		$mails[] = $link( 'mailto:' . $mail, $mail );
 	}
+	$networks = array();
+	foreach ( coletivo_get_contact_profiles() as $profile ) {
+		$networks[] = $line( '' === $profile['network'] ? __( 'Social network', 'coletivo' ) : $profile['network'], $link( $profile['link'], $profile['text'] ) );
+	}
 	$details = coletivo_join_blocks( array(
 		coletivo_heading_block( $get( 'address_title' ), 3 ),
 		coletivo_html_to_blocks( wp_kses_post( $get( 'text' ) ) ),
@@ -1146,9 +1150,7 @@ function coletivo_convert_contact() {
 		$line( __( 'Phone', 'coletivo' ), nl2br( $get( 'phone' ), false ) ),
 		$line( 'WhatsApp', $link( 'https://api.whatsapp.com/send?phone=' . preg_replace( '/[^0-9]/', '', $get( 'whats' ) ), $get( 'whats' ) ) ),
 		$line( __( 'E-mail', 'coletivo' ), implode( '<br>', $mails ) ),
-		$line( 'Facebook', $link( 'https://www.facebook.com/' . $get( 'fb' ), $get( 'fb' ) ) ),
-		$line( 'Instagram', $link( 'https://www.instagram.com/' . $get( 'instagram' ), $get( 'instagram' ) ) ),
-		$line( 'X', $link( 'https://x.com/' . $get( 'twitter' ), $get( 'twitter' ) ) ),
+		coletivo_join_blocks( $networks ),
 	) );
 	$form    = '1' === $get( 'cf7_disable' ) ? '' : coletivo_html_to_blocks( wp_kses_post( $get( 'cf7' ) ) );
 	$items   = array_filter( array( coletivo_group_block( $form ), coletivo_group_block( $details ) ) );

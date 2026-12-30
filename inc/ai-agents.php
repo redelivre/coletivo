@@ -92,15 +92,8 @@ function coletivo_get_public_profiles() {
 		}
 	}
 	if ( 1 != get_theme_mod( 'coletivo_contact_disable' ) ) {
-		foreach ( array(
-			'fb'        => 'https://www.facebook.com/',
-			'instagram' => 'https://www.instagram.com/',
-			'twitter'   => 'https://x.com/',
-		) as $name => $url ) {
-			$user = coletivo_get_plain_text( get_theme_mod( 'coletivo_contact_' . $name ) );
-			if ( '' !== $user ) {
-				$links[] = $url . $user;
-			}
+		foreach ( coletivo_get_contact_profiles() as $profile ) {
+			$links[] = $profile['link'];
 		}
 	}
 	// Only complete addresses: "#" and "/contact" are not profiles.
