@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+## 1.9.5
+* New section: Widgets, from 1 to 4 columns ([#28](https://github.com/redelivre/coletivo/issues/28))
+
 ## 1.9.4
 * New section: Content, with the content of a page, in the normal or in the full width ([#19](https://github.com/redelivre/coletivo/issues/19))
 * Styles for the blocks of the block editor in the Content section ([#21](https://github.com/redelivre/coletivo/issues/21))

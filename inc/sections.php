@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array
  */
 function coletivo_get_default_sections_order() {
-	$sections = array( 'hero', 'features', 'yourslider', 'featuredpage', 'content', 'services', 'portfolio', 'videolightbox', 'gallery', 'team', 'news', 'contact', 'social' );
+	$sections = array( 'hero', 'features', 'yourslider', 'featuredpage', 'content', 'services', 'portfolio', 'videolightbox', 'gallery', 'team', 'widgets', 'news', 'contact', 'social' );
 	$sections = apply_filters( 'coletivo_sections_order_default_value', implode( ',', $sections ) );
 	return coletivo_parse_sections_order( $sections );
 }

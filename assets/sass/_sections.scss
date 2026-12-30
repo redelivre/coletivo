@@ -1198,3 +1198,24 @@ div.wpcf7-response-output {
 	}
 }
 
+/* Section: Widgets
+------------------------------*/
+.section-widgets .widget {
+	margin-bottom: 30px;
+}
+
+.section-widgets .widget-title {
+	font-size: 18px;
+	margin-bottom: 15px;
+}
+
+.section-widgets .widget ul {
+	padding-left: 0px;
+	list-style: none;
+}
+
+.section-widgets .widget img {
+	max-width: 100%;
+	height: auto;
+}
+

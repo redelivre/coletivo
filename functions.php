@@ -161,6 +161,21 @@ function coletivo_widgets_init() {
                 'after_title'   => '</h2>',
                 ) );
 
+        // Columns of the Widgets section.
+        for ( $i = 1; $i <= 4; $i++ ) {
+                register_sidebar(
+                        array(
+                        /* translators: %d: column number */
+                        'name'          => sprintf( esc_html__( 'Widgets Section: column %d', 'coletivo' ), $i ),
+                        'id'            => 'section-widgets-' . $i,
+                        'description'   => esc_html__( 'Shown in the Widgets section of the front page.', 'coletivo' ),
+                        'before_widget' => '<div id="%1$s" class="widget %2$s">',
+                        'after_widget'  => '</div>',
+                        'before_title'  => '<h3 class="widget-title">',
+                        'after_title'   => '</h3>',
+                        ) );
+        }
+
 }
 
 /**

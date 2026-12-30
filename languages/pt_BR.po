@@ -1406,6 +1406,21 @@ msgstr "A própria página exibida"
 msgid "Use the full width of the window?"
 msgstr "Usar toda a largura da janela?"
 
+msgid "Section: Widgets"
+msgstr "Seção: Widgets"
+
+msgid "Number of columns"
+msgstr "Número de colunas"
+
+msgid "Each column is a widget area. Add the widgets in Appearance > Widgets."
+msgstr "Cada coluna é uma área de widgets. Adicione os widgets em Aparência > Widgets."
+
+msgid "Widgets Section: column %d"
+msgstr "Seção Widgets: coluna %d"
+
+msgid "Shown in the Widgets section of the front page."
+msgstr "Aparece na seção Widgets da página inicial."
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 
