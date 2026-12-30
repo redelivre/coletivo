@@ -10,11 +10,12 @@ $coletivo_portfolio_subtitle  = get_theme_mod( 'coletivo_portfolio_subtitle', es
 $coletivo_portfolio_number    = get_theme_mod( 'coletivo_portfolio_number', '3' );
 $coletivo_portfolio_more_link = get_theme_mod( 'coletivo_portfolio_more_link', '#' );
 $coletivo_portfolio_more_text = get_theme_mod( 'coletivo_portfolio_more_text', esc_html__('See our portfolio', 'coletivo' ));
+$coletivo_portfolio_type      = get_theme_mod( 'coletivo_portfolio_post_type', 'jetpack-portfolio' );
 if ( coletivo_is_selective_refresh() ) {
     $coletivo_portfolio_disable = false;
 }
 ?>
-<?php if ( ! $coletivo_portfolio_disable  ) :
+<?php if ( ! $coletivo_portfolio_disable && is_post_type_viewable( $coletivo_portfolio_type ) ) :
 
 $desc = get_theme_mod( 'coletivo_portfolio_desc' );
 ?>
@@ -38,24 +39,14 @@ $desc = get_theme_mod( 'coletivo_portfolio_desc' );
 					<div class="blog-entry wow slideInUp">
 						<?php
 						$args = array(
-							'post_type'	=> 'jetpack-portfolio',
+							'post_type'	=> $coletivo_portfolio_type,
+							'ignore_sticky_posts' => true,
 							'posts_per_page' => $coletivo_portfolio_number,
 							'suppress_filters' => 0,
 						);
-						$query = new WP_Query( $args ); if ( $query->have_posts() ) : ?>
-							<?php /* Start the Loop */ ?>
-							<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-								<?php
-									/*
-									 * Include the Post-Format-specific template for the content.
-									 * If you want to override this in a child theme, then include a file
-									 * called content-___.php (where ___ is the Post Format name) and that will be used instead.
-									 */
-									get_template_part( 'template-parts/content', 'list' );
-								?>
-
-							<?php endwhile; ?>
-						<?php endif; ?>
+						$query = new WP_Query( $args );
+						coletivo_the_section_posts( $query, get_theme_mod( 'coletivo_portfolio_layout', 'list' ), get_theme_mod( 'coletivo_portfolio_columns', 3 ) );
+						?>
 
 						<?php if ( $coletivo_portfolio_more_link != '' ) { ?>
 						<div class="all-portfolio">
@@ -74,5 +65,4 @@ $desc = get_theme_mod( 'coletivo_portfolio_desc' );
 </section>
 <?php } ?>
 <?php endif;
-wp_reset_query();
 

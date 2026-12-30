@@ -2520,6 +2520,105 @@ section > .customize-partial-edit-shortcut {
 	padding-left: 0px;
 }
 
+/* Section: Partners
+------------------------------*/
+.partners-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 30px;
+	align-items: center;
+	margin: 0px;
+	padding: 0px;
+	list-style: none;
+	text-align: center;
+}
+
+.partners-list img {
+	max-width: 100%;
+	max-height: 120px;
+	width: auto;
+	height: auto;
+}
+
+.partners-gray img {
+	filter: grayscale(1);
+	opacity: 0.7;
+	transition: filter 0.3s, opacity 0.3s;
+}
+
+.partners-gray a:hover img, .partners-gray a:focus img {
+	filter: none;
+	opacity: 1;
+}
+
+/* Posts in cards or in a grid of images
+------------------------------*/
+.posts-columns {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 30px;
+	text-align: left;
+}
+
+.post-card {
+	position: relative;
+	overflow: hidden;
+	margin: 0px;
+}
+
+.post-card-thumb img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+}
+
+.post-card-title {
+	font-size: 18px;
+	margin: 20px 0px 10px;
+}
+
+.post-card-excerpt p {
+	margin-bottom: 0px;
+}
+
+.posts-grid .post-card-content {
+	position: absolute;
+	right: 0px;
+	bottom: 0px;
+	left: 0px;
+	padding: 40px 20px 15px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.posts-grid .post-card-title {
+	margin: 0px;
+}
+
+.posts-grid .post-card-title a {
+	color: #FFF;
+}
+
+.posts-grid .post-card-excerpt {
+	display: none;
+}
+
+@media screen and (min-width: 576px) {
+	.posts-columns {
+		grid-template-columns: repeat(min(2, var(--columns, 3)), minmax(0, 1fr));
+	}
+}
+
+@media screen and (min-width: 940px) {
+	.posts-columns {
+		grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+	}
+	.partners-list {
+		grid-template-columns: repeat(var(--columns, 4), minmax(0, 1fr));
+	}
+}
+
 /* Section: Your Slider
 ------------------------------*/
 

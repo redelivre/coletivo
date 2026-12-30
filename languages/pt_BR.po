@@ -1529,6 +1529,78 @@ msgstr "Duplicar seção"
 msgid "Remove copy"
 msgstr "Remover cópia"
 
+msgid "Section: Partners"
+msgstr "Seção: Parceiros"
+
+msgid "Partners"
+msgstr "Parceiros"
+
+msgid "Only 60 partners allowed"
+msgstr "São permitidos só 60 parceiros"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Link"
+msgstr "Link"
+
+msgid "Show the logos in gray until the mouse is over them?"
+msgstr "Mostrar os logos em cinza até passar o mouse?"
+
+msgid "Cards"
+msgstr "Cartões"
+
+msgid "Grid of images"
+msgstr "Grade de imagens"
+
+msgid "For cards and grid."
+msgstr "Para cartões e grade."
+
+msgid "Projects (Jetpack)"
+msgstr "Projetos (Jetpack)"
+
+msgid "Any type of content created by the site or by plugins."
+msgstr "Qualquer tipo de conteúdo criado pelo site ou por plugins."
+
+msgid "Recommended Plugins"
+msgstr "Plugins recomendados"
+
+msgid "None of them is required. Install only what your site is going to use."
+msgstr "Nenhum deles é obrigatório. Instale só o que o seu site vai usar."
+
+msgid "Active"
+msgstr "Ativo"
+
+msgid "Activate"
+msgstr "Ativar"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Form of the Contact section."
+msgstr "Formulário da seção Contato."
+
+msgid "Products of the Store section."
+msgstr "Produtos da seção Loja."
+
+msgid "Projects of the Portfolio section."
+msgstr "Projetos da seção Portfólio."
+
+msgid "Site in more than one language."
+msgstr "Site em mais de um idioma."
+
+msgid "Simple calendar of events."
+msgstr "Agenda de eventos simples."
+
+msgid "Complete calendar of events."
+msgstr "Agenda de eventos completa."
+
+msgid "Library of files to download."
+msgstr "Biblioteca de arquivos para baixar."
+
+msgid "Copy the options of the theme to another site."
+msgstr "Copiar as opções do tema para outro site."
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

@@ -794,6 +794,50 @@ if ( ! function_exists( 'coletivo_icon_class' ) ) {
     }
 }
 
+if ( ! function_exists( 'coletivo_get_repeatable_items' ) ) {
+    /**
+     * Get the items of a repeatable field of the Customizer.
+     *
+     * @since 2.0
+     *
+     * @param string $name
+     * @return array
+     */
+    function coletivo_get_repeatable_items( $name ) {
+        $items = get_theme_mod( $name );
+        if ( is_string( $items ) ) {
+            $items = json_decode( $items, true );
+        }
+        return is_array( $items ) ? array_filter( $items, 'is_array' ) : array();
+    }
+}
+
+if ( ! function_exists( 'coletivo_the_section_posts' ) ) {
+    /**
+     * Print the posts of the News and Portfolio sections.
+     *
+     * @since 2.0
+     *
+     * @param WP_Query $query
+     * @param string   $layout  "list", "cards" or "grid".
+     * @param int      $columns Items per row of cards and grid.
+     */
+    function coletivo_the_section_posts( $query, $layout, $columns ) {
+        $is_list = ! in_array( $layout, array( 'cards', 'grid' ), true );
+        if ( ! $is_list ) {
+            echo '<div class="posts-columns posts-' . esc_attr( $layout ) . '" style="--columns:' . absint( min( 6, max( 1, absint( $columns ) ) ) ) . '">';
+        }
+        while ( $query->have_posts() ) {
+            $query->the_post();
+            get_template_part( 'template-parts/content', $is_list ? 'list' : 'card' );
+        }
+        if ( ! $is_list ) {
+            echo '</div>';
+        }
+        wp_reset_postdata();
+    }
+}
+
 if ( ! function_exists( 'coletivo_get_section_store_items' ) ) {
     /**
      * Get the products or the product categories of the Store section.

@@ -401,6 +401,7 @@ require get_template_directory() . '/inc/extras.php';
  */
 require get_template_directory() . '/inc/sections.php';
 require get_template_directory() . '/inc/section-copies.php';
+require get_template_directory() . '/inc/recommended-plugins.php';
 require get_template_directory() . '/inc/section-styles.php';
 
 /**
