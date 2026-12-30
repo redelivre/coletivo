@@ -2,7 +2,7 @@
 	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
 	"meta": {
 		"title": "Tema Coletivo",
-		"description": "Home page of the Coletivo theme made with blocks.",
+		"description": "The Coletivo theme in the Site Editor, with pages made with blocks.",
 		"author": "viniciusdsales",
 		"categories": [
 			"themes"
@@ -34,7 +34,7 @@
 		},
 		{
 			"step": "runPHP",
-			"code": "<?php require_once '/wordpress/wp-load.php'; foreach ( array_keys( coletivo_get_block_pages() ) as $name ) { $pages[ $name ] = coletivo_create_block_page( $name, 'publish' ); } update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $pages['page-home'] );"
+			"code": "<?php require_once '/wordpress/wp-load.php'; foreach ( array_keys( coletivo_get_block_pages() ) as $name ) { $pages[ $name ] = coletivo_create_block_page( $name, 'publish' ); } update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', $pages['page-home'] ); coletivo_set_block_mode( true );"
 		}
 	]
 }

@@ -2,6 +2,18 @@
 CHANGELOG
 =========
 
+## 3.0
+* Site Editor: the header, the footer and the templates can be changed with blocks. It is off until it is turned on in Appearance > Coletivo Theme, can be tried before without changing the site, and can be turned off at any time. The sites that do not turn it on do not change
+* The Site Editor starts with the colors, the fonts, the logo, the menu, the button of the header and the widgets already chosen, and has ready combinations of colors and fonts
+* Converter: creates a draft in blocks with the sections filled in the Customizer, without changing the original page, and tells what could not be copied
+* All the sections of the home page are now patterns: partners, social networks, video, store and Hero with slides were missing
+* New styles for the groups (light, dark and primary section) and for the galleries (slides), and a block with the icons of the theme
+* Slides and rotating words in blocks have a button to pause and stop for the visitors who prefer less motion
+* The dark mode, the light animations, the accessibility, the structured data and the llms.txt file work in the block templates, and so do the headers and footers made in Elementor Pro and Beaver Themer
+* The summary of the pages made with blocks, in the structured data and in llms.txt, now includes the text of the Hero
+* The light animations also work in the grids of blocks
+* The demo in WordPress Playground opens in the Site Editor mode
+
 ## 2.7
 * Structured data (schema.org) of the site, the pages and the posts, with the logo, the social networks, the phone and the address shown in the site. It is not printed when a SEO plugin already does it, and can be disabled
 * Optional llms.txt file, a summary of the public pages, posts and products for AI assistants, with an introduction written by the owner of the site. With WooCommerce, it is added to the file of the store

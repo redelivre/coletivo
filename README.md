@@ -8,10 +8,10 @@ everyone else who appreciate good design. Is a fork of the OnePress theme,
 by Fame Themes.
 
 * Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces
-* Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
+* Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, full-site-editing, block-patterns, block-styles, wide-blocks, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 2.7
+* Stable tag: 3.0
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,16 @@ The content is up to who writes it: alternative text for the photos, captions an
 ### Is the theme ready for AI agents?
 
 The structure used by screen readers also helps the agents: headings, regions and names of links and buttons. The theme also prints structured data (schema.org) when there is no SEO plugin doing it. In Customizer > Theme Options > Search and AI agents you can say if the site belongs to an organization or a person and create the llms.txt file, that needs friendly permalinks. Pages with a password or hidden from search engines are not listed, and the e-mail is never included.
+
+### How to use the Site Editor?
+
+In Appearance > Coletivo Theme, in the Site Editor box, click "See how it looks" to try it (only you see it) and "Turn on" to use it. The header, the footer and the templates are then changed with blocks in Appearance > Editor, where there are also ready combinations of colors and fonts. The colors, the logo, the menu and the widgets of the site are the starting point, and the pages with the Frontpage template keep the sections of the Customizer. "Go back to the Customizer" undoes it at any time. It is off until you turn it on, and needs WordPress 6.6 or later.
+
+The transparent header and the layout of the blog chosen in the Customizer are not used in this mode.
+
+### How to change the sections of the Customizer to blocks?
+
+In Appearance > Coletivo Theme, in the box "Convert the sections to blocks", choose the page. The theme creates a draft with everything you filled in and tells you, in the editor, what could not be copied. The original page is not changed: compare the two, publish the new one and choose it as the homepage in Settings > Reading.
 
 ### How to build a page with blocks?
 

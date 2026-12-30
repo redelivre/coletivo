@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T19:51:28+00:00\n"
+"POT-Creation-Date: 2026-12-30T19:56:41+00:00\n"
 "Project-Id-Version: Tema Coletivo 2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
@@ -95,13 +95,13 @@ msgstr ""
 
 #: functions.php:112
 #: inc/customizer/options.php:73
-#: inc/page-builders.php:187
+#: inc/page-builders.php:210
 msgid "Primary Color"
 msgstr ""
 
 #: functions.php:117
 #: inc/customizer/options.php:52
-#: inc/page-builders.php:177
+#: inc/page-builders.php:200
 msgid "Secondary Color"
 msgstr ""
 
@@ -209,78 +209,78 @@ msgstr ""
 msgid "Follows ABNT NBR 17225 and WCAG 2.2 AA: darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines."
 msgstr ""
 
-#: inc/ai-agents.php:267
+#: inc/ai-agents.php:274
 msgid "Pages"
 msgstr ""
 
-#: inc/ai-agents.php:268
+#: inc/ai-agents.php:275
 msgid "Portfolio"
 msgstr ""
 
-#: inc/ai-agents.php:269
+#: inc/ai-agents.php:276
 #: inc/customizer/section-store.php:28
 msgid "Products"
 msgstr ""
 
-#: inc/ai-agents.php:270
+#: inc/ai-agents.php:277
 msgid "Posts"
 msgstr ""
 
-#: inc/ai-agents.php:296
+#: inc/ai-agents.php:303
 #: inc/block-patterns.php:142
 #: patterns/contact.php:18
 msgid "Contact"
 msgstr ""
 
-#: inc/ai-agents.php:392
+#: inc/ai-agents.php:399
 msgid "Search and AI agents"
 msgstr ""
 
-#: inc/ai-agents.php:393
+#: inc/ai-agents.php:400
 msgid "Helps search engines and AI assistants to understand the site."
 msgstr ""
 
-#: inc/ai-agents.php:398
+#: inc/ai-agents.php:405
 msgid "The site belongs to"
 msgstr ""
 
-#: inc/ai-agents.php:399
+#: inc/ai-agents.php:406
 msgid "Used in the structured data (schema.org), with the logo, the social networks and the contact shown in the site."
 msgstr ""
 
-#: inc/ai-agents.php:401
+#: inc/ai-agents.php:408
 msgid "An organization, company or collective"
 msgstr ""
 
-#: inc/ai-agents.php:402
+#: inc/ai-agents.php:409
 msgid "A person"
 msgstr ""
 
-#: inc/ai-agents.php:407
+#: inc/ai-agents.php:414
 msgid "Disable the structured data"
 msgstr ""
 
-#: inc/ai-agents.php:409
+#: inc/ai-agents.php:416
 msgid "Your SEO plugin already creates it, so the theme does not."
 msgstr ""
 
-#: inc/ai-agents.php:410
+#: inc/ai-agents.php:417
 msgid "It is turned off by itself when a SEO plugin is active."
 msgstr ""
 
-#: inc/ai-agents.php:414
+#: inc/ai-agents.php:421
 msgid "Create the llms.txt file"
 msgstr ""
 
-#: inc/ai-agents.php:415
+#: inc/ai-agents.php:422
 msgid "A summary of the public pages, posts and products for AI assistants, in the address /llms.txt. It needs friendly permalinks."
 msgstr ""
 
-#: inc/ai-agents.php:419
+#: inc/ai-agents.php:426
 msgid "Introduction of the llms.txt file"
 msgstr ""
 
-#: inc/ai-agents.php:420
+#: inc/ai-agents.php:427
 msgid "What the site is, who it is for and what is important to know."
 msgstr ""
 
@@ -309,153 +309,153 @@ msgstr ""
 msgid "Light animations, also in the pages with the Blocks template. They are not shown to visitors who prefer less motion."
 msgstr ""
 
-#: inc/block-converter.php:650
-#: inc/block-converter.php:654
+#: inc/block-converter.php:652
+#: inc/block-converter.php:656
 #: patterns/hero-slides.php:28
 #: patterns/hero-split.php:19
 #: patterns/hero.php:18
 msgid "Say what you do in one sentence"
 msgstr ""
 
-#: inc/block-converter.php:655
+#: inc/block-converter.php:657
 #: patterns/hero-slides.php:32
 #: patterns/hero-split.php:23
 #: patterns/hero.php:22
 msgid "Tell who it is for and what changes in the life of who arrives here."
 msgstr ""
 
-#: inc/block-converter.php:658
-#: inc/block-converter.php:865
+#: inc/block-converter.php:660
+#: inc/block-converter.php:867
 #: inc/customizer/section-services.php:65
 #: section-parts/section-hero.php:85
 #: section-parts/section-services.php:8
 msgid "Our Services"
 msgstr ""
 
-#: inc/block-converter.php:659
+#: inc/block-converter.php:661
 #: inc/customizer/section-services.php:51
 #: section-parts/section-services.php:6
 msgid "services"
 msgstr ""
 
-#: inc/block-converter.php:664
+#: inc/block-converter.php:666
 #: inc/customizer/section-hero.php:324
 #: section-parts/section-hero.php:87
 msgid "Get Started"
 msgstr ""
 
-#: inc/block-converter.php:665
+#: inc/block-converter.php:667
 #: inc/customizer/section-contact.php:66
 #: section-parts/section-contact.php:6
 msgid "contact"
 msgstr ""
 
-#: inc/block-converter.php:768
+#: inc/block-converter.php:770
 #: inc/customizer/section-features.php:65
 #: section-parts/section-features.php:8
 msgid "Features"
 msgstr ""
 
-#: inc/block-converter.php:768
+#: inc/block-converter.php:770
 #: section-parts/section-features.php:9
 msgid "Why choose Us"
 msgstr ""
 
-#: inc/block-converter.php:781
+#: inc/block-converter.php:783
 #: inc/customizer/section-yourslider.php:73
 #: section-parts/section-yourslider.php:8
 msgid "Your Slider"
 msgstr ""
 
-#: inc/block-converter.php:781
+#: inc/block-converter.php:783
 #: inc/customizer/section-yourslider.php:87
 #: section-parts/section-yourslider.php:9
 msgid "See all we Do"
 msgstr ""
 
 #. translators: %s: title of a page
-#: inc/block-converter.php:795
+#: inc/block-converter.php:797
 #, php-format
 msgid "The page \"%s\" was made with a page builder: only its text was copied."
 msgstr ""
 
-#: inc/block-converter.php:816
+#: inc/block-converter.php:818
 #: inc/customizer/section-featuredpage.php:122
 #: section-parts/section-featuredpage.php:8
 msgid "Discover"
 msgstr ""
 
-#: inc/block-converter.php:902
+#: inc/block-converter.php:904
 #: inc/customizer/section-portfolio.php:94
 #: section-parts/section-portfolio.php:8
 msgid "Our Work"
 msgstr ""
 
-#: inc/block-converter.php:907
+#: inc/block-converter.php:909
 #: section-parts/section-portfolio.php:12
 msgid "See our portfolio"
 msgstr ""
 
-#: inc/block-converter.php:938
+#: inc/block-converter.php:940
 msgid "The posts are now in order of date: the list in blocks does not have the order chosen in the Customizer."
 msgstr ""
 
-#: inc/block-converter.php:944
+#: inc/block-converter.php:946
 #: inc/customizer/section-news.php:65
 #: section-parts/section-news.php:8
 msgid "Latest News"
 msgstr ""
 
-#: inc/block-converter.php:946
+#: inc/block-converter.php:948
 #: inc/customizer/section-news.php:173
 #: section-parts/section-news.php:12
 msgid "Read Our Blog"
 msgstr ""
 
-#: inc/block-converter.php:1001
+#: inc/block-converter.php:1003
 #: inc/customizer/section-store.php:70
 #: patterns/store.php:42
 #: section-parts/section-store.php:10
 msgid "Browse our store"
 msgstr ""
 
-#: inc/block-converter.php:1045
+#: inc/block-converter.php:1047
 #: inc/customizer/section-gallery.php:65
 #: patterns/gallery.php:18
 #: section-parts/section-gallery.php:8
 msgid "Gallery"
 msgstr ""
 
-#: inc/block-converter.php:1048
+#: inc/block-converter.php:1050
 #: inc/customizer/section-gallery.php:268
 #: section-parts/section-gallery.php:41
 msgid "View More"
 msgstr ""
 
-#: inc/block-converter.php:1078
+#: inc/block-converter.php:1080
 #: inc/customizer/section-team.php:65
 #: section-parts/section-team.php:8
 msgid "Our Team"
 msgstr ""
 
-#: inc/block-converter.php:1143
+#: inc/block-converter.php:1145
 #: inc/customizer/section-contact.php:204
 #: patterns/contact.php:29
 msgid "Address"
 msgstr ""
 
-#: inc/block-converter.php:1144
+#: inc/block-converter.php:1146
 #: inc/customizer/section-contact.php:218
 #: patterns/contact.php:39
 msgid "Phone"
 msgstr ""
 
-#: inc/block-converter.php:1146
+#: inc/block-converter.php:1148
 #: patterns/contact.php:49
 msgid "E-mail"
 msgstr ""
 
-#: inc/block-converter.php:1154
+#: inc/block-converter.php:1156
 #: inc/customizer/section-contact.php:80
 #: patterns/call-to-action.php:29
 #: patterns/hero-slides.php:37
@@ -465,7 +465,7 @@ msgstr ""
 msgid "Get in touch"
 msgstr ""
 
-#: inc/block-converter.php:1187
+#: inc/block-converter.php:1189
 #: inc/customizer/section-social.php:56
 #: patterns/social.php:17
 #: section-parts/section-social.php:8
@@ -473,37 +473,37 @@ msgid "Keep Updated"
 msgstr ""
 
 #. translators: %s: name of a section
-#: inc/block-converter.php:1250
+#: inc/block-converter.php:1252
 #, php-format
 msgid "The section \"%s\" is not from the theme and was not copied."
 msgstr ""
 
 #. translators: %s: title of a page
-#: inc/block-converter.php:1300
+#: inc/block-converter.php:1302
 #, php-format
 msgid "%s (blocks)"
 msgstr ""
 
-#: inc/block-converter.php:1316
+#: inc/block-converter.php:1318
 #: inc/block-patterns.php:178
 msgid "You are not allowed to create pages."
 msgstr ""
 
-#: inc/block-converter.php:1335
+#: inc/block-converter.php:1337
 msgid "Convert the sections to blocks"
 msgstr ""
 
-#: inc/block-converter.php:1336
+#: inc/block-converter.php:1338
 msgid "Create a draft with everything you filled in the sections of the Customizer, now in blocks. The current page is not changed: compare the two and publish the new one when you like it."
 msgstr ""
 
 #. translators: %s: title of a page
-#: inc/block-converter.php:1343
+#: inc/block-converter.php:1345
 #, php-format
 msgid "Convert \"%s\""
 msgstr ""
 
-#: inc/block-converter.php:1363
+#: inc/block-converter.php:1365
 msgid "This draft was made with the sections of the Customizer. Your current page was not changed. To use the new one, publish it and choose it as the homepage in Settings > Reading."
 msgstr ""
 
@@ -602,49 +602,49 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#: inc/block-theme.php:320
-#: inc/block-theme.php:363
+#: inc/block-theme.php:335
+#: inc/block-theme.php:378
 msgid "Dark mode button"
 msgstr ""
 
-#: inc/block-theme.php:337
+#: inc/block-theme.php:352
 #: inc/dark-mode.php:158
 msgid "Dark mode"
 msgstr ""
 
-#: inc/block-theme.php:364
+#: inc/block-theme.php:379
 msgid "It is shown when the button of the dark mode is on in the Customizer, in Theme Options."
 msgstr ""
 
-#: inc/block-theme.php:420
+#: inc/block-theme.php:435
 msgid "You are not allowed to change the theme."
 msgstr ""
 
-#: inc/block-theme.php:435
+#: inc/block-theme.php:450
 msgid "Site Editor"
 msgstr ""
 
-#: inc/block-theme.php:437
+#: inc/block-theme.php:452
 msgid "The header, the footer and the templates are changed in the Site Editor. The sections of the front page, the dark mode and the accessibility are still in the Customizer."
 msgstr ""
 
-#: inc/block-theme.php:439
+#: inc/block-theme.php:454
 msgid "Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are shown as blocks. You can go back at any time."
 msgstr ""
 
-#: inc/block-theme.php:446
+#: inc/block-theme.php:461
 msgid "Open the Site Editor"
 msgstr ""
 
-#: inc/block-theme.php:447
+#: inc/block-theme.php:462
 msgid "Go back to the Customizer"
 msgstr ""
 
-#: inc/block-theme.php:449
+#: inc/block-theme.php:464
 msgid "Turn on"
 msgstr ""
 
-#: inc/block-theme.php:450
+#: inc/block-theme.php:465
 msgid "See how it looks"
 msgstr ""
 
@@ -2088,31 +2088,31 @@ msgstr ""
 msgid "Hooray! There are no required actions for you right now."
 msgstr ""
 
-#: inc/page-builders.php:172
+#: inc/page-builders.php:195
 msgid "Titles"
 msgstr ""
 
-#: inc/page-builders.php:182
+#: inc/page-builders.php:205
 msgid "Text"
 msgstr ""
 
-#: inc/page-builders.php:200
+#: inc/page-builders.php:223
 msgid "You are not allowed to change the options of the theme."
 msgstr ""
 
-#: inc/page-builders.php:238
+#: inc/page-builders.php:261
 msgid "Elementor"
 msgstr ""
 
-#: inc/page-builders.php:240
+#: inc/page-builders.php:263
 msgid "Done. Elementor now uses the colors and fonts of the theme."
 msgstr ""
 
-#: inc/page-builders.php:242
+#: inc/page-builders.php:265
 msgid "Use the colors and fonts of the theme in Elementor and start the new pages in full width. It replaces the four global colors and fonts of Elementor."
 msgstr ""
 
-#: inc/page-builders.php:246
+#: inc/page-builders.php:269
 msgid "Use the look of the theme"
 msgstr ""
 
