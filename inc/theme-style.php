@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return bool
  */
 function coletivo_is_modern_style() {
-	return 'modern' === get_theme_mod( 'coletivo_style', 'classic' );
+	return coletivo_is_block_mode() || 'modern' === get_theme_mod( 'coletivo_style', 'classic' );
 }
 
 /**
@@ -117,6 +117,12 @@ function coletivo_get_light_color() {
  * @return string
  */
 function coletivo_get_modern_variables() {
+	if ( coletivo_is_block_mode() ) {
+		// The colors and the fonts are chosen in the Site Editor.
+		return ':root{--primary:var(--wp--preset--color--primary);--on-primary:var(--wp--preset--color--white);--primary-text:var(--wp--preset--color--primary);'
+			. '--secondary:var(--wp--preset--color--secondary);--on-secondary:var(--wp--preset--color--white);'
+			. '--font-title:var(--wp--preset--font-family--title);--font-text:var(--wp--preset--font-family--text);}';
+	}
 	$primary   = coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' );
 	$secondary = coletivo_get_secondary_color();
 	$is_light  = function( $color ) {
@@ -149,7 +155,8 @@ function coletivo_modern_style_scripts() {
 	}
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	$uri     = get_template_directory_uri() . '/assets/css/';
-	if ( 'system' !== get_theme_mod( 'coletivo_modern_fonts', 'theme' ) ) {
+	// In the block mode the fonts come from theme.json.
+	if ( ! coletivo_is_block_mode() && 'system' !== get_theme_mod( 'coletivo_modern_fonts', 'theme' ) ) {
 		wp_enqueue_style( 'coletivo-modern-fonts', $uri . 'modern-fonts.css', array(), $version );
 	}
 	wp_enqueue_style( 'coletivo-modern-blocks', $uri . 'modern-blocks.css', array( 'coletivo-style' ), $version );
@@ -234,7 +241,7 @@ function coletivo_modern_editor_style() {
 	if ( ! coletivo_is_modern_style() ) {
 		return;
 	}
-	if ( 'system' !== get_theme_mod( 'coletivo_modern_fonts', 'theme' ) ) {
+	if ( ! coletivo_is_block_mode() && 'system' !== get_theme_mod( 'coletivo_modern_fonts', 'theme' ) ) {
 		add_editor_style( 'assets/css/modern-fonts.css' );
 	}
 	add_editor_style( array( 'assets/css/modern-blocks.css', 'assets/css/modern-editor.css' ) );

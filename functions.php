@@ -11,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// Before anything else, because it tells WordPress the type of the theme.
+require get_template_directory() . '/inc/block-theme.php';
+
 /**
  * Use the Spanish translation in all Spanish locales, e.g. es_MX and es_AR.
  *

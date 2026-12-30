@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Lagoon",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#0b7285"
+				},
+				{
+					"slug": "secondary",
+					"name": "Secondary",
+					"color": "#10272e"
+				},
+				{
+					"slug": "dark",
+					"name": "Dark",
+					"color": "#10181b"
+				},
+				{
+					"slug": "gray",
+					"name": "Gray",
+					"color": "#5b686d"
+				},
+				{
+					"slug": "light",
+					"name": "Light",
+					"color": "#eef5f6"
+				},
+				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				}
+			]
+		}
+	}
+}
