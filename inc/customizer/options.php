@@ -33,6 +33,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 		)
 	);
 
+	coletivo_customize_add_field( $wp_customize, 'coletivo_style', 'coletivo_global_settings', array(
+		'type'        => 'select',
+		'label'       => esc_html__( 'Style', 'coletivo' ),
+		'description' => esc_html__( 'The Modern style changes fonts, spacing, buttons and cards. The content is the same.', 'coletivo' ),
+		'priority'    => 0,
+		'choices'     => array(
+			'classic' => esc_html__( 'Classic', 'coletivo' ),
+			'modern'  => esc_html__( 'Modern', 'coletivo' ),
+		),
+	), 'classic', 'coletivo_sanitize_choice' );
+	$wp_customize->add_setting( 'coletivo_secondary_color', array(
+		'default'              => '#10272e',
+		'sanitize_callback'    => 'sanitize_hex_color_no_hash',
+		'sanitize_js_callback' => 'maybe_hash_hex_color',
+	) );
+	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'coletivo_secondary_color', array(
+		'label'           => esc_html__( 'Secondary Color', 'coletivo' ),
+		'description'     => esc_html__( 'Footer, Counter section and Hero of the Modern style.', 'coletivo' ),
+		'section'         => 'coletivo_global_settings',
+		'priority'        => 2,
+		'active_callback' => 'coletivo_is_modern_style',
+	) ) );
+	coletivo_customize_add_field( $wp_customize, 'coletivo_modern_fonts', 'coletivo_global_settings', array(
+		'type'            => 'select',
+		'label'           => esc_html__( 'Fonts', 'coletivo' ),
+		'priority'        => 3,
+		'active_callback' => 'coletivo_is_modern_style',
+		'choices'         => array(
+			'theme'  => 'Bricolage Grotesque + Figtree',
+			'system' => esc_html__( 'Fonts of the device', 'coletivo' ),
+		),
+	), 'theme', 'coletivo_sanitize_choice' );
+
 	// Primary Color
 	$wp_customize->add_setting( 'coletivo_primary_color', array('sanitize_callback' => 'sanitize_hex_color_no_hash', 'sanitize_js_callback' => 'maybe_hash_hex_color', 'default' => '#03c4eb' ) );
 	$wp_customize->add_control( new WP_Customize_Color_Control( $wp_customize, 'coletivo_primary_color',

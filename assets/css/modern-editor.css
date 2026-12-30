@@ -1,0 +1,20 @@
+/* Modern style: text in the editors, after modern-blocks.css. */
+body {
+	color: var(--text);
+	font-family: var(--font-text);
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .editor-post-title__input {
+	color: var(--heading);
+	font-family: var(--font-title);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.15;
+	text-transform: none;
+}
+
+a {
+	color: var(--primary-text);
+}

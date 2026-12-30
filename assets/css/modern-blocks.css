@@ -1,0 +1,256 @@
+/*
+ * Modern style: variables and blocks. Loaded in the site and in the editors,
+ * so what is edited looks like what is published.
+ */
+:root {
+	--font-title: system-ui, sans-serif;
+	--font-text: system-ui, sans-serif;
+	--text: #3b484d;
+	--heading: #10181b;
+	--line: color-mix(in srgb, var(--secondary) 14%, #fff);
+	--tint: color-mix(in srgb, var(--primary) 7%, #fff);
+	--radius: 16px;
+	--radius-small: 10px;
+	--section-space: clamp(3.5rem, 8vw, 7rem);
+}
+
+/* Buttons
+------------------------------*/
+.wp-block-button .wp-block-button__link, .wp-block-file .wp-block-file__button, .wp-block-search .wp-block-search__button {
+	padding: 0.8em 1.5em;
+	border-radius: 999px;
+	font-family: var(--font-text);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-decoration: none;
+	text-transform: none;
+}
+
+.wp-block-button .wp-block-button__link[class*="-font-size"] {
+	font-size: inherit;
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background), .wp-block-file .wp-block-file__button, .wp-block-search .wp-block-search__button {
+	background-color: var(--primary);
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-text-color), .wp-block-file .wp-block-file__button, .wp-block-search .wp-block-search__button {
+	color: var(--on-primary);
+}
+
+.wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background-color: var(--secondary);
+	color: var(--on-secondary);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link {
+	border-width: 2px;
+	border-style: solid;
+	padding: calc(0.8em - 2px) calc(1.5em - 2px);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:not(.has-background) {
+	background: transparent;
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link:not(.has-text-color) {
+	color: inherit;
+}
+
+.wp-block-search .wp-block-search__input {
+	min-width: 0;
+	padding: 0.75em 1em;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-small);
+}
+
+/* Media
+------------------------------*/
+.wp-block-image, .wp-block-gallery, .wp-block-video, .wp-block-embed, .wp-block-cover, .wp-block-media-text, .wp-block-table, .wp-block-columns, .wp-block-buttons {
+	margin-block: 2rem;
+}
+
+:is(.wp-block-column, .wp-block-group, .wp-block-cover__inner-container, .wp-block-media-text__content) > :first-child {
+	margin-top: 0;
+}
+
+:is(.wp-block-column, .wp-block-group, .wp-block-cover__inner-container, .wp-block-media-text__content) > :last-child {
+	margin-bottom: 0;
+}
+
+/* :where() keeps the radius chosen in the block. */
+:where(.wp-block-image:not(.alignfull, .is-style-rounded) img, .wp-block-gallery .wp-block-image img, .wp-block-video video, .wp-block-media-text:not(.alignfull) .wp-block-media-text__media img, .wp-block-cover:not(.alignfull), .wp-block-post-featured-image img) {
+	border-radius: var(--radius);
+}
+
+:is(.wp-block-image, .wp-block-gallery, .wp-block-video, .wp-block-embed, .wp-block-table) :is(figcaption, .wp-element-caption) {
+	margin-top: 0.75rem;
+	color: inherit;
+	font-size: 0.9375rem;
+	opacity: 0.8;
+	text-align: left;
+}
+
+.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+	margin: 0;
+	color: #fff;
+	opacity: 1;
+}
+
+/* Containers
+------------------------------*/
+.wp-block-group.has-background:not(.alignfull) {
+	border-radius: var(--radius);
+}
+
+:where(.wp-block-group.has-background, .wp-block-column.has-background) {
+	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.wp-block-column.has-background {
+	border-radius: var(--radius);
+}
+
+/* The text follows the color chosen in the container. */
+:is(.wp-block-group, .wp-block-column, .wp-block-columns, .wp-block-media-text).has-text-color :is(h1, h2, h3, h4, h5, h6):not(.has-text-color),
+.wp-block-cover :is(h1, h2, h3, h4, h5, h6, p):not(.has-text-color),
+:is(.wp-block-group, .wp-block-column, .wp-block-columns, .wp-block-media-text).has-text-color:not(.has-link-color) a:not(.wp-element-button),
+.wp-block-cover a:not(.wp-element-button) {
+	color: inherit;
+}
+
+:is(.wp-block-group, .wp-block-column, .wp-block-columns, .wp-block-media-text).has-text-color p a, .wp-block-cover p a {
+	text-decoration: underline;
+}
+
+/* Text
+------------------------------*/
+.wp-block-quote.wp-block-quote {
+	margin-block: 2rem;
+	padding: 0;
+	border: 0;
+	font-style: normal;
+}
+
+.wp-block-quote.wp-block-quote:not(.has-background) {
+	background: none;
+}
+
+.wp-block-quote.wp-block-quote.has-background {
+	padding: 1.5rem 2rem;
+	border-radius: var(--radius);
+}
+
+.wp-block-quote.wp-block-quote p {
+	font-family: var(--font-title);
+	font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+	font-style: normal;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+}
+
+.wp-block-quote.wp-block-quote:not(.has-text-color) p {
+	color: var(--heading);
+}
+
+:is(.wp-block-quote, .wp-block-pullquote) cite {
+	display: block;
+	margin-top: 1rem;
+	font-size: 1rem;
+	font-style: normal;
+	font-weight: 500;
+	text-transform: none;
+}
+
+.wp-block-pullquote.wp-block-pullquote {
+	padding: 2rem 0;
+	border-block: 1px solid var(--line);
+}
+
+.wp-block-pullquote.wp-block-pullquote blockquote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+
+.wp-block-table.wp-block-table table {
+	border: 0;
+	border-collapse: collapse;
+}
+
+.wp-block-table.wp-block-table :is(th, td) {
+	padding: 0.75em 1em;
+	font-size: 1rem;
+	border: 0;
+	border-bottom: 1px solid var(--line);
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.wp-block-table :is(th, td):not([class*="has-text-align"]) {
+	text-align: left;
+}
+
+.wp-block-table thead {
+	border-bottom: 2px solid currentColor;
+}
+
+.wp-block-table.is-style-stripes {
+	border-bottom: 0;
+}
+
+.wp-block-table.is-style-stripes tbody tr:nth-child(odd) {
+	background-color: var(--tint);
+}
+
+.wp-block-separator.wp-block-separator:not(.is-style-dots) {
+	height: 0;
+	margin-block: 3rem;
+	border: 0;
+	border-top: 1px solid currentColor;
+	background: none;
+}
+
+.wp-block-separator.wp-block-separator:not(.has-text-color) {
+	color: var(--line);
+}
+
+:is(.wp-block-code, .wp-block-preformatted, .wp-block-verse) {
+	padding: 1.25rem 1.5rem;
+	border: 0;
+	border-radius: var(--radius-small);
+}
+
+:is(.wp-block-code, .wp-block-preformatted, .wp-block-verse):not(.has-background) {
+	background: var(--tint);
+}
+
+.wp-block-details {
+	padding-block: 1rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.wp-block-details summary {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+/* Lists of posts
+------------------------------*/
+:is(.wp-block-latest-posts, .wp-block-post-title) a {
+	text-decoration: none;
+}
+
+:is(.wp-block-latest-posts, .wp-block-post-title) a:hover {
+	text-decoration: underline;
+}
+
+.wp-block-latest-posts__post-title {
+	font-family: var(--font-title);
+	font-size: 1.25rem;
+	font-weight: 700;
+}

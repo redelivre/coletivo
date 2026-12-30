@@ -319,7 +319,7 @@ function coletivo_scripts() {
             $coletivo_js_settings['is_home'] = 1;
         }
     }
-        wp_localize_script( 'jquery', 'coletivo_js_settings', $coletivo_js_settings );
+        wp_localize_script( 'jquery', 'coletivo_js_settings', apply_filters( 'coletivo_js_settings', $coletivo_js_settings ) );
 
 }
 add_action( 'wp_enqueue_scripts', 'coletivo_scripts' );
@@ -477,6 +477,7 @@ require get_template_directory() . '/inc/extras.php';
  */
 require get_template_directory() . '/inc/sections.php';
 require get_template_directory() . '/inc/section-copies.php';
+require get_template_directory() . '/inc/theme-style.php';
 require get_template_directory() . '/inc/recommended-plugins.php';
 require get_template_directory() . '/inc/section-styles.php';
 
