@@ -2557,6 +2557,102 @@ msgstr "Portfólio"
 msgid "Posts"
 msgstr "Posts"
 
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Primária"
+
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "Secundária"
+
+msgctxt "Color name"
+msgid "Dark"
+msgstr "Escuro"
+
+msgctxt "Color name"
+msgid "Gray"
+msgstr "Cinza"
+
+msgctxt "Color name"
+msgid "Light"
+msgstr "Claro"
+
+msgctxt "Color name"
+msgid "White"
+msgstr "Branco"
+
+msgctxt "Space size name"
+msgid "Section"
+msgstr "Seção"
+
+msgctxt "Font family name"
+msgid "Bricolage Grotesque"
+msgstr "Bricolage Grotesque"
+
+msgctxt "Font family name"
+msgid "Figtree"
+msgstr "Figtree"
+
+msgctxt "Font family name"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Pequeno"
+
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Médio"
+
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "Extra grande"
+
+msgctxt "Font size name"
+msgid "Huge"
+msgstr "Enorme"
+
+msgctxt "Style variation name"
+msgid "Amber"
+msgstr "Âmbar"
+
+msgctxt "Style variation name"
+msgid "Clay"
+msgstr "Barro"
+
+msgctxt "Style variation name"
+msgid "Flamingo"
+msgstr "Flamingo"
+
+msgctxt "Style variation name"
+msgid "Forest"
+msgstr "Mata"
+
+msgctxt "Style variation name"
+msgid "Graphite"
+msgstr "Grafite"
+
+msgctxt "Style variation name"
+msgid "Lagoon"
+msgstr "Lagoa"
+
+msgctxt "Style variation name"
+msgid "Night"
+msgstr "Noite"
+
+msgctxt "Style variation name"
+msgid "Wine"
+msgstr "Vinho"
+
+msgctxt "Style variation name"
+msgid "System fonts"
+msgstr "Fontes do sistema"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 

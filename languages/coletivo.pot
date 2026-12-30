@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T19:14:36+00:00\n"
+"POT-Creation-Date: 2026-12-30T19:24:37+00:00\n"
 "Project-Id-Version: Tema Coletivo 2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
@@ -82,91 +82,91 @@ msgstr ""
 msgid "Back To Top"
 msgstr ""
 
-#: functions.php:80
+#: functions.php:83
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:81
+#: functions.php:84
 msgid "Page Menu"
 msgstr ""
 
-#: functions.php:109
+#: functions.php:112
 #: inc/customizer/options.php:73
 #: inc/page-builders.php:187
 msgid "Primary Color"
 msgstr ""
 
-#: functions.php:114
+#: functions.php:117
 #: inc/customizer/options.php:52
 #: inc/page-builders.php:177
 msgid "Secondary Color"
 msgstr ""
 
-#: functions.php:119
+#: functions.php:122
 #: inc/dark-mode.php:24
 msgid "Dark"
 msgstr ""
 
-#: functions.php:124
+#: functions.php:127
 msgid "Gray"
 msgstr ""
 
-#: functions.php:129
+#: functions.php:132
 #: inc/dark-mode.php:23
 msgid "Light"
 msgstr ""
 
-#: functions.php:134
+#: functions.php:137
 msgid "White"
 msgstr ""
 
-#: functions.php:200
+#: functions.php:203
 #: inc/customizer/options.php:118
 #: sidebar-page.php:18
 #: sidebar.php:18
 msgid "Sidebar"
 msgstr ""
 
-#: functions.php:202
+#: functions.php:205
 msgid "Default sidebar for blog template"
 msgstr ""
 
-#: functions.php:211
+#: functions.php:214
 msgid "Page"
 msgstr ""
 
-#: functions.php:213
+#: functions.php:216
 msgid "Sidebar for template With Sidebar"
 msgstr ""
 
 #. translators: %d: column number
-#: functions.php:224
+#: functions.php:227
 #, php-format
 msgid "Footer: column %d"
 msgstr ""
 
-#: functions.php:226
+#: functions.php:229
 msgid "Only the columns with widgets are shown."
 msgstr ""
 
 #. translators: %d: column number
-#: functions.php:240
+#: functions.php:243
 #, php-format
 msgid "Widgets Section: column %d"
 msgstr ""
 
-#: functions.php:242
+#: functions.php:245
 msgid "Shown in the Widgets section of the front page."
 msgstr ""
 
 #. Translators: If there are characters in your language that are not supported by Open Sans, translate this to 'off'. Do not translate into your own language.
-#: functions.php:355
+#: functions.php:358
 msgctxt "Open Sans font: on or off"
 msgid "on"
 msgstr ""
 
 #. Translators: If there are characters in your language that are not supported by Raleway, translate this to 'off'. Do not translate into your own language.
-#: functions.php:361
+#: functions.php:364
 msgctxt "Raleway font: on or off"
 msgid "on"
 msgstr ""
@@ -2109,23 +2109,23 @@ msgstr ""
 msgid "Breadcrumbs"
 msgstr ""
 
-#: inc/theme-style.php:248
+#: inc/theme-style.php:255
 msgid "Small"
 msgstr ""
 
-#: inc/theme-style.php:253
+#: inc/theme-style.php:260
 msgid "Medium"
 msgstr ""
 
-#: inc/theme-style.php:258
+#: inc/theme-style.php:265
 msgid "Large"
 msgstr ""
 
-#: inc/theme-style.php:263
+#: inc/theme-style.php:270
 msgid "Extra large"
 msgstr ""
 
-#: inc/theme-style.php:268
+#: inc/theme-style.php:275
 msgid "Huge"
 msgstr ""
 
@@ -2806,4 +2806,173 @@ msgstr ""
 #. Template Name of the theme
 #: template-withsidebar.php:4
 msgid "With Sidebar"
+msgstr ""
+
+#: theme.json
+#: styles/colors/amber.json
+#: styles/colors/clay.json
+#: styles/colors/flamingo.json
+#: styles/colors/forest.json
+#: styles/colors/graphite.json
+#: styles/colors/lagoon.json
+#: styles/colors/night.json
+#: styles/colors/wine.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+#: styles/colors/amber.json
+#: styles/colors/clay.json
+#: styles/colors/flamingo.json
+#: styles/colors/forest.json
+#: styles/colors/graphite.json
+#: styles/colors/lagoon.json
+#: styles/colors/night.json
+#: styles/colors/wine.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr ""
+
+#: theme.json
+#: styles/colors/amber.json
+#: styles/colors/clay.json
+#: styles/colors/flamingo.json
+#: styles/colors/forest.json
+#: styles/colors/graphite.json
+#: styles/colors/lagoon.json
+#: styles/colors/night.json
+#: styles/colors/wine.json
+msgctxt "Color name"
+msgid "Dark"
+msgstr ""
+
+#: theme.json
+#: styles/colors/amber.json
+#: styles/colors/clay.json
+#: styles/colors/flamingo.json
+#: styles/colors/forest.json
+#: styles/colors/graphite.json
+#: styles/colors/lagoon.json
+#: styles/colors/night.json
+#: styles/colors/wine.json
+msgctxt "Color name"
+msgid "Gray"
+msgstr ""
+
+#: theme.json
+#: styles/colors/amber.json
+#: styles/colors/clay.json
+#: styles/colors/flamingo.json
+#: styles/colors/forest.json
+#: styles/colors/graphite.json
+#: styles/colors/lagoon.json
+#: styles/colors/night.json
+#: styles/colors/wine.json
+msgctxt "Color name"
+msgid "Light"
+msgstr ""
+
+#: theme.json
+#: styles/colors/amber.json
+#: styles/colors/clay.json
+#: styles/colors/flamingo.json
+#: styles/colors/forest.json
+#: styles/colors/graphite.json
+#: styles/colors/lagoon.json
+#: styles/colors/night.json
+#: styles/colors/wine.json
+msgctxt "Color name"
+msgid "White"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Section"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Bricolage Grotesque"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Figtree"
+msgstr ""
+
+#: theme.json
+#: styles/typography/system.json
+msgctxt "Font family name"
+msgid "System"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr ""
+
+#: styles/colors/amber.json
+msgctxt "Style variation name"
+msgid "Amber"
+msgstr ""
+
+#: styles/colors/clay.json
+msgctxt "Style variation name"
+msgid "Clay"
+msgstr ""
+
+#: styles/colors/flamingo.json
+msgctxt "Style variation name"
+msgid "Flamingo"
+msgstr ""
+
+#: styles/colors/forest.json
+msgctxt "Style variation name"
+msgid "Forest"
+msgstr ""
+
+#: styles/colors/graphite.json
+msgctxt "Style variation name"
+msgid "Graphite"
+msgstr ""
+
+#: styles/colors/lagoon.json
+msgctxt "Style variation name"
+msgid "Lagoon"
+msgstr ""
+
+#: styles/colors/night.json
+msgctxt "Style variation name"
+msgid "Night"
+msgstr ""
+
+#: styles/colors/wine.json
+msgctxt "Style variation name"
+msgid "Wine"
+msgstr ""
+
+#: styles/typography/system.json
+msgctxt "Style variation name"
+msgid "System fonts"
 msgstr ""

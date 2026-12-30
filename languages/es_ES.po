@@ -2450,3 +2450,99 @@ msgstr "Portafolio"
 msgid "Posts"
 msgstr "Entradas"
 
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Primario"
+
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "Secundario"
+
+msgctxt "Color name"
+msgid "Dark"
+msgstr "Oscuro"
+
+msgctxt "Color name"
+msgid "Gray"
+msgstr "Gris"
+
+msgctxt "Color name"
+msgid "Light"
+msgstr "Claro"
+
+msgctxt "Color name"
+msgid "White"
+msgstr "Blanco"
+
+msgctxt "Space size name"
+msgid "Section"
+msgstr "Sección"
+
+msgctxt "Font family name"
+msgid "Bricolage Grotesque"
+msgstr "Bricolage Grotesque"
+
+msgctxt "Font family name"
+msgid "Figtree"
+msgstr "Figtree"
+
+msgctxt "Font family name"
+msgid "System"
+msgstr "Sistema"
+
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Pequeño"
+
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "Mediano"
+
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Grande"
+
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "Extragrande"
+
+msgctxt "Font size name"
+msgid "Huge"
+msgstr "Enorme"
+
+msgctxt "Style variation name"
+msgid "Amber"
+msgstr "Ámbar"
+
+msgctxt "Style variation name"
+msgid "Clay"
+msgstr "Arcilla"
+
+msgctxt "Style variation name"
+msgid "Flamingo"
+msgstr "Flamenco"
+
+msgctxt "Style variation name"
+msgid "Forest"
+msgstr "Bosque"
+
+msgctxt "Style variation name"
+msgid "Graphite"
+msgstr "Grafito"
+
+msgctxt "Style variation name"
+msgid "Lagoon"
+msgstr "Laguna"
+
+msgctxt "Style variation name"
+msgid "Night"
+msgstr "Noche"
+
+msgctxt "Style variation name"
+msgid "Wine"
+msgstr "Vino"
+
+msgctxt "Style variation name"
+msgid "System fonts"
+msgstr "Fuentes del sistema"
+
