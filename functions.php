@@ -496,6 +496,8 @@ require get_template_directory() . '/inc/animations.php';
 require get_template_directory() . '/inc/dark-mode.php';
 require get_template_directory() . '/inc/accessibility.php';
 require get_template_directory() . '/inc/ai-agents.php';
+require get_template_directory() . '/inc/external-posts.php';
+require get_template_directory() . '/inc/protect-email.php';
 require get_template_directory() . '/inc/recommended-plugins.php';
 require get_template_directory() . '/inc/section-styles.php';
 

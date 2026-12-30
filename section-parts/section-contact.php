@@ -98,7 +98,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                                     <div class="address-content"><?php
                                         foreach ( array_filter( array_map( 'sanitize_email', preg_split( '/\s+/', $coletivo_contact_email ) ) ) as $i => $email ) {
-                                            echo ( $i ? '<br>' : '' ) . '<a href="mailto:' . antispambot( $email ) . '">' . antispambot( $email ) . '</a>';
+                                            echo ( $i ? '<br>' : '' ) . coletivo_protect_email_links( '<a href="mailto:' . antispambot( $email ) . '">' . antispambot( $email ) . '</a>' ); // phpcs:ignore WordPress.Security.EscapeOutput -- Sanitized above.
                                         }
                                     ?></div>
                                 </div>
