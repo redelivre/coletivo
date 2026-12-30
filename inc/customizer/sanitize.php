@@ -1,0 +1,77 @@
+<?php
+/**
+ * Customizer: sanitize and conditional functions.
+ *
+ * @package coletivo
+ * @since 2.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function coletivo_sanitize_file_url( $file_url ) {
+	$output = '';
+	$filetype = wp_check_filetype( $file_url );
+	if ( $filetype["ext"] ) {
+		$output = esc_url( $file_url );
+	}
+	return $output;
+}
+
+/**
+ * Conditional to show more hero settings
+ *
+ * @param $control
+ * @return bool
+ */
+function coletivo_hero_fullscreen_callback ( $control ) {
+	if ( $control->manager->get_setting('coletivo_hero_fullscreen')->value() == '' ) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+
+/**
+ * Show the developer fields only when the credit is enabled.
+ *
+ * @since 1.9.3
+ *
+ * @param WP_Customize_Control $control
+ * @return bool
+ */
+function coletivo_is_footer_dev_enabled( $control ) {
+	return 1 == $control->manager->get_setting( 'coletivo_footer_dev_show' )->value();
+}
+
+function coletivo_sanitize_number( $input ) {
+    return is_numeric( $input ) ? $input + 0 : '';
+}
+
+function coletivo_sanitize_hex_color( $color ) {
+	if ( $color === '' ) {
+		return '';
+	}
+	if ( preg_match('|^#([A-Fa-f0-9]{3}){1,2}$|', $color ) ) {
+		return $color;
+	}
+	return null;
+}
+
+function coletivo_sanitize_checkbox( $input ) {
+    if ( $input == 1 ) {
+		return 1;
+    } else {
+		return 0;
+    }
+}
+
+function coletivo_sanitize_text( $string ) {
+	return wp_kses_post( balanceTags( $string ) );
+}
+
+function coletivo_sanitize_html_input( $string ) {
+	return wp_kses_post( $string );
+}
