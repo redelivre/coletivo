@@ -174,7 +174,7 @@ function coletivo_scripts() {
                 wp_enqueue_style( 'coletivo-fonts', coletivo_fonts_url(), array(), null );
         }
         wp_enqueue_style( 'coletivo-animate', get_template_directory_uri() .'/assets/css/animate.min.css', array(), '1.0.0' );
-        wp_enqueue_style( 'coletivo-fa', get_template_directory_uri() .'/assets/css/font-awesome.min.css', array(), '4.4.0' );
+        wp_enqueue_style( 'coletivo-fa', get_template_directory_uri() .'/assets/css/font-awesome.min.css', array(), '6.7.2' );
         wp_enqueue_style( 'coletivo-bootstrap', get_template_directory_uri() .'/assets/css/bootstrap.min.css', array(), '5.3.9' );
         wp_enqueue_style( 'coletivo-style', get_template_directory_uri().'/style.css', array( 'coletivo-bootstrap' ), $theme_version );
         if ( is_child_theme() ) {

@@ -1529,9 +1529,9 @@ body.blog.blog-list-style .list-article-thumb img {
 .sticky .entry-title:after {
 	content: "\f276";
 	display: inline-block;
-	font-family: "FontAwesome";
+	font-family: "Font Awesome 6 Free";
 	font-style: normal;
-	font-weight: normal;
+	font-weight: 900;
 	width: 12px;
 	height: 12px;
 	position: absolute;

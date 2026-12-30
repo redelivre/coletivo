@@ -722,7 +722,12 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
                 }
                 $network = ($array[$k]['network']) ? sanitize_title($array[$k]['network']) : false;
                 if ( $network && ! $array[$k]['icon'] ) {   
-                    $icons['fa-' . $network] = 'fa-' . $network;
+                    // Networks newer than Font Awesome 4 need the brands style.
+                    $brands = array( 'x' => 'x-twitter', 'twitter' => 'x-twitter' );
+                    foreach ( array( 'x-twitter', 'tiktok', 'threads', 'bluesky', 'mastodon', 'discord', 'signal-messenger' ) as $brand ) {
+                        $brands[ $brand ] = $brand;
+                    }
+                    $icons[ 'fa-' . $network ] = isset( $brands[ $network ] ) ? 'fa-brands fa-' . $brands[ $network ] : 'fa-' . $network;
                 }
 
                 $array[$k]['icon'] = join(' ', $icons);
@@ -732,7 +737,7 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
 
         foreach ( (array) $array as $s) {
             if ($s['icon'] != '') {
-                $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $s['link'] ) . '" title="' . esc_attr($s['network']) . '"><i class="fa ' . esc_attr($s['icon']) . '"></i></a>';
+                $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $s['link'] ) . '" title="' . esc_attr($s['network']) . '"><i class="' . esc_attr( coletivo_icon_class( $s['icon'] ) ) . '"></i></a>';
             }
         }
 
@@ -740,6 +745,31 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
     }
 }
 
+
+if ( ! function_exists( 'coletivo_icon_class' ) ) {
+    /**
+     * Get the CSS classes of a Font Awesome icon.
+     *
+     * Icons saved before Font Awesome 6 (e.g. "fa fa-money" or "money") keep the
+     * "fa" prefix and are handled by the v4 compatibility styles.
+     *
+     * @since 1.9
+     *
+     * @param string $icon
+     * @return string
+     */
+    function coletivo_icon_class( $icon ) {
+        $icon = trim( (string) $icon );
+        if ( '' === $icon || preg_match( '/(^|\s)fa-(solid|regular|brands)(\s|$)/', $icon ) ) {
+            return $icon;
+        }
+        $icon = preg_replace( '/^fa\s+/', '', $icon );
+        if ( 0 !== strpos( $icon, 'fa-' ) ) {
+            $icon = 'fa-' . $icon;
+        }
+        return 'fa ' . $icon;
+    }
+}
 
 if ( ! function_exists( 'coletivo_get_section_gallery_data' ) ) {
     /**

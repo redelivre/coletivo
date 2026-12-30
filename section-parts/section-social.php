@@ -49,7 +49,7 @@ if ( coletivo_is_selective_refresh() ) {
                                 $instagram = get_theme_mod('coletivo_social_instagram');
                                 $rss = get_theme_mod('coletivo_social_rss');
 
-                                if ($twitter != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $twitter ) . '" title="Twitter"><i class="fa fa-twitter"></i></a>';
+                                if ($twitter != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $twitter ) . '" title="X"><i class="fa-brands fa-x-twitter"></i></a>';
                                 if ($facebook != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $facebook ) . '" title="Facebook"><i class="fa fa-facebook"></i></a>';
                                 if ($google != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $google ) . '" title="Google Plus"><i class="fa fa-google-plus"></i></a>';
                                 if ($instagram != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $instagram ) . '" title="Instagram"><i class="fa fa-instagram"></i></a>';

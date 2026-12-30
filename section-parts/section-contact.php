@@ -118,7 +118,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                             <?php if ($coletivo_contact_twitter != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-twitter fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa-brands fa-x-twitter fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><a href="<?php echo esc_url( 'https://x.com/' . $coletivo_contact_twitter ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_twitter); ?></a></div>
                                 </div>
