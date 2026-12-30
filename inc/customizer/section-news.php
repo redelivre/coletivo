@@ -114,6 +114,31 @@ $wp_customize->add_control( new coletivo_Misc_Control( $wp_customize, 'coletivo_
 		'type'        => 'hr'
 	)
 ));
+coletivo_customize_add_posts_fields( $wp_customize, 'news' );
+coletivo_customize_add_field( $wp_customize, 'coletivo_news_category', 'coletivo_news_settings', array(
+	'type'    => 'select',
+	'label'   => esc_html__( 'Category', 'coletivo' ),
+	'choices' => array( 0 => esc_html__( 'All categories', 'coletivo' ) ) + get_categories( array( 'fields' => 'id=>name', 'hide_empty' => false ) ),
+), 0, 'coletivo_sanitize_choice' );
+coletivo_customize_add_field( $wp_customize, 'coletivo_news_orderby', 'coletivo_news_settings', array(
+	'type'    => 'select',
+	'label'   => esc_html__( 'Order by', 'coletivo' ),
+	'choices' => array(
+		'date'          => esc_html__( 'Date', 'coletivo' ),
+		'modified'      => esc_html__( 'Date of the last change', 'coletivo' ),
+		'title'         => esc_html__( 'Title', 'coletivo' ),
+		'comment_count' => esc_html__( 'Number of comments', 'coletivo' ),
+		'rand'          => esc_html__( 'Random', 'coletivo' ),
+	),
+), 'date', 'coletivo_sanitize_choice' );
+coletivo_customize_add_field( $wp_customize, 'coletivo_news_order', 'coletivo_news_settings', array(
+	'type'    => 'select',
+	'label'   => esc_html__( 'Direction', 'coletivo' ),
+	'choices' => array(
+		'ASC'  => esc_html__( 'Ascending', 'coletivo' ),
+		'DESC' => esc_html__( 'Descending', 'coletivo' ),
+	),
+), 'DESC', 'coletivo_sanitize_choice' );
 // Number of post to show.
 $wp_customize->add_setting( 'coletivo_news_number',
 	array(

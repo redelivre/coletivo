@@ -23,7 +23,7 @@ if ( coletivo_is_selective_refresh() ) {
     $coletivo_contact_disable = false;
 }
 
-if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_address_title || $coletivo_contact_phone || $coletivo_contact_email || $coletivo_contact_fb || $coletivo_contact_instagram || $coletivo_contact_twitter ) {
+if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_address_title || $coletivo_contact_address || $coletivo_contact_phone || $coletivo_contact_whats || $coletivo_contact_email || $coletivo_contact_fb || $coletivo_contact_instagram || $coletivo_contact_twitter ) {
     $desc = get_theme_mod( 'coletivo_contact_desc' );
     ?>
     <?php if (!$coletivo_contact_disable) : ?>
@@ -75,7 +75,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 <div class="address-contact">
                                     <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-phone fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><?php echo wp_kses_post($coletivo_contact_phone); ?></div>
+                                    <div class="address-content"><?php echo nl2br( wp_kses_post( trim( $coletivo_contact_phone ) ) ); ?></div>
                                 </div>
                             <?php endif; ?>
 
@@ -96,7 +96,11 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 <div class="address-contact">
                                     <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-envelope-o fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><a href="mailto:<?php echo antispambot( sanitize_email( $coletivo_contact_email ) ); ?>"><?php echo antispambot( sanitize_email( $coletivo_contact_email ) ); ?></a></div>
+                                    <div class="address-content"><?php
+                                        foreach ( array_filter( array_map( 'sanitize_email', preg_split( '/\s+/', $coletivo_contact_email ) ) ) as $i => $email ) {
+                                            echo ( $i ? '<br>' : '' ) . '<a href="mailto:' . antispambot( $email ) . '">' . antispambot( $email ) . '</a>';
+                                        }
+                                    ?></div>
                                 </div>
                             <?php endif; ?>
 

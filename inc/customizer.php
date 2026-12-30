@@ -64,6 +64,7 @@ function coletivo_customize_register( $wp_customize ) {
 		'section-widgets',
 		'section-store',
 		'section-partners',
+		'section-counter',
 		'sections-list',
 	);
 	foreach ( $files as $file ) {

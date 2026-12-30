@@ -41,23 +41,15 @@ $desc = get_theme_mod( 'coletivo_news_desc' );
 							array(
 								'posts_per_page' => $coletivo_news_number,
 								'suppress_filters' => 0,
+								'cat'              => absint( get_theme_mod( 'coletivo_news_category', 0 ) ),
+								'orderby'          => sanitize_key( get_theme_mod( 'coletivo_news_orderby', 'date' ) ),
+								'order'            => 'ASC' === get_theme_mod( 'coletivo_news_order', 'DESC' ) ? 'ASC' : 'DESC',
 							)
 						);
 						?>
 						<?php if ( $query->have_posts() ) : ?>
 
-							<?php /* Start the Loop */ ?>
-							<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-								<?php
-									/*
-									 * Include the Post-Format-specific template for the content.
-									 * If you want to override this in a child theme, then include a file
-									 * called content-___.php (where ___ is the Post Format name) and that will be used instead.
-									 */
-									get_template_part( 'template-parts/content', 'list' );
-								?>
-
-							<?php endwhile; ?>
+							<?php coletivo_the_section_posts( $query, get_theme_mod( 'coletivo_news_layout', 'list' ), get_theme_mod( 'coletivo_news_columns', 3 ) ); ?>
 						<?php else : ?>
 							<?php get_template_part( 'template-parts/content', 'none' ); ?>
 						<?php endif; ?>
@@ -79,5 +71,4 @@ $desc = get_theme_mod( 'coletivo_news_desc' );
 </section>
 <?php } ?>
 <?php endif;
-wp_reset_query();
 

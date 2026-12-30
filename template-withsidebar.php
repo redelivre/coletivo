@@ -15,7 +15,7 @@ get_header(); ?>
 	<div id="content" class="site-content">
 		<?php coletivo_page_title( 'h1', 'page-title', '<div class="page-header"><div class="container"><header class="entry-header">', '</header></div></div>' ); ?>
 		<?php echo coletivo_breadcrumb(); ?>
-		<div id="content-inside" class="container right-sidebar">
+		<div id="content-inside" class="container <?php echo esc_attr( coletivo_get_sidebar_class() ); ?>">
 			<div id="primary" class="content-area">
 				<main id="main" class="site-main" role="main">
 

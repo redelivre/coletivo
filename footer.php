@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
     <footer id="colophon" class="site-footer" role="contentinfo">
+        <?php coletivo_footer_widgets(); ?>
         <?php $coletivo_btt_disable = get_theme_mod( 'coletivo_btt_disable' ); ?>
         <div class="site-info">
             <div class="container">

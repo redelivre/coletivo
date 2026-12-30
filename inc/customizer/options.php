@@ -80,6 +80,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	/* Header
 	----------------------------------------------------------------------*/
+	coletivo_customize_add_field( $wp_customize, 'coletivo_sidebar_layout', 'coletivo_global_settings', array(
+		'type'        => 'select',
+		'label'       => esc_html__( 'Sidebar', 'coletivo' ),
+		'description' => esc_html__( 'For the blog, search and pages with sidebar.', 'coletivo' ),
+		'choices'     => array(
+			'right' => esc_html__( 'On the right', 'coletivo' ),
+			'left'  => esc_html__( 'On the left', 'coletivo' ),
+			'no'    => esc_html__( 'Without sidebar', 'coletivo' ),
+		),
+	), 'right', 'coletivo_sanitize_choice' );
+	coletivo_customize_add_field( $wp_customize, 'coletivo_google_fonts_disable', 'coletivo_global_settings', array(
+		'type'        => 'checkbox',
+		'label'       => esc_html__( 'Disable Google Fonts?', 'coletivo' ),
+		'description' => esc_html__( 'The site uses the fonts of the device and does not connect to Google.', 'coletivo' ),
+	), '', 'coletivo_sanitize_checkbox' );
 	$wp_customize->add_section( 'coletivo_header_settings' ,
 		array(
 			'priority'    => 5,

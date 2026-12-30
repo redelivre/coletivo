@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array
  */
 function coletivo_get_default_sections_order() {
-	$sections = array( 'hero', 'features', 'yourslider', 'featuredpage', 'content', 'services', 'portfolio', 'videolightbox', 'gallery', 'team', 'partners', 'widgets', 'news', 'contact', 'social' );
+	$sections = array( 'hero', 'features', 'yourslider', 'featuredpage', 'content', 'services', 'counter', 'portfolio', 'videolightbox', 'gallery', 'team', 'partners', 'widgets', 'news', 'contact', 'social' );
 	if ( class_exists( 'WooCommerce' ) ) {
 		array_splice( $sections, array_search( 'portfolio', $sections, true ) + 1, 0, array( 'store' ) );
 	}

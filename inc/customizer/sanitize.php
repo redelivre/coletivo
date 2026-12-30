@@ -75,3 +75,15 @@ function coletivo_sanitize_text( $string ) {
 function coletivo_sanitize_html_input( $string ) {
 	return wp_kses_post( $string );
 }
+
+/**
+ * Keep only the valid e-mails, one per line.
+ *
+ * @since 2.0
+ *
+ * @param string $value
+ * @return string
+ */
+function coletivo_sanitize_emails( $value ) {
+	return implode( "\n", array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', (string) $value ) ) ) );
+}

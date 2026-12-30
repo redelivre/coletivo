@@ -1601,6 +1601,81 @@ msgstr "Biblioteca de arquivos para baixar."
 msgid "Copy the options of the theme to another site."
 msgstr "Copiar as opções do tema para outro site."
 
+msgid "Section: Counter"
+msgstr "Seção: Contador"
+
+msgid "Numbers"
+msgstr "Números"
+
+msgid "Only 12 numbers allowed"
+msgstr "São permitidos só 12 números"
+
+msgid "Number"
+msgstr "Número"
+
+msgid "Text before the number"
+msgstr "Texto antes do número"
+
+msgid "Text after the number"
+msgstr "Texto depois do número"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "All categories"
+msgstr "Todas as categorias"
+
+msgid "Date of the last change"
+msgstr "Data da última alteração"
+
+msgid "Number of comments"
+msgstr "Número de comentários"
+
+msgid "Open button #1 in a new tab?"
+msgstr "Abrir o botão 1 em nova aba?"
+
+msgid "Open button #2 in a new tab?"
+msgstr "Abrir o botão 2 em nova aba?"
+
+msgid "One per line."
+msgstr "Um por linha."
+
+msgid "For the blog, search and pages with sidebar."
+msgstr "Para o blog, a busca e as páginas com barra lateral."
+
+msgid "On the right"
+msgstr "À direita"
+
+msgid "On the left"
+msgstr "À esquerda"
+
+msgid "Without sidebar"
+msgstr "Sem barra lateral"
+
+msgid "Disable Google Fonts?"
+msgstr "Desativar as fontes do Google?"
+
+msgid "The site uses the fonts of the device and does not connect to Google."
+msgstr "O site usa as fontes do aparelho e não se conecta ao Google."
+
+msgid "Dark"
+msgstr "Escuro"
+
+msgid "Gray"
+msgstr "Cinza"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "White"
+msgstr "Branco"
+
+msgid "Footer: column %d"
+msgstr "Rodapé: coluna %d"
+
+msgid "Only the columns with widgets are shown."
+msgstr "Só as colunas com widgets aparecem."
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

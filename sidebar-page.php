@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! is_active_sidebar( 'sidebar-2' ) ) {
+if ( ! is_active_sidebar( 'sidebar-2' ) || 'no-sidebar' === coletivo_get_sidebar_class() ) {
 	return;
 }
 ?>

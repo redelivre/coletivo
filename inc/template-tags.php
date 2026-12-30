@@ -794,6 +794,41 @@ if ( ! function_exists( 'coletivo_icon_class' ) ) {
     }
 }
 
+if ( ! function_exists( 'coletivo_get_sidebar_class' ) ) {
+    /**
+     * Get the class that places the sidebar.
+     *
+     * @since 2.0
+     *
+     * @return string
+     */
+    function coletivo_get_sidebar_class() {
+        $layout = get_theme_mod( 'coletivo_sidebar_layout', 'right' );
+        return ( in_array( $layout, array( 'left', 'no' ), true ) ? $layout : 'right' ) . '-sidebar';
+    }
+}
+
+if ( ! function_exists( 'coletivo_footer_widgets' ) ) {
+    /**
+     * Print the widget areas of the footer that have widgets.
+     *
+     * @since 2.0
+     */
+    function coletivo_footer_widgets() {
+        $areas = array_filter( array( 'footer-1', 'footer-2', 'footer-3', 'footer-4' ), 'is_active_sidebar' );
+        if ( ! $areas ) {
+            return;
+        }
+        echo '<div class="footer-widgets"><div class="container"><div class="row">';
+        foreach ( $areas as $area ) {
+            echo '<div class="' . ( 1 === count( $areas ) ? 'col-sm-12' : 'col-sm-6 col-lg-' . ( 12 / count( $areas ) ) ) . '">';
+            dynamic_sidebar( $area );
+            echo '</div>';
+        }
+        echo '</div></div></div>';
+    }
+}
+
 if ( ! function_exists( 'coletivo_get_repeatable_items' ) ) {
     /**
      * Get the items of a repeatable field of the Customizer.

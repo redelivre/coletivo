@@ -79,7 +79,41 @@ if ( ! function_exists( 'coletivo_setup' ) ) :
                 /*
                  * This theme styles the visual editor to resemble the theme style.
                  */
-                add_editor_style( array( 'assets/css/editor-style.css', coletivo_fonts_url() ) );
+                add_editor_style( array_filter( array( 'assets/css/editor-style.css', coletivo_load_default_fonts() ? coletivo_fonts_url() : '' ) ) );
+
+                /*
+                 * Block editor.
+                 */
+                add_theme_support( 'editor-styles' );
+                add_theme_support( 'align-wide' );
+                add_theme_support( 'responsive-embeds' );
+                add_theme_support( 'editor-color-palette', array(
+                        array(
+                                'name'  => esc_html__( 'Primary Color', 'coletivo' ),
+                                'slug'  => 'primary',
+                                'color' => maybe_hash_hex_color( get_theme_mod( 'coletivo_primary_color' ) ?: '#03c4eb' ),
+                        ),
+                        array(
+                                'name'  => esc_html__( 'Dark', 'coletivo' ),
+                                'slug'  => 'dark',
+                                'color' => '#333333',
+                        ),
+                        array(
+                                'name'  => esc_html__( 'Gray', 'coletivo' ),
+                                'slug'  => 'gray',
+                                'color' => '#777777',
+                        ),
+                        array(
+                                'name'  => esc_html__( 'Light', 'coletivo' ),
+                                'slug'  => 'light',
+                                'color' => '#f8f9f9',
+                        ),
+                        array(
+                                'name'  => esc_html__( 'White', 'coletivo' ),
+                                'slug'  => 'white',
+                                'color' => '#ffffff',
+                        ),
+                ) );
 
                 /*
                  * WooCommerce support.
@@ -161,6 +195,20 @@ function coletivo_widgets_init() {
                 'after_title'   => '</h2>',
                 ) );
 
+        for ( $i = 1; $i <= 4; $i++ ) {
+                register_sidebar(
+                        array(
+                        /* translators: %d: column number */
+                        'name'          => sprintf( esc_html__( 'Footer: column %d', 'coletivo' ), $i ),
+                        'id'            => 'footer-' . $i,
+                        'description'   => esc_html__( 'Only the columns with widgets are shown.', 'coletivo' ),
+                        'before_widget' => '<div id="%1$s" class="widget %2$s">',
+                        'after_widget'  => '</div>',
+                        'before_title'  => '<h2 class="widget-title">',
+                        'after_title'   => '</h2>',
+                        ) );
+        }
+
         // Columns of the Widgets section.
         foreach ( coletivo_get_widgets_suffixes() as $suffix => $name ) {
             for ( $i = 1; $i <= 4; $i++ ) {
@@ -187,7 +235,7 @@ function coletivo_scripts() {
         $theme_version = wp_get_theme( get_template() )->get( 'Version' );
 
         // Check if a child theme or a plugin disable default fonts
-        if ( true === apply_filters( 'coletivo_load_default_fonts', true ) ) {
+        if ( coletivo_load_default_fonts() ) {
                 wp_enqueue_style( 'coletivo-fonts', coletivo_fonts_url(), array(), null );
         }
         wp_enqueue_style( 'coletivo-animate', get_template_directory_uri() .'/assets/css/animate.min.css', array(), '1.0.0' );
@@ -259,6 +307,17 @@ function coletivo_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'coletivo_scripts' );
 
+
+/**
+ * Check if the Google fonts of the theme are used.
+ *
+ * @since 2.0
+ *
+ * @return bool
+ */
+function coletivo_load_default_fonts() {
+        return true === apply_filters( 'coletivo_load_default_fonts', 1 != get_theme_mod( 'coletivo_google_fonts_disable' ) );
+}
 
 if ( ! function_exists( 'coletivo_fonts_url' ) ) :
         /**

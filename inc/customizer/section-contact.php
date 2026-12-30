@@ -217,7 +217,8 @@ $wp_customize->add_control( 'coletivo_contact_phone',
 	array(
 		'label'     	=> esc_html__('Phone', 'coletivo'),
 		'section' 		=> 'coletivo_contact_content',
-		'description'   => '',
+		'type'          => 'textarea',
+		'description'   => esc_html__( 'One per line.', 'coletivo' ),
 	)
 );
 // Contact What's app
@@ -237,7 +238,7 @@ $wp_customize->add_control( 'coletivo_contact_whats',
 // Contact Email
 $wp_customize->add_setting( 'coletivo_contact_email',
 	array(
-		'sanitize_callback' => 'sanitize_email',
+		'sanitize_callback' => 'coletivo_sanitize_emails',
 		'default'           => '',
 	)
 );
@@ -245,7 +246,8 @@ $wp_customize->add_control( 'coletivo_contact_email',
 	array(
 		'label'     	=> esc_html__('Email', 'coletivo'),
 		'section' 		=> 'coletivo_contact_content',
-		'description'   => '',
+		'type'          => 'textarea',
+		'description'   => esc_html__( 'One per line.', 'coletivo' ),
 	)
 );
 // Contact Social Networks

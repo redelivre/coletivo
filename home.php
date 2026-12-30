@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $blog_style = get_theme_mod( 'coletivo_blog_page_style', 'grid' );
 $container_class = 'container';
 if ( 'list' === $blog_style ) {
-	$container_class = 'container right-sidebar';
+	$container_class = 'container ' . coletivo_get_sidebar_class();
 }
 get_header(); ?>
 

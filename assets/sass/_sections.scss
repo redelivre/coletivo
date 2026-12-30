@@ -1359,3 +1359,81 @@ div.wpcf7-response-output {
 	}
 }
 
+/* Section: Counter
+------------------------------*/
+.counter-list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 30px;
+	text-align: center;
+}
+
+.counter-item {
+	flex: 1 1 200px;
+	max-width: 360px;
+}
+
+.counter-number {
+	font-size: 48px;
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.counter-title {
+	margin-top: 10px;
+}
+
+/* Footer widgets
+------------------------------*/
+.site-footer .footer-widgets {
+	padding: 50px 0px 20px;
+	background: #2b2b2b;
+	color: #bbbbbb;
+}
+
+.site-footer .footer-widgets .widget {
+	margin-bottom: 30px;
+}
+
+.site-footer .footer-widgets .widget-title {
+	color: #FFF;
+	font-size: 18px;
+}
+
+.site-footer .footer-widgets a {
+	color: #dddddd;
+}
+
+.site-footer .footer-widgets ul {
+	padding-left: 0px;
+	list-style: none;
+}
+
+.site-footer .footer-widgets img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Wide and full width blocks
+------------------------------*/
+.no-sidebar .entry-content > .alignwide,
+.no-sidebar .entry-content > .alignfull {
+	position: relative;
+	left: 50%;
+	max-width: none;
+	transform: translateX(-50%);
+}
+
+.no-sidebar .entry-content > .alignwide {
+	width: unquote("min(1110px, 100vw - 30px)");
+}
+
+.no-sidebar .entry-content > .alignfull {
+	width: 100vw;
+}
+
+.site {
+	overflow-x: clip;
+}
+

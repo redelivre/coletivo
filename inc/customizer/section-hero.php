@@ -289,6 +289,10 @@ $wp_customize->add_control( 'coletivo_hcl1_btn1_link',
 		'section' 		=> 'coletivo_hero_content_layout1'
 	)
 );
+coletivo_customize_add_field( $wp_customize, 'coletivo_hcl1_btn1_blank', 'coletivo_hero_content_layout1', array(
+	'type'  => 'checkbox',
+	'label' => esc_html__( 'Open button #1 in a new tab?', 'coletivo' ),
+), '', 'coletivo_sanitize_checkbox' );
 // Button #1 Style
 $wp_customize->add_setting( 'coletivo_hcl1_btn1_style',
 	array(
@@ -339,6 +343,10 @@ $wp_customize->add_control( 'coletivo_hcl1_btn2_link',
 		'section' 		=> 'coletivo_hero_content_layout1'
 	)
 );
+coletivo_customize_add_field( $wp_customize, 'coletivo_hcl1_btn2_blank', 'coletivo_hero_content_layout1', array(
+	'type'  => 'checkbox',
+	'label' => esc_html__( 'Open button #2 in a new tab?', 'coletivo' ),
+), '', 'coletivo_sanitize_checkbox' );
 // Button #1 Style
 $wp_customize->add_setting( 'coletivo_hcl1_btn2_style',
 	array(
