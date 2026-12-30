@@ -1,0 +1,27 @@
+/* Light animations. The classes are added by reveal.js, so nothing is hidden without it. */
+.coletivo-reveal {
+	opacity: 0;
+}
+
+.coletivo-reveal-up {
+	transform: translateY(24px);
+}
+
+.coletivo-reveal-zoom {
+	transform: scale(0.95);
+}
+
+.coletivo-reveal.is-visible {
+	opacity: 1;
+	transform: none;
+	transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+	transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+	.coletivo-reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}

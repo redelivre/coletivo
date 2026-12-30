@@ -82,6 +82,7 @@ if ( ! function_exists( 'coletivo_site_header' ) ) {
                         </ul>
                     </nav>
                     <!-- #site-navigation -->
+                    <?php coletivo_scheme_toggle(); ?>
                     <?php coletivo_header_button(); ?>
                 </div>
             </div>

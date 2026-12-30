@@ -1,0 +1,267 @@
+/*
+ * Dark mode of the Modern style, loaded only when it is used.
+ * The colors of the page are printed as variables by inc/dark-mode.php.
+ */
+/* Button and logo
+------------------------------*/
+.scheme-toggle {
+	display: inline-grid;
+	flex: none;
+	width: 40px;
+	height: 40px;
+	margin: 0 0 0 16px;
+	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	background: none;
+	color: var(--heading);
+	font-size: 1rem;
+	line-height: 1;
+	cursor: pointer;
+	place-items: center;
+}
+
+.scheme-toggle:hover {
+	background: var(--tint);
+}
+
+.scheme-toggle .fa-sun, .is-dark .scheme-toggle .fa-moon, .custom-logo-dark, .is-dark body:not(.header-own-colors) .custom-logo:not(.custom-logo-dark):has(+ .custom-logo-dark) {
+	display: none;
+}
+
+.is-dark .scheme-toggle .fa-sun {
+	display: inline-block;
+}
+
+.is-dark body:not(.header-own-colors) .custom-logo-dark {
+	display: inline;
+}
+
+.header-transparent .no-scroll .scheme-toggle {
+	border-color: rgba(255, 255, 255, 0.5);
+	color: #fff;
+}
+
+.header-transparent .no-scroll .scheme-toggle:hover {
+	background: rgba(255, 255, 255, 0.15);
+}
+
+@media screen and (min-width: 1141px) {
+	body:not(.header-variation-center) .site-header > .container:has(.scheme-toggle) {
+		display: flex;
+		align-items: center;
+	}
+	body:not(.header-variation-center) .site-header > .container:has(.scheme-toggle)::before,
+	body:not(.header-variation-center) .site-header > .container:has(.scheme-toggle)::after {
+		display: none;
+	}
+	body:not(.header-variation-center) .header-right-wrapper:has(.scheme-toggle) {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: flex-end;
+	}
+}
+
+@media screen and (max-width: 1140px) {
+	.scheme-toggle {
+		position: absolute;
+		top: 37px;
+		right: 62px;
+		transform: translateY(-50%);
+	}
+	.header-right-wrapper:has(.scheme-toggle) .header-button {
+		right: 116px;
+	}
+}
+
+/* Colors
+------------------------------*/
+html.is-dark {
+	--page: var(--dark-page);
+	--surface: color-mix(in srgb, var(--page) 90%, #fff);
+	--tint: color-mix(in srgb, var(--page) 95%, #fff);
+	--line: color-mix(in srgb, var(--page) 78%, #fff);
+	--text: #c2cdd1;
+	--heading: #f1f6f7;
+	--primary-text: var(--dark-primary-text);
+	--card-background: var(--surface);
+	color-scheme: dark;
+}
+
+html.is-dark body, .is-dark .site-content, .is-dark .hentry, .is-dark body:not(.header-own-colors) .site-header {
+	background-color: var(--page);
+}
+
+.is-dark body.header-transparent:not(.header-own-colors) .no-scroll .site-header {
+	background: transparent;
+}
+
+/*
+ * What has its own background, or was made in a page builder, keeps the colors
+ * of the light mode. The texts were chosen for that background.
+ */
+.is-dark :is(.has-own-background, .elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content, .header-own-colors .site-header),
+.is-dark .site-content:has(.elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content),
+.is-dark .has-background[style*="background"] {
+	--surface: #fff;
+	--tint: color-mix(in srgb, var(--primary) 7%, #fff);
+	--line: color-mix(in srgb, var(--secondary) 14%, #fff);
+	--text: #3b484d;
+	--heading: #10181b;
+	--primary-text: var(--light-primary-text);
+	--card-background: #fff;
+	color: var(--text);
+	color-scheme: light;
+}
+
+.is-dark :is(.elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content), .is-dark .site-content:has(.elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content), .is-dark .site-content:has(.elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content) .hentry {
+	background-color: #fff;
+}
+
+.is-dark :is(.site-content, .elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content) :is(.elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content) {
+	background-color: transparent;
+}
+
+/* Header and menu
+------------------------------*/
+.is-dark body:not(.header-own-colors) .site-branding :is(.site-title, .site-text-logo, .site-description),
+.is-dark body:not(.header-own-colors) .coletivo-menu > li:not(.header-button-item) > a:not(:hover, .menu-actived),
+.is-dark .coletivo-menu.coletivo-menu-mobile > li:not(.header-button-item) > a {
+	color: var(--heading);
+}
+
+.is-dark .coletivo-menu > li > a:is(:hover, .menu-actived), .is-dark .coletivo-menu li.coletivo-current-item > a, .is-dark .coletivo-menu ul li.current-menu-item > a {
+	color: var(--primary-text);
+}
+
+.is-dark .coletivo-menu ul, .is-dark .coletivo-menu ul li a, .is-dark .coletivo-menu.coletivo-menu-mobile li {
+	border-color: var(--line);
+	background: var(--surface);
+}
+
+.is-dark .coletivo-menu.coletivo-menu-mobile, .is-dark .coletivo-menu.coletivo-menu-mobile .nav-toggle-subarrow {
+	border-color: var(--line);
+}
+
+.is-dark .coletivo-menu ul li a:hover {
+	background: var(--line);
+}
+
+.is-dark body:not(.header-own-colors) #nav-toggle:not(.nav-is-visible) span, .is-dark body:not(.header-own-colors) #nav-toggle span:is(::before, ::after) {
+	background: var(--heading);
+}
+
+.is-dark body:not(.header-own-colors) #nav-toggle span::before, .is-dark body:not(.header-own-colors) #nav-toggle span::after {
+	background: var(--heading);
+}
+
+/* Buttons and fields
+------------------------------*/
+.is-dark .btn-theme-primary:is(:hover, :focus), .is-dark input[type="submit"]:hover, .is-dark .woocommerce :is(a, button).button:hover, .is-dark .woocommerce:is(body) :is(a, button).button:hover,
+.is-dark .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background: #f1f6f7;
+	color: #10181b;
+}
+
+.is-dark :is(input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]), textarea, select) {
+	border-color: var(--line);
+	background-color: var(--surface);
+	color: var(--heading);
+}
+
+.is-dark ::placeholder {
+	color: var(--text);
+	opacity: 0.8;
+}
+
+/* Content
+------------------------------*/
+.is-dark .section-services .service-item, .is-dark .hero-variation-box :is(.hero-content-style1, .hcl2-content) {
+	background: var(--surface);
+}
+
+.is-dark [class*="cards-variation-"] {
+	--card-background: var(--surface);
+}
+
+.is-dark .cards-variation-filled {
+	--card-background: color-mix(in srgb, var(--primary) 30%, var(--page));
+}
+
+.is-dark .cards-variation-plain, .is-dark .cards-variation-plain .has-own-background {
+	--card-background: transparent;
+}
+
+.is-dark .cards-variation-border {
+	--card-border: var(--line);
+}
+
+.is-dark [class*="cards-variation-"] .section-services .service-item {
+	background: var(--card-background);
+}
+
+.is-dark .hero-variation-box .hero__content :is(h1, h2, h3, h4, h5, h6, .btn-secondary-outline) {
+	color: var(--heading);
+}
+
+.is-dark .hero-variation-box .hero__content p {
+	color: var(--text);
+}
+
+.is-dark :is(.service-image i, .icon-image i, .contact-form i) {
+	color: var(--primary-text);
+}
+
+.is-dark :is(.entry-content, .comment-content) blockquote:not(.has-background), .is-dark :is(pre, code, kbd, .page-fullheader, .image-fullheader) {
+	border-color: var(--line);
+	background-color: var(--surface);
+	color: var(--text);
+}
+
+.is-dark :is(table, th, td, hr, fieldset, .widget, .comment, .comment-list, .post-navigation, .hentry, .list-article, .entry-footer) {
+	border-color: var(--line);
+}
+
+.is-dark .section-services .service-item .service-title, .is-dark .wp-block-post-title a {
+	color: var(--heading);
+}
+
+.is-dark :is(.elementor, .fl-builder-content, .panel-layout, .et_builder_inner_content) .wp-block-post-title a {
+	color: inherit;
+}
+
+.is-dark :is(.content-area, .sidebar, .site-footer, .site-info, .site-content, .page-header, .comments-area, .nav-links, .entry-header, .widget li, .widget-area, .breadcrumbs, #comments, .pingback, .entry-excerpt, .wp-block-details) {
+	border-color: var(--line);
+}
+
+/* Colors of the palette in the blocks: the light ones become dark. */
+html.is-dark {
+	--wp--preset--color--light: var(--tint);
+	--wp--preset--color--dark: var(--heading);
+	--wp--preset--color--gray: var(--text);
+}
+
+.is-dark .has-white-background-color {
+	background-color: var(--surface) !important;
+}
+
+.is-dark .has-dark-background-color {
+	background-color: #333 !important;
+}
+
+.is-dark .has-gray-background-color {
+	background-color: #777 !important;
+}
+
+.is-dark .has-light-color {
+	color: #f1f6f7 !important;
+}
+
+.is-dark .has-primary-color {
+	color: var(--primary-text) !important;
+}
+
+.is-dark .wp-block-group.is-style-coletivo-card:not(.has-background) {
+	background-color: var(--surface);
+}
