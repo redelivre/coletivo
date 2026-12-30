@@ -19,49 +19,6 @@ Coletivo is distributed under the terms of the GNU GPL
 
 [![Join the chat at https://telegram.me/IdentidadeDigital](https://patrolavia.github.io/telegram-badge/chat.png)](https://t.me/RedeLivreOrg)
 
-## What's new
-
-### 2.0 (December 2026)
-
-Tested with WordPress 7.2, PHP 8.4 and jQuery 3.7.
-
-* **Repeated sections:** in Customize > Sections, use the duplicate button and
-  publish. The copy follows the original until its options are changed.
-* **Sections by page:** in the editor of a page with the Frontpage template,
-  check "Use its own sections" and open the page in the Customizer.
-* **New sections since 1.9:** Content, Widgets, Store (WooCommerce), Partners and
-  Counter. They are hidden until you show them, so updating does not change the
-  site.
-* **Section styles:** background color, background image and text color.
-* **Languages:** English, Brazilian Portuguese and Spanish.
-
-For developers:
-
-* The fields of the Customizer are in `inc/customizer`, one file per section.
-* The options of copies and pages have a suffix, explained in
-  `inc/section-copies.php`. Read them with `get_theme_mod()` as usual inside the
-  templates of the sections.
-* `inc/customizer-*.php` files were moved. Child themes that load them directly
-  must use the new paths.
-* The Bootstrap CSS no longer has modal, dropdown, navbar, carousel, tabs and
-  other components that need its JavaScript.
-
-### 1.9 (December 2026)
-
-| Library | Before | Now |
-| --- | --- | --- |
-| Bootstrap | 4.0.0-alpha.2 (1.7) | 5.3.9, CSS only |
-| Font Awesome | 4.7.0 | 6.7.2 Free, with the v4 compatibility styles |
-| Tether | bundled | removed |
-
-* Bootstrap's JavaScript is no longer loaded: the theme does not use it. Child
-  themes that need it must enqueue their own copy.
-* Icons already saved in the Customizer keep working. New icons are saved with
-  their style, e.g. `fa-brands fa-tiktok`.
-* Menu links to sections (e.g. `#contact`) work from any page.
-
-See [changelog.md](./changelog.md) for the full list, including security fixes.
-
 # capturas
 ![Screenshot](./screenshot.png)
 

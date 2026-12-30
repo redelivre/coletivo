@@ -3,8 +3,8 @@ CHANGELOG
 =========
 
 ## 2.0
-* Sections can be repeated: duplicate and remove them in the list of the Customizer ([#20](https://github.com/redelivre/coletivo/issues/20))
-* Pages with the Frontpage template can have their own sections, order and options ([#23](https://github.com/redelivre/coletivo/issues/23), [#37](https://github.com/redelivre/coletivo/issues/37))
+* Sections can be repeated: duplicate and remove them in the list of the Customizer. The copy follows the original until its options are changed ([#20](https://github.com/redelivre/coletivo/issues/20))
+* Pages with the Frontpage template can have their own sections, order and options: check "Use its own sections" in the page editor ([#23](https://github.com/redelivre/coletivo/issues/23), [#37](https://github.com/redelivre/coletivo/issues/37))
 * New section: Partners, with logos and links ([#25](https://github.com/redelivre/coletivo/issues/25))
 * New section: Counter, with animated numbers
 * Portfolio: show any type of content, as a list, cards or a grid of images, without Jetpack ([#25](https://github.com/redelivre/coletivo/issues/25))
@@ -16,10 +16,11 @@ CHANGELOG
 * Contact: more than one phone and e-mail; show the section when only the address or WhatsApp is filled
 * Block editor: wide and full width blocks, theme colors and styles
 * WooCommerce: zoom, lightbox and slider in the product gallery
-* Bootstrap: remove the components that need its JavaScript, never loaded; 28% smaller ([#36](https://github.com/redelivre/coletivo/issues/36))
-* Customizer: the fields of each section are now in their own file, in `inc/customizer`
+* Bootstrap: remove from the CSS the components that need its JavaScript, never loaded (modal, dropdown, navbar, carousel, tabs and others); 28% smaller ([#36](https://github.com/redelivre/coletivo/issues/36))
+* Customizer: the fields of each section are now in their own file, in `inc/customizer`. Child themes that load the `inc/customizer-*.php` files must use the new paths
 * Spanish translation; Brazilian Portuguese completed; new `languages/coletivo.pot`
-* Tested with WordPress 7.2, PHP 8.4 and WooCommerce
+* New sections are hidden by default, so updating does not change the site
+* Tested with WordPress 7.2, PHP 8.4, jQuery 3.7 and WooCommerce
 
 ## 1.9.9
 * Customizer: all options of the sections update the preview without reloading the page ([#2](https://github.com/redelivre/coletivo/issues/2))
@@ -53,7 +54,7 @@ CHANGELOG
 * Gallery: show all galleries of the page, not only the first one
 
 ## 1.9
-* Update Font Awesome to 6.7.2, keeping the icons already in use
+* Update Font Awesome from 4.7.0 to 6.7.2, keeping the icons already in use
 * New icons in the Customizer icon picker
 * Menu: section links work from any page
 * Menu: submenus no longer cut off at the right side
@@ -65,7 +66,7 @@ CHANGELOG
 * Fix Google Fonts blocked by the query string removal
 * Security: fix stored XSS in the gallery lightbox (CVE-2025-5092)
 * Security: escape section ids, links and colors; add nonce to the dashboard actions
-* Update Bootstrap to 5.3.9 and remove Tether and the unused Bootstrap files
+* Update Bootstrap from 4.0.0-alpha.2 to 5.3.9, CSS only, and remove Tether and the unused Bootstrap files. Child themes that need the Bootstrap JavaScript must load their own copy
 
 ## 1.7
 * Add Section: Sections for ordering
