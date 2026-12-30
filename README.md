@@ -7,10 +7,11 @@ for business, portfolio, digital agency, product showcase, freelancers and
 everyone else who appreciate good design. Is a fork of the OnePress theme,
 by Fame Themes.
 
-* Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces
+* Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces, viniciusdsales
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, full-site-editing, block-patterns, block-styles, wide-blocks, blue, light
 * Tested up to: WordPress 7.2
-* Tested with PHP: 8.4
+* Minimum PHP: 8.3
+* Tested with PHP: 8.3, 8.4, 8.5 and 8.6
 * Stable tag: 3.1
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html

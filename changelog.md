@@ -5,11 +5,15 @@ CHANGELOG
 ## 3.1
 * Posts published in another site: fill in the address in the post editor, and the links of the post go straight to the original text. The name of the site is shown beside the date, and the post stays out of the sitemap
 * Hide the e-mails from robots, in Customizer > Theme Options > Global: the links to e-mails become buttons that show the address after a click. It is off until it is turned on
+* Contact: the fields of Facebook, Instagram and Twitter are now a list with any social network, such as TikTok, Threads, Bluesky, Mastodon and LinkedIn. What was already filled in is kept
+* Social networks: the name Signal shows the icon of the app
 * Logo width, in Customizer > Site Identity
 * New style for the blocks of categories, tags and terms: Pills
 * New patterns: Blog with categories, and the Blog page, also in Appearance > Coletivo Theme
 * The cards of the lists of posts in blocks have the same height
 * In the Modern style, the lists of posts do not show the gray image when no post of the page has a featured image
+* Security: the button that hides an e-mail writes the attributes of the link one by one, so a crafted link can not add code to it
+* Minimum PHP 8.3. Tested with PHP 8.3, 8.4, 8.5 and 8.6
 
 ## 3.0
 * Site Editor: the header, the footer and the templates can be changed with blocks. It is off until it is turned on in Appearance > Coletivo Theme, can be tried before without changing the site, and can be turned off at any time. The sites that do not turn it on do not change
