@@ -12,6 +12,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 	
 	<?php if ( function_exists( 'coletivo_breadcrumb' ) ) : ?>

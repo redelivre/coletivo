@@ -7,6 +7,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Display header brand
  * @since 1.2.1
@@ -33,9 +37,9 @@ if ( ! function_exists( 'coletivo_site_logo' ) ) {
         if ( ! $hide_sitetile ) {
             $classes['title'] = 'has-title';
             if ( is_front_page() && !is_home() ) {
-                $html .= '<h1 class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . get_bloginfo('name') . '</a></h1>';
+                $html .= '<h1 class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . esc_html( get_bloginfo( 'name' ) ) . '</a></h1>';
             } else {
-                $html .= '<p class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . get_bloginfo('name') . '</a></p>';
+                $html .= '<p class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . esc_html( get_bloginfo( 'name' ) ) . '</a></p>';
             }
         }
 
@@ -43,7 +47,7 @@ if ( ! function_exists( 'coletivo_site_logo' ) ) {
             $description = get_bloginfo( 'description', 'display' );
             if ( $description || is_customize_preview() ) {
                 $classes['desc'] = 'has-desc';
-                $html .= '<p class="site-description">'.$description.'</p>';
+                $html .= '<p class="site-description">' . esc_html( $description ) . '</p>';
             }
         } else {
             $classes['desc'] = 'no-desc';
@@ -265,6 +269,17 @@ function coletivo_comment( $comment, $args, $depth ) {
 }
 endif;
 
+/**
+ * Accept only well formed rgb()/rgba() colors.
+ *
+ * @param string $color
+ * @return string The color, or an empty string when it is not valid.
+ */
+function coletivo_sanitize_rgb_color( $color ) {
+    $color = trim( (string) $color );
+    return preg_match( '/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(\d*\.)?\d+\s*)?\)$/i', $color ) ? $color : '';
+}
+
 if ( ! function_exists( 'coletivo_hex_to_rgba' ) ) {
     /**
      * Convert hex color to rgba color
@@ -282,9 +297,10 @@ if ( ! function_exists( 'coletivo_hex_to_rgba' ) ) {
             return '';
         }
 
-        if ( strpos(trim($color), 'rgb') !== false ) {
-            return $color;
+        if ( strpos( trim( $color ), 'rgb' ) !== false ) {
+            return coletivo_sanitize_rgb_color( $color );
         }
+        $alpha = floatval( $alpha );
 
         // 3 or 6 hex digits, or the empty string.
         if (preg_match('|^#([A-Fa-f0-9]{3}){1,2}$|', '#' . $color)) {
@@ -392,16 +408,16 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 .btn-theme-primary-outline, .sidebar .widget a:hover, .section-services .service-item .service-image i, .counter_item .counter__number,
                 .team-member .member-thumb .member-profile a:hover, .icon-background-default
                 {
-                    color: #<?php echo $primary; ?>;
+                    color: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
                 input[type="reset"], input[type="submit"], input[type="submit"], .nav-links a:hover, .btn-theme-primary, .btn-theme-primary-outline:hover, .card-theme-primary,
 				.woocommerce #respond input#submit, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce button.button.alt
                 {
-                    background: #<?php echo $primary; ?>;
+                    background: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
                 .btn-theme-primary-outline, .btn-theme-primary-outline:hover, .pricing__item:hover, .card-theme-primary, .entry-content blockquote
                 {
-                    border-color : #<?php echo $primary; ?>;
+                    border-color : #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
             <?php
             } // End $primary
@@ -413,7 +429,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $header_bg_color ) {
                 ?>
                 .site-header {
-                    background: #<?php echo $header_bg_color; ?>;
+                    background: #<?php echo sanitize_hex_color_no_hash( ltrim( $header_bg_color, '#' ) ); ?>;
                     border-bottom: 0px none;
                 }
                 <?php
@@ -426,7 +442,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $menu_color ) {
                 ?>
                 .coletivo-menu > li > a {
-                    color: #<?php echo $menu_color; ?>;
+                    color: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_color, '#' ) ); ?>;
                 }
                 <?php
             } // END $menu_color
@@ -439,7 +455,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 ?>
                 .coletivo-menu > li > a:hover,
                 .coletivo-menu > li.coletivo-current-item > a{
-                    color: #<?php echo $menu_hover_color; ?>;
+                    color: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_hover_color, '#' ) ); ?>;
 					-webkit-transition: all 0.5s ease-in-out;
 					-moz-transition: all 0.5s ease-in-out;
 					-o-transition: all 0.5s ease-in-out;
@@ -461,7 +477,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
 	                .coletivo-menu > li > a:hover,
 	                .coletivo-menu > li.coletivo-current-item > a
 	                {
-	                    background: #<?php echo $menu_hover_bg; ?>;
+	                    background: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_hover_bg, '#' ) ); ?>;
 						-webkit-transition: all 0.5s ease-in-out;
 						-moz-transition: all 0.5s ease-in-out;
 						-o-transition: all 0.5s ease-in-out;
@@ -479,7 +495,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 ?>
 				#nav-toggle span, #nav-toggle span::before, #nav-toggle span::after,
 				#nav-toggle.nav-is-visible span::before, #nav-toggle.nav-is-visible span::after {
-					background: #<?php echo $menu_button_color; ?>;
+					background: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_button_color, '#' ) ); ?>;
 				}
             <?php
             }
@@ -491,7 +507,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $coletivo_logo_text_color ) {
                 ?>
 				.site-branding .site-title, .site-branding .site-text-logo {
-					color: #<?php echo $coletivo_logo_text_color; ?>;
+					color: #<?php echo sanitize_hex_color_no_hash( ltrim( $coletivo_logo_text_color, '#' ) ); ?>;
 				}
             <?php
             }
@@ -500,7 +516,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $coletivo_footer_bg ) {
                 ?>
                 .section-social {
-                    background-color: #<?php echo $coletivo_footer_bg; ?>;
+                    background-color: #<?php echo sanitize_hex_color_no_hash( ltrim( $coletivo_footer_bg, '#' ) ); ?>;
                 }
                 .section-social .footer-connect .follow-heading {
                     color: rgba(255, 255, 255, 0.9);
@@ -512,7 +528,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $coletivo_footer_info_bg ) {
                 ?>
                 .site-footer .site-info, .site-footer .btt a{
-                    background-color: #<?php echo $coletivo_footer_info_bg; ?>;
+                    background-color: #<?php echo sanitize_hex_color_no_hash( ltrim( $coletivo_footer_info_bg, '#' ) ); ?>;
                 }
                 .site-footer .site-info {
                     color: rgba(255, 255, 255, 0.7);
@@ -560,7 +576,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             $css
         );
 
-        $custom = get_option( 'coletivo_custom_css' );
+        $custom = wp_strip_all_tags( (string) get_option( 'coletivo_custom_css' ) );
         if ( $custom ){
             $css.= "\n/* --- Begin custom CSS --- */\n". $custom."\n/* --- End custom CSS --- */\n";
         }
@@ -716,7 +732,7 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
 
         foreach ( (array) $array as $s) {
             if ($s['icon'] != '') {
-                $html .= '<a target="_blank" href="' . $s['link'] . '" title="' . esc_attr($s['network']) . '"><i class="fa ' . esc_attr($s['icon']) . '"></i></a>';
+                $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $s['link'] ) . '" title="' . esc_attr($s['network']) . '"><i class="fa ' . esc_attr($s['icon']) . '"></i></a>';
             }
         }
 
@@ -821,7 +837,13 @@ function coletivo_gallery_html( $data, $inner = true, $size = 'thumbnail' ) {
             $thumb = $photo['thumbnail'];
         }
 
-        $html .= '<a href="'.esc_attr( $photo['full'] ).'" class="g-item" title="'.esc_attr( wp_strip_all_tags( $photo['title'] ) ).'">';
+        // The lightbox prints data-sub-html as HTML after the browser decodes the
+        // attribute, so the title is escaped once as text and again (double
+        // encoding) as attribute. See CVE-2025-5092.
+        $title   = html_entity_decode( wp_strip_all_tags( $photo['title'] ), ENT_QUOTES, 'UTF-8' );
+        $caption = '<span>' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '</span>';
+
+        $html .= '<a href="' . esc_url( $photo['full'] ) . '" class="g-item" title="' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '" data-sub-html="' . htmlspecialchars( $caption, ENT_QUOTES, 'UTF-8' ) . '">';
         if ( $inner ) {
             $html .= '<span class="inner">';
                 $html .= '<span class="inner-content">';
@@ -927,7 +949,7 @@ if ( ! function_exists( 'coletivo_footer_site_info' ) ) {
         ?>
         <?php $coletivo_footer_text = get_theme_mod( 'coletivo_footer_text', esc_html__('Few Rights Reserved', 'coletivo') );?>
         <?php $coletivo_footer_text_link = get_theme_mod( 'coletivo_footer_text_link' );?>
-        <?php if ( $coletivo_footer_text_link != '' ) echo '<a href="' . esc_html( $coletivo_footer_text_link) . '" alt="" target="_blank">'; ?>
+        <?php if ( $coletivo_footer_text_link != '' ) echo '<a href="' . esc_url( $coletivo_footer_text_link ) . '" target="_blank" rel="noopener noreferrer">'; ?>
         <?php if ( $coletivo_footer_text != '' ) echo '<div class="container">' . esc_html( $coletivo_footer_text) . '</div>'; ?>
         <?php if ( $coletivo_footer_text_link != '' ) echo '</a>'; ?>
 

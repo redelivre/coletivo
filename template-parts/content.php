@@ -6,6 +6,10 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $blog_style = get_theme_mod( 'coletivo_blog_page_style', 'grid' );
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( coletivo_get_blog_post_class() ); ?>>

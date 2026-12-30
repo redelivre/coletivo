@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_contact_id            = get_theme_mod( 'coletivo_contact_id', esc_html__('contact', 'coletivo') );
 $coletivo_contact_disable       = get_theme_mod( 'coletivo_contact_disable' ) == 1 ?  true : false;
 $coletivo_contact_title         = get_theme_mod( 'coletivo_contact_title', esc_html__('Get in touch', 'coletivo' ));
@@ -24,7 +28,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
     ?>
     <?php if (!$coletivo_contact_disable) : ?>
         <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-        <section id="<?php if ($coletivo_contact_id != '') echo $coletivo_contact_id; ?>" <?php do_action('coletivo_section_atts', 'counter'); ?>
+        <section id="<?php if ($coletivo_contact_id != '') echo esc_attr( $coletivo_contact_id ); ?>" <?php do_action('coletivo_section_atts', 'counter'); ?>
                  class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-contact section-padding  section-meta onepage-section', 'contact')); ?>">
         <?php } ?>
             <?php do_action('coletivo_section_before_inner', 'contact'); ?>
@@ -53,7 +57,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 						$classe = 'col-sm-12';
 					endif; ?>
 
-                    <div class="<?php echo $classe; ?> wow slideInUp">
+                    <div class="<?php echo esc_attr( $classe ); ?> wow slideInUp">
                             <h3><?php if ($coletivo_contact_address_title != '') echo wp_kses_post($coletivo_contact_address_title); ?></h3>
                             <div class="contact-text"><?php if ($coletivo_contact_text != '') echo wp_kses_post($coletivo_contact_text); ?>
                             </div>
@@ -83,7 +87,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 										<?php
 										$coletivo_contact_whats_number = preg_replace( '/[^0-9]/', '', $coletivo_contact_whats );
 										?>
-										<a target="_blank" href="https://api.whatsapp.com/send?phone=<?php echo $coletivo_contact_whats_number  ?>"><?php echo wp_kses_post($coletivo_contact_whats); ?></a>
+										<a target="_blank" rel="noopener noreferrer" href="<?php echo esc_url( 'https://api.whatsapp.com/send?phone=' . $coletivo_contact_whats_number ); ?>"><?php echo wp_kses_post($coletivo_contact_whats); ?></a>
 									</div>
 								</div>
 							<?php endif; ?>
@@ -92,7 +96,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 <div class="address-contact">
                                     <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-envelope-o fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><a href="mailto:<?php echo antispambot($coletivo_contact_email); ?>"><?php echo antispambot($coletivo_contact_email); ?></a></div>
+                                    <div class="address-content"><a href="mailto:<?php echo antispambot( sanitize_email( $coletivo_contact_email ) ); ?>"><?php echo antispambot( sanitize_email( $coletivo_contact_email ) ); ?></a></div>
                                 </div>
                             <?php endif; ?>
 
@@ -100,7 +104,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 <div class="address-contact">
                                     <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-facebook fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><a href=" https://www.facebook.com/<?php echo wp_kses_post($coletivo_contact_fb); ?>" target="_blank"><?php echo wp_kses_post($coletivo_contact_fb); ?></a></div>
+                                    <div class="address-content"><a href="<?php echo esc_url( 'https://www.facebook.com/' . $coletivo_contact_fb ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_fb); ?></a></div>
                                 </div>
                             <?php endif; ?>
 
@@ -108,7 +112,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 <div class="address-contact">
                                     <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-instagram fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><a href="http://instagram.com/<?php echo wp_kses_post($coletivo_contact_instagram); ?>" target="_blank"><?php echo wp_kses_post($coletivo_contact_instagram); ?></a></div>
+                                    <div class="address-content"><a href="<?php echo esc_url( 'https://www.instagram.com/' . $coletivo_contact_instagram ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_instagram); ?></a></div>
                                 </div>
                             <?php endif; ?>
 
@@ -116,7 +120,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
                                 <div class="address-contact">
                                     <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-twitter fa-stack-1x fa-inverse"></i></span>
 
-                                    <div class="address-content"><a href="http://twitter.com/<?php echo wp_kses_post($coletivo_contact_twitter); ?>" target="_blank"><?php echo wp_kses_post($coletivo_contact_twitter); ?></a></div>
+                                    <div class="address-content"><a href="<?php echo esc_url( 'https://x.com/' . $coletivo_contact_twitter ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_twitter); ?></a></div>
                                 </div>
                             <?php endif; ?>
 

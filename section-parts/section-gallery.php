@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $id       = get_theme_mod( 'coletivo_gallery_id', esc_html__('gallery', 'coletivo') );
 $disable  = get_theme_mod( 'coletivo_gallery_disable', 1 ) ==  1 ? true : false;
 $title    = get_theme_mod( 'coletivo_gallery_title', esc_html__('Gallery', 'coletivo' ));
@@ -38,7 +42,7 @@ $layout = get_theme_mod( 'coletivo_gallery_layout', 'default' );
         if ( $readmore_link ) {
         ?>
         <div class="all-gallery">
-            <a class="btn btn-theme-primary btn-lg" href="<?php echo esc_attr( $readmore_link ); ?>"><?php echo esc_html( $readmore_text ); ?></a>
+            <a class="btn btn-theme-primary btn-lg" href="<?php echo esc_url( $readmore_link ); ?>"><?php echo esc_html( $readmore_text ); ?></a>
         </div>
         <?php } ?>
 

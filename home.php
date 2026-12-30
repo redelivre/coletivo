@@ -10,6 +10,10 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $blog_style = get_theme_mod( 'coletivo_blog_page_style', 'grid' );
 $container_class = 'container';
 if ( 'list' === $blog_style ) {

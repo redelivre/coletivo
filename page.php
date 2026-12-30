@@ -12,13 +12,17 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 
 <div id="content" class="site-content">
 	
 	<?php if ( has_post_thumbnail() && $img = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full', true ) ) : ?>
 		<div class="page-fullheader">
-			<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php the_title(); ?>">
+			<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php the_title_attribute(); ?>">
 		</div><!-- .page-fullheader -->
 	<?php endif; ?>
 	

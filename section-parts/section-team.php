@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_team_id       = get_theme_mod( 'coletivo_team_id', esc_html__('team', 'coletivo') );
 $coletivo_team_disable  = get_theme_mod( 'coletivo_team_disable' ) ==  1 ? true : false;
 $coletivo_team_title    = get_theme_mod( 'coletivo_team_title', esc_html__('Our Team', 'coletivo' ));
@@ -16,7 +20,7 @@ if ( ! empty( $user_ids ) ) {
     ?>
     <?php if ( ! $coletivo_team_disable ) : ?>
         <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-        <section id="<?php if ($coletivo_team_id != '') echo $coletivo_team_id; ?>" <?php do_action('coletivo_section_atts', 'team'); ?>
+        <section id="<?php if ($coletivo_team_id != '') echo esc_attr( $coletivo_team_id ); ?>" <?php do_action('coletivo_section_atts', 'team'); ?>
                  class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-team section-padding section-meta onepage-section', 'team')); ?>">
         <?php } ?>
             <?php do_action('coletivo_section_before_inner', 'team'); ?>

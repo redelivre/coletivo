@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_hero_id         = get_theme_mod( 'coletivo_hero_id', esc_html__('hero', 'coletivo') );
 $coletivo_hero_disable    = get_theme_mod( 'coletivo_hero_disable' ) == 1 ? true : false ;
 $coletivo_hero_fullscreen = get_theme_mod( 'coletivo_hero_fullscreen' );
@@ -11,7 +15,7 @@ if ( coletivo_is_selective_refresh() ) {
 
 $hero_content_style = '';
 if ( $coletivo_hero_fullscreen != '1' ) {
-	$hero_content_style = ' style="padding-top: '. $coletivo_hero_pdtop .'%; padding-bottom: '. $coletivo_hero_pdbotom .'%;"';
+	$hero_content_style = ' style="padding-top: '. floatval( $coletivo_hero_pdtop ) .'%; padding-bottom: '. floatval( $coletivo_hero_pdbotom ) .'%;"';
 }
 
 $_images = get_theme_mod('coletivo_hero_images');
@@ -40,12 +44,12 @@ if ( empty( $images ) ){
 $is_parallax =  get_theme_mod( 'coletivo_hero_parallax' ) == 1 && ! empty( $images ) ;
 
 if ( $is_parallax ) {
-    echo '<div id="parallax-hero" class="parallax-hero parallax-window" data-over-scroll-fix="true" data-z-index="1" data-speed="0.3" data-image-src="'.esc_attr( $images[0] ).'" data-parallax="scroll" data-position="center" data-bleed="0">';
+    echo '<div id="parallax-hero" class="parallax-hero parallax-window" data-over-scroll-fix="true" data-z-index="1" data-speed="0.3" data-image-src="'.esc_url( $images[0] ).'" data-parallax="scroll" data-position="center" data-bleed="0">';
 }
 
 ?>
 <?php if ( ! $coletivo_hero_disable && ! empty ( $images ) ) : ?>
-	<section id="<?php if ($coletivo_hero_id != '') echo $coletivo_hero_id; ?>" class="hero-slideshow-wrapper <?php if ($coletivo_hero_fullscreen == 1) {
+	<section id="<?php if ($coletivo_hero_id != '') echo esc_attr( $coletivo_hero_id ); ?>" class="hero-slideshow-wrapper <?php if ($coletivo_hero_fullscreen == 1) {
 		echo 'hero-slideshow-fullscreen';
 	} else {
 		echo 'hero-slideshow-normal';
@@ -96,7 +100,7 @@ if ( $is_parallax ) {
 			?>
 			<script>
 				jQuery(document).ready(function () {
-					jQuery('.hero-slideshow-wrapper').backstretch(<?php echo json_encode( $images ) ?>, {
+					jQuery('.hero-slideshow-wrapper').backstretch(<?php echo wp_json_encode( array_map( 'esc_url_raw', $images ) ) ?>, {
 						fade: 750,
 						duration: 5000
 					});

@@ -8,6 +8,10 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
     <footer id="colophon" class="site-footer" role="contentinfo">
         <?php $coletivo_btt_disable = get_theme_mod( 'coletivo_btt_disable' ); ?>

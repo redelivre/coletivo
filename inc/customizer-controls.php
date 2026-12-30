@@ -1,5 +1,9 @@
 <?php
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 
 /*-----------------------------------------------------------------------------------*/
 /*  Coletivo Customizer Controls
@@ -96,7 +100,8 @@ function coletivo_sanitize_color_alpha( $color ){
 
     }
 
-    return strpos( trim( $color ), 'rgb' ) !== false ?  $color : false;
+    $color = coletivo_sanitize_rgb_color( $color );
+    return '' !== $color ? $color : false;
 }
 
 
@@ -151,8 +156,8 @@ function coletivo_sanitize_repeatable_data_field( $input , $setting ){
                             // if is multiple choices
                             if ( is_array( $value ) ) {
                                 foreach ( $value as $k => $v ) {
-                                    if ( isset( $fields[ $id ]['options'][ $v ] ) ) {
-                                        $value [ $k ] =  $v;
+                                    if ( ! is_scalar( $v ) || ! isset( $fields[ $id ]['options'][ $v ] ) ) {
+                                        unset( $value[ $k ] );
                                     }
                                 }
                                 $data[ $i ][ $id ] = $value;
@@ -175,7 +180,7 @@ function coletivo_sanitize_repeatable_data_field( $input , $setting ){
                             )
                         );
                         $value['id'] = absint( $value['id'] );
-                        $data[ $i ][ $id ]['url'] = sanitize_text_field( $value['url'] );
+                        $data[ $i ][ $id ] = array( 'url' => esc_url_raw( $value['url'] ) );
 
                         if ( $url = wp_get_attachment_url( $value['id'] ) ) {
                             $data[ $i ][ $id ]['id']   = $value['id'];

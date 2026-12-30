@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_news_id        = get_theme_mod( 'coletivo_news_id', esc_html__('news', 'coletivo') );
 $coletivo_news_disable   = get_theme_mod( 'coletivo_news_disable' ) == 1 ? true : false;
 $coletivo_news_title     = get_theme_mod( 'coletivo_news_title', esc_html__('Latest News', 'coletivo' ));
@@ -15,7 +19,7 @@ if ( coletivo_is_selective_refresh() ) {
 $desc = get_theme_mod( 'coletivo_news_desc' );
 ?>
 <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-<section id="<?php if ( $coletivo_news_id != '' ) echo $coletivo_news_id; ?>" <?php do_action( 'coletivo_section_atts', 'news' ); ?> class="<?php echo esc_attr( apply_filters( 'coletivo_section_class', 'section-news section-padding onepage-section', 'news' ) ); ?>">
+<section id="<?php if ( $coletivo_news_id != '' ) echo esc_attr( $coletivo_news_id ); ?>" <?php do_action( 'coletivo_section_atts', 'news' ); ?> class="<?php echo esc_attr( apply_filters( 'coletivo_section_class', 'section-news section-padding onepage-section', 'news' ) ); ?>">
 <?php } ?>
     <?php do_action( 'coletivo_section_before_inner', 'news' ); ?>
 	<div class="container">

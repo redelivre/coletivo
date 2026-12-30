@@ -5,6 +5,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Add postMessage support for site title and description for the Theme Customizer.
  *
@@ -2747,7 +2751,7 @@ function coletivo_hero_fullscreen_callback ( $control ) {
 
 
 function coletivo_sanitize_number( $input ) {
-    return balanceTags( $input );
+    return is_numeric( $input ) ? $input + 0 : '';
 }
 
 function coletivo_sanitize_hex_color( $color ) {
@@ -2773,7 +2777,7 @@ function coletivo_sanitize_text( $string ) {
 }
 
 function coletivo_sanitize_html_input( $string ) {
-	return wp_kses_allowed_html( $string );
+	return wp_kses_post( $string );
 }
 
 function coletivo_showon_frontpage() {

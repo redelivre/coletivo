@@ -7,6 +7,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 	<div id="content" class="site-content">
 		<div id="content-inside" class="container no-sidebar">

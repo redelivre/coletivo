@@ -6,6 +6,10 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 
 <div id="secondary" class="widget-area sidebar" role="complementary">

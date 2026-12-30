@@ -465,7 +465,11 @@ jQuery(document).ready(function ( $ ) {
 
     if ($.fn.lightGallery ) {
 
-        $(".videolightbox-popup").lightGallery({});
+        // Captions only come from data-sub-html, escaped on the server: title and
+        // alt are plain text and would be parsed as HTML. See CVE-2025-5092.
+        $(".videolightbox-popup").lightGallery({
+            getCaptionFromTitleOrAlt: false
+        });
     }
 
     // Counter Up
@@ -735,6 +739,7 @@ jQuery(document).ready(function ( $ ) {
             $('.enable-lightbox', $context).lightGallery({
                 mode: 'lg-fade',
                 selector: 'a',
+                getCaptionFromTitleOrAlt: false
                 //cssEasing : 'cubic-bezier(0.25, 0, 0.25, 1)'
             });
 

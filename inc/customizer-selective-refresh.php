@@ -8,6 +8,10 @@
  * @param $template_names
  * @return string
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 function coletivo_customizer_load_template( $template_names ){
     $located = '';
 

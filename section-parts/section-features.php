@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $id       = get_theme_mod( 'coletivo_features_id', esc_html__('features', 'coletivo') );
 $disable  = get_theme_mod( 'coletivo_features_disable' ) == 1 ? true : false;
 $title    = get_theme_mod( 'coletivo_features_title', esc_html__('Features', 'coletivo' ));
@@ -11,7 +15,7 @@ if ( !$disable && !empty( $data ) ) {
     $desc = get_theme_mod( 'coletivo_features_desc' );
 ?>
 <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-<section id="<?php if ( $id != '') echo $id; ?>" <?php do_action('coletivo_section_atts', 'features'); ?>
+<section id="<?php if ( $id != '') echo esc_attr( $id ); ?>" <?php do_action('coletivo_section_atts', 'features'); ?>
          class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-features section-padding section-meta onepage-section', 'features')); ?>">
 <?php } ?>
     <?php do_action('coletivo_section_before_inner', 'features'); ?>

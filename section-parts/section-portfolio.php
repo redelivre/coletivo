@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_portfolio_id        = get_theme_mod( 'coletivo_portfolio_id', esc_html__('portfolio', 'coletivo') );
 $coletivo_portfolio_disable   = get_theme_mod( 'coletivo_portfolio_disable', 1 ) == 1 ? true : false;
 $coletivo_portfolio_title     = get_theme_mod( 'coletivo_portfolio_title', esc_html__('Our Work', 'coletivo' ));
@@ -15,7 +19,7 @@ if ( coletivo_is_selective_refresh() ) {
 $desc = get_theme_mod( 'coletivo_portfolio_desc' );
 ?>
 <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-<section id="<?php if ( $coletivo_portfolio_id != '' ) echo $coletivo_portfolio_id; ?>" <?php do_action( 'coletivo_section_atts', 'portfolio' ); ?> class="<?php echo esc_attr( apply_filters( 'coletivo_section_class', 'section-portfolio section-padding onepage-section', 'portfolio' ) ); ?>">
+<section id="<?php if ( $coletivo_portfolio_id != '' ) echo esc_attr( $coletivo_portfolio_id ); ?>" <?php do_action( 'coletivo_section_atts', 'portfolio' ); ?> class="<?php echo esc_attr( apply_filters( 'coletivo_section_class', 'section-portfolio section-padding onepage-section', 'portfolio' ) ); ?>">
 <?php } ?>
     <?php do_action( 'coletivo_section_before_inner', 'portfolio' ); ?>
 	<div class="container">

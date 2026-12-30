@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $id       = get_theme_mod( 'coletivo_videolightbox_id', 'videolightbox' );
 $disable  = get_theme_mod( 'coletivo_videolightbox_disable' ) == 1 ? true : false;
 $heading  = get_theme_mod( 'coletivo_videolightbox_title' );
@@ -24,7 +28,7 @@ if ( ( ! $disable && ( $video || $heading ) )  || coletivo_is_selective_refresh(
         <div class="container">
             <?php if ( $video ) { ?>
             <div class="videolightbox__icon videolightbox-popup">
-                <a href="<?php echo esc_attr( $video ); ?>" data-scr="<?php echo esc_attr( $video ); ?>" class="popup-video">
+                <a href="<?php echo esc_url( $video ); ?>" data-scr="<?php echo esc_url( $video ); ?>" class="popup-video">
                     <span class="video_icon"><i class="fa fa-play"></i></span>
                 </a>
             </div>

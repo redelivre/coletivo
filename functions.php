@@ -7,6 +7,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! function_exists( 'coletivo_setup' ) ) :
         /**
          * Sets up theme defaults and registers support for various WordPress features.

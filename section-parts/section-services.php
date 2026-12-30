@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_service_id       = get_theme_mod( 'coletivo_services_id', esc_html__('services', 'coletivo') );
 $coletivo_service_disable  = get_theme_mod( 'coletivo_services_disable' ) == 1 ? true : false;
 $coletivo_service_title    = get_theme_mod( 'coletivo_services_title', esc_html__('Our Services', 'coletivo' ));
@@ -14,7 +18,7 @@ if ( ! empty( $page_ids ) ) {
     ?>
     <?php if (!$coletivo_service_disable) : ?>
         <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-        <section id="<?php if ($coletivo_service_id != '') echo $coletivo_service_id; ?>" <?php do_action('coletivo_section_atts', 'services'); ?>
+        <section id="<?php if ($coletivo_service_id != '') echo esc_attr( $coletivo_service_id ); ?>" <?php do_action('coletivo_section_atts', 'services'); ?>
                  class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-services section-padding section-meta onepage-section', 'services')); ?>">
         <?php } ?>
             <?php do_action('coletivo_section_before_inner', 'services'); ?>

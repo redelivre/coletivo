@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_featuredpage_id       = get_theme_mod( 'coletivo_featuredpage_id', esc_html__('featuredpage', 'coletivo') );
 $coletivo_featuredpage_disable  = get_theme_mod( 'coletivo_featuredpage_disable' ) == 1 ? true : false ;
 $coletivo_featuredpage_more_text = get_theme_mod( 'coletivo_featuredpage_more_text', esc_html__('Discover', 'coletivo') );
@@ -25,10 +29,10 @@ if ( ! empty( $page_ids ) ) {
             <?php if ( ! $thumb || empty( $thumb ) ) {
                 $style = 'background:#222;';
             } else {
-                $style = sprintf( 'background:url( %s ) center no-repeat;background-size:cover;', $thumb[0] );
+                $style = sprintf( 'background:url( %s ) center no-repeat;background-size:cover;', esc_url( $thumb[0] ) );
             }?>
         <section style="<?php echo esc_attr( $style );?>" id="<?php if ($coletivo_featuredpage_id != '') {
-            echo $coletivo_featuredpage_id;
+            echo esc_attr( $coletivo_featuredpage_id );
         }; ?>" <?php do_action('coletivo_section_atts', 'featuredpage'); ?> class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-featuredpage section-padding onepage-section', 'featuredpage')); ?>">
             <?php endif;?>
         <?php } ?>

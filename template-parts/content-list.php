@@ -6,6 +6,10 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( array('list-article', 'clearfix') ); ?>>
@@ -16,7 +20,7 @@
 			if ( has_post_thumbnail( ) ) {
 				the_post_thumbnail( 'coletivo-blog-small' );
 			} else {
-				echo '<img alt="" src="'. get_template_directory_uri() . '/assets/images/placholder2.png' .'">';
+				echo '<img alt="" src="'. esc_url( get_template_directory_uri() . '/assets/images/placholder2.png' ) .'">';
 			}
 			?>
 		</a>
