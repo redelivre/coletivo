@@ -39,9 +39,28 @@ if ( $background ) {
 	$style                                .= 'background-color:' . $background . ';';
 }
 $style .= 'padding-top:1rem;padding-bottom:1rem';
+
+$variation = coletivo_get_variation( 'header' );
+$row       = array(
+	'align'  => 'wide',
+	'style'  => array( 'spacing' => array( 'blockGap' => '1.5rem' ) ),
+	'layout' => array(
+		'type'           => 'flex',
+		'flexWrap'       => 'nowrap',
+		'justifyContent' => 'left' === $variation ? 'left' : 'space-between',
+	),
+);
+if ( 'center' === $variation ) {
+	$row['style']['spacing']['blockGap'] = '0.75rem';
+	$row['layout']                       = array(
+		'type'           => 'flex',
+		'orientation'    => 'vertical',
+		'justifyContent' => 'center',
+	);
+}
 ?>
 <!-- wp:group <?php echo serialize_block_attributes( $group ); // phpcs:ignore ?> -->
-<div class="<?php echo esc_attr( $class ); ?>" style="<?php echo esc_attr( $style ); ?>"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"1.5rem"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
+<div class="<?php echo esc_attr( $class ); ?>" style="<?php echo esc_attr( $style ); ?>"><!-- wp:group <?php echo serialize_block_attributes( $row ); // phpcs:ignore ?> -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"0.75rem"}},"layout":{"type":"flex","flexWrap":"nowrap"}} -->
 <div class="wp-block-group"><!-- wp:site-logo {"width":<?php echo (int) $width; ?>} /-->
 <?php if ( ! get_theme_mod( 'coletivo_hide_sitetitle', 0 ) ) : ?>

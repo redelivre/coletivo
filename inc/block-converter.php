@@ -553,8 +553,10 @@ function coletivo_section_block( $type, $inner, $background = '' ) {
  * @return string
  */
 function coletivo_card_block( $type, $blocks ) {
+	$style = coletivo_get_variation( 'cards' );
+	$class = 'is-style-coletivo-card' . ( in_array( $style, array( 'shadow', 'filled' ), true ) ? ' card-' . $style : '' );
 	return coletivo_group_block( coletivo_join_blocks( $blocks ), array(
-		'className' => coletivo_has_own_section_colors( $type ) ? '' : 'is-style-coletivo-card',
+		'className' => 'plain' === $style || coletivo_has_own_section_colors( $type ) ? '' : $class,
 	) );
 }
 

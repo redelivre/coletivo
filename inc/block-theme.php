@@ -297,6 +297,21 @@ function coletivo_block_mode_main_heading( $content ) {
 add_filter( 'render_block_core/post-content', 'coletivo_block_mode_main_heading' );
 
 /**
+ * Without comments there is no title above the one of the form.
+ *
+ * @param array $defaults
+ * @return array
+ */
+function coletivo_block_comment_form_title( $defaults ) {
+	if ( coletivo_is_block_template() && ! get_comments_number() ) {
+		$defaults['title_reply_before'] = '<h2 id="reply-title" class="comment-reply-title has-large-font-size">';
+		$defaults['title_reply_after']  = '</h2>';
+	}
+	return $defaults;
+}
+add_filter( 'comment_form_defaults', 'coletivo_block_comment_form_title' );
+
+/**
  * Point the section links of the menu (e.g. "#contact") to the front page when
  * they are clicked from any other page.
  *

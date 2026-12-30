@@ -59,6 +59,29 @@ function coletivo_builder_location( $location ) {
 }
 
 /**
+ * Use the header or the footer made in a builder in the block templates too.
+ *
+ * @since 3.0
+ * @param string|null $content
+ * @param array       $block
+ * @return string|null
+ */
+function coletivo_builder_block_part( $content, $block ) {
+	if ( null !== $content || 'core/template-part' !== $block['blockName'] || ! coletivo_is_block_template() ) {
+		return $content;
+	}
+	$location = isset( $block['attrs']['tagName'] ) ? $block['attrs']['tagName'] : '';
+	if ( ! in_array( $location, array( 'header', 'footer' ), true ) ) {
+		return $content;
+	}
+	ob_start();
+	$printed = coletivo_builder_location( $location );
+	$html    = ob_get_clean();
+	return $printed ? $html : $content;
+}
+add_filter( 'pre_render_block', 'coletivo_builder_block_part', 10, 2 );
+
+/**
  * Check if the page is open in the editor of a builder.
  *
  * @return bool

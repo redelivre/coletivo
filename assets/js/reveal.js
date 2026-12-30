@@ -20,7 +20,9 @@
 		'.blocks-page .wp-block-column',
 		'.blocks-page .wp-block-media-text',
 		'.blocks-page .wp-block-gallery',
-		'.blocks-page .wp-block-post'
+		'.blocks-page .is-layout-grid > .wp-block-group',
+		'.blocks-page .wp-block-post',
+		'.page-content .wp-block-post'
 	].join( ',' );
 
 	if ( ! animation || ! ( 'IntersectionObserver' in window ) || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {

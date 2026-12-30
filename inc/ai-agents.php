@@ -205,7 +205,14 @@ function coletivo_get_structured_data() {
  * @return string
  */
 function coletivo_get_summary( $post ) {
+	// The text over the first photo is the best summary of a page of blocks.
+	$covers = function ( $blocks ) {
+		$blocks[] = 'core/cover';
+		return $blocks;
+	};
+	add_filter( 'excerpt_allowed_wrapper_blocks', $covers );
 	$text = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : excerpt_remove_blocks( $post->post_content );
+	remove_filter( 'excerpt_allowed_wrapper_blocks', $covers );
 	return wp_trim_words( coletivo_get_plain_text( str_replace( '<', ' <', $text ) ), 30, '…' );
 }
 
