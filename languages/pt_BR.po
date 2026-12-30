@@ -1430,6 +1430,21 @@ msgstr "Imagem de fundo da seção"
 msgid "Section text color"
 msgstr "Cor do texto da seção"
 
+msgid "Drag to change the order. Use the eye to show or hide a section and the pencil to edit it."
+msgstr "Arraste para mudar a ordem. Use o olho para mostrar ou esconder a seção e o lápis para editar."
+
+msgid "Show section"
+msgstr "Mostrar seção"
+
+msgid "Hide section"
+msgstr "Esconder seção"
+
+msgid "Edit section"
+msgstr "Editar seção"
+
+msgid "Move section: drag or use the up and down arrow keys"
+msgstr "Mover seção: arraste ou use as setas para cima e para baixo"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

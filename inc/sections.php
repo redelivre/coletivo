@@ -68,6 +68,38 @@ function coletivo_sanitize_sections_order( $order ) {
 }
 
 /**
+ * Get the Customizer panel of a section.
+ *
+ * @since 1.9.7
+ *
+ * @param string $section
+ * @return string
+ */
+function coletivo_get_section_panel_id( $section ) {
+	$renamed = array(
+		'hero'   => 'coletivo_hero_panel',
+		'social' => 'coletivo_social_panel',
+	);
+	return isset( $renamed[ $section ] ) ? $renamed[ $section ] : 'coletivo_' . $section;
+}
+
+/**
+ * Get the setting with the name of a section in the Customizer.
+ *
+ * @since 1.9.7
+ *
+ * @param string $section
+ * @return string
+ */
+function coletivo_get_section_title_setting( $section ) {
+	$renamed = array(
+		'videolightbox' => 'coletivo_videolightbox_section_title',
+		'social'        => 'coletivo_social_footer_title',
+	);
+	return isset( $renamed[ $section ] ) ? $renamed[ $section ] : 'coletivo_' . $section . '_title';
+}
+
+/**
  * Print the sections of the front page.
  */
 function coletivo_render_sections() {

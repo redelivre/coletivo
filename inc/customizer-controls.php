@@ -665,12 +665,6 @@ class coletivo_Customize_Repeatable_Control extends WP_Customize_Control {
                             <# } #>
                             <div class="widget-control-actions">
                                 <div class="alignleft">
-                                    <span class="edit-section" style="display:none;">
-                                        <a href="#">
-                                            <?php _e( 'Edit Section', 'coletivo' );?>
-                                            |
-                                        </a>
-                                    </span>
                                     <span class="remove-btn-wrapper">
                                         <a href="#" class="repeat-control-remove" title=""><?php _e( 'Remove', 'coletivo' ); ?></a> |
                                     </span>
@@ -742,9 +736,17 @@ function onepres_customizer_control_scripts(){
     wp_enqueue_script( 'wp-color-picker' );
     wp_enqueue_style( 'wp-color-picker' );
 
-    wp_enqueue_script( 'coletivo-customizer', get_template_directory_uri() . '/assets/js/customizer.js', array( 'customize-controls', 'wp-color-picker' ) );
-    wp_enqueue_style( 'coletivo-customizer',  get_template_directory_uri() . '/assets/css/customizer.css' );
-    wp_localize_script( 'coletivo-customizer', 'coletivo_customizer', array( 'before_section_title' => __( 'Section: ', 'coletivo' ) ) );
+    wp_enqueue_script( 'coletivo-customizer', get_template_directory_uri() . '/assets/js/customizer.js', array( 'customize-controls', 'wp-color-picker' ), wp_get_theme( get_template() )->get( 'Version' ) );
+    wp_enqueue_style( 'coletivo-customizer',  get_template_directory_uri() . '/assets/css/customizer.css', array(), wp_get_theme( get_template() )->get( 'Version' ) );
+    $version = wp_get_theme( get_template() )->get( 'Version' );
+    wp_enqueue_script( 'coletivo-customizer-sections', get_template_directory_uri() . '/assets/js/customizer-sections.js', array( 'customize-controls', 'jquery-ui-sortable' ), $version, true );
+    wp_localize_script( 'coletivo-customizer-sections', 'coletivo_customizer', array(
+        'before_section_title' => __( 'Section: ', 'coletivo' ),
+        'show'                 => __( 'Show section', 'coletivo' ),
+        'hide'                 => __( 'Hide section', 'coletivo' ),
+        'edit'                 => __( 'Edit section', 'coletivo' ),
+        'move'                 => __( 'Move section: drag or use the up and down arrow keys', 'coletivo' ),
+    ) );
 }
 
 add_action( 'customize_controls_enqueue_scripts', 'onepres_customizer_control_scripts', 99 );

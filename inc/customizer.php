@@ -2713,47 +2713,12 @@ function coletivo_customize_register( $wp_customize ) {
 			'description' => '',
 		)
 	);
-	// Social Profiles
-    $wp_customize->add_setting(
-        'coletivo_section_order',
-        array(
-            //'default' => '',
-            'sanitize_callback' => 'coletivo_sanitize_repeatable_data_field',
-            'transport' => 'refresh', // refresh or postMessage
-    ) );
-
-    $wp_customize->add_control(
-        new coletivo_Customize_Repeatable_Control(
-            $wp_customize,
-            'coletivo_section_order',
-            array(
-                'label' 		=> esc_html__('Sections', 'coletivo'),
-                'is_order_field'=> true,
-                'description' => esc_html__('Organize with drag and drop to define sections order, open it to customize each one', 'coletivo'),
-                'section'       => 'coletivo_sections_options',
-                'live_title_id' => 'section_order', // apply for unput text and textarea only
-                'title_format'  => __('[live_title] <a>(Edit Section)</a>', 'coletivo'), // [live_title]
-                'max_item'      => 200, // Maximum item can add
-                'limited_msg' 	=> '',
-                'fields'    => array(),
-
-            )
-        )
-    );
-	// Hidden field to reorder home sections
 	$wp_customize->add_setting( 'coletivo_sections_order',
 		array(
 			'sanitize_callback' => 'coletivo_sanitize_sections_order',
 			'default'           => implode( ',', coletivo_get_default_sections_order() ),
 		)
 	);
-	$wp_customize->add_control( 'coletivo_sections_order',
-		array(
-			'type'			=> 'hidden',
-			'section'		=> 'coletivo_sections_options'
-		)
-	);
-
 	/**
 	 * Hook to add other customize
 	 */
@@ -2762,6 +2727,23 @@ function coletivo_customize_register( $wp_customize ) {
 }
 
 add_action( 'customize_register', 'coletivo_customize_register' );
+
+/**
+ * List of sections, added after all panels.
+ *
+ * @since 1.9.7
+ *
+ * @param WP_Customize_Manager $wp_customize
+ */
+function coletivo_customize_register_sections_list( $wp_customize ) {
+	require_once get_template_directory() . '/inc/customizer-sections-control.php';
+	$wp_customize->add_control( new Coletivo_Sections_Control( $wp_customize, 'coletivo_sections_order', array(
+		'label'       => esc_html__( 'Sections', 'coletivo' ),
+		'description' => esc_html__( 'Drag to change the order. Use the eye to show or hide a section and the pencil to edit it.', 'coletivo' ),
+		'section'     => 'coletivo_sections_options',
+	) ) );
+}
+add_action( 'customize_register', 'coletivo_customize_register_sections_list', 40 );
 
 /**
  * Panels of the sections created since 1.9.4.

@@ -495,3 +495,37 @@ body .wp-full-overlay{
 #customize-control-coletivo_section_order .repeatable-actions {
     display: none !important;
 }
+
+/* List of sections */
+.coletivo-sections li {
+    display: flex;
+    align-items: center;
+    margin: 0 0 6px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+}
+.coletivo-sections li:hover {
+    border-color: #8c8f94;
+}
+.coletivo-sections .coletivo-section-name {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 10px;
+    text-align: left;
+    text-decoration: none;
+    font-weight: 600;
+    color: #1d2327;
+    cursor: move;
+}
+.coletivo-sections .button-link .dashicons {
+    padding: 8px 6px;
+}
+.coletivo-sections .is-hidden .coletivo-section-name,
+.coletivo-sections .dashicons-hidden {
+    color: #a7aaad;
+}
+.coletivo-sections .coletivo-section-placeholder {
+    min-height: 42px;
+    background: transparent;
+    border-style: dashed;
+}
