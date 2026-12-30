@@ -8,6 +8,7 @@ CHANGELOG
 * Menu: section links work from any page
 * Menu: submenus no longer cut off at the right side
 * Menu: keyboard and screen reader support
+* Tested with WordPress 7.2 and PHP 8.4
 
 ## 1.8
 * Fix smooth scroll with jQuery 3 and links to other pages

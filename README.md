@@ -9,7 +9,8 @@ by Fame Themes.
 
 * Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
-* Tested up to: 7.2
+* Tested up to: WordPress 7.2
+* Tested with PHP: 8.4
 * Stable tag: 1.9
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -17,6 +18,24 @@ by Fame Themes.
 Coletivo is distributed under the terms of the GNU GPL
 
 [![Join the chat at https://telegram.me/IdentidadeDigital](https://patrolavia.github.io/telegram-badge/chat.png)](https://t.me/RedeLivreOrg)
+
+## What's new
+
+Version 1.9 (December 2026) was tested with WordPress 7.2, PHP 8.4 and jQuery 3.7.
+
+| Library | Before | Now |
+| --- | --- | --- |
+| Bootstrap | 4.0.0-alpha.2 (1.7) | 5.3.9, CSS only |
+| Font Awesome | 4.7.0 | 6.7.2 Free, with the v4 compatibility styles |
+| Tether | bundled | removed |
+
+* Bootstrap's JavaScript is no longer loaded: the theme does not use it. Child
+  themes that need it must enqueue their own copy.
+* Icons already saved in the Customizer keep working. New icons are saved with
+  their style, e.g. `fa-brands fa-tiktok`.
+* Menu links to sections (e.g. `#contact`) work from any page.
+
+See [changelog.md](./changelog.md) for the full list, including security fixes.
 
 # capturas
 ![Screenshot](./screenshot.png)
@@ -81,14 +100,14 @@ normalize.css http://necolas.github.io/normalize.css/, (C) 2012-2015 Nicolas Gal
     Source: http://mynameismatthieu.com/WOW/
     License: https://github.com/matthieua/WOW/blob/master/LICENSE-MIT
 
- - bootstrap
+ - Bootstrap 5.3.9
     Source: https://github.com/twbs/bootstrap
-    License: https://github.com/twbs/bootstrap/blob/master/LICENSE MIT LICENSE
+    License: https://github.com/twbs/bootstrap/blob/main/LICENSE MIT LICENSE
 
  - jQuery Parallax
     Source: http://www.ianlunn.co.uk/plugins/jquery-parallax/
     License: Dual licensed under the MIT and GPL licenses: https://github.com/IanLunn/jQuery-Parallax#jquery-parallax
 
- - FontAwesome
-    Source: https://fortawesome.github.io/Font-Awesome/
-    License: GPL - https://fortawesome.github.io/Font-Awesome/license/
+ - Font Awesome Free 6.7.2
+    Source: https://fontawesome.com
+    License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT)
