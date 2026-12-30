@@ -206,6 +206,19 @@
   li:hover > ul,li.sfHover > ul {
     display: block;
   }
+  @media screen and (min-width: 1141px) {
+    li:focus-within > ul {
+      display: block;
+    }
+    ul.submenu-left {
+      left: auto;
+      right: 0;
+    }
+    ul ul.submenu-left {
+      left: auto;
+      right: 100%;
+    }
+  }
   a {
     display: block;
     position: relative;

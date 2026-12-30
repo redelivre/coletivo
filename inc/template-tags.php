@@ -74,7 +74,7 @@ if ( ! function_exists( 'coletivo_site_header' ) ) {
                 <!-- .site-branding -->
 
                 <div class="header-right-wrapper">
-                    <a href="#0" id="nav-toggle"><?php _e('Menu', 'coletivo'); ?><span></span></a>
+                    <a href="#0" id="nav-toggle" role="button" aria-controls="site-navigation" aria-expanded="false"><?php _e('Menu', 'coletivo'); ?><span></span></a>
                     <nav id="site-navigation" class="main-navigation" role="navigation">
                         <ul class="coletivo-menu">
                             <?php wp_nav_menu(array('theme_location' => 'primary', 'container' => '', 'items_wrap' => '%3$s')); ?>
@@ -87,6 +87,28 @@ if ( ! function_exists( 'coletivo_site_header' ) ) {
         <?php
     }
 }
+
+/**
+ * Point the section links of the primary menu (e.g. "#contact") to the front
+ * page when they are clicked from any other page.
+ *
+ * @since 1.9
+ *
+ * @param array    $atts
+ * @param WP_Post  $item
+ * @param stdClass $args
+ * @return array
+ */
+function coletivo_menu_section_links( $atts, $item, $args ) {
+    if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location || is_front_page() ) {
+        return $atts;
+    }
+    if ( ! empty( $atts['href'] ) && preg_match( '/^#./', $atts['href'] ) ) {
+        $atts['href'] = home_url( '/' . $atts['href'] );
+    }
+    return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'coletivo_menu_section_links', 10, 3 );
 
 
 if ( ! function_exists( 'coletivo_posted_on' ) ) {

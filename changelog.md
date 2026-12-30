@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+## 1.9
+* Update Font Awesome to 6.7.2, keeping the icons already in use
+* New icons in the Customizer icon picker
+* Menu: section links work from any page
+* Menu: submenus no longer cut off at the right side
+* Menu: keyboard and screen reader support
+
 ## 1.8
 * Fix smooth scroll with jQuery 3 and links to other pages
 * Fix Google Fonts blocked by the query string removal

@@ -189,6 +189,7 @@ jQuery( document ).ready( function( $ ) {
         event.preventDefault();
         jQuery('#nav-toggle').toggleClass('nav-is-visible');
         main_navigation.toggleClass("coletivo-menu-mobile");
+        jQuery( this ).attr( 'aria-expanded', main_navigation.hasClass( 'coletivo-menu-mobile' ) ? 'true' : 'false' );
         jQuery('.header-widget').toggleClass("header-widget-mobile");
         if ( main_navigation.hasClass( 'coletivo-menu-mobile' ) && $( window).width() <= mobile_max_width ) {
             var h = $( window).height( ) - stite_header.height();
@@ -214,14 +215,32 @@ jQuery( document ).ready( function( $ ) {
     } );
 
     jQuery('.coletivo-menu li.menu-item-has-children, .coletivo-menu li.page_item_has_children').each( function() {
-        jQuery(this).prepend('<div class="nav-toggle-subarrow"><i class="fa fa-angle-down"></i></div>');
+        var arrow = jQuery( '<div class="nav-toggle-subarrow" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-angle-down" aria-hidden="true"></i></div>' );
+        arrow.attr( 'aria-label', jQuery( this ).children( 'a' ).text() );
+        jQuery( this ).prepend( arrow );
     });
 
-    jQuery('.nav-toggle-subarrow, .nav-toggle-subarrow .nav-toggle-subarrow').click(
-        function () {
-            jQuery(this).parent().toggleClass("nav-toggle-dropdown");
+    jQuery( '.nav-toggle-subarrow' ).on( 'click', function () {
+        var item = jQuery( this ).parent().toggleClass( 'nav-toggle-dropdown' );
+        jQuery( this ).attr( 'aria-expanded', item.hasClass( 'nav-toggle-dropdown' ) ? 'true' : 'false' );
+    } );
+
+    // Let the keyboard use the menu toggles as buttons.
+    jQuery( '#nav-toggle, .nav-toggle-subarrow' ).on( 'keydown', function ( event ) {
+        if ( ' ' === event.key || ( 'Enter' === event.key && ! this.href ) ) {
+            event.preventDefault();
+            jQuery( this ).trigger( 'click' );
         }
-    );
+    } );
+
+    // Open the submenu to the left when it does not fit in the window.
+    jQuery( '.coletivo-menu li' ).on( 'mouseenter focusin', function () {
+        var submenu = jQuery( this ).children( 'ul' ).removeClass( 'submenu-left' );
+        if ( submenu.length && ! main_navigation.hasClass( 'coletivo-menu-mobile' ) &&
+            submenu[0].getBoundingClientRect().right > document.documentElement.clientWidth ) {
+            submenu.addClass( 'submenu-left' );
+        }
+    } );
 
     // Height covered by the admin bar and the sticky header, when present.
     // jQuery 3 returns undefined for missing elements, so always fall back to 0.
