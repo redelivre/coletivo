@@ -92,7 +92,7 @@ if ( $is_parallax ) {
 				?>
 				<div class="container"<?php echo $hero_content_style; ?>>
 					<div class="hero__content hero-content-style<?php echo esc_attr( $layout ); ?>">
-						<?php if ($hcl1_largetext != '') echo '<h2 class="hero-large-text">' . wp_kses_post($hcl1_largetext) . '</h2>'; ?>
+						<?php if ($hcl1_largetext != '') echo '<h2 class="hero-large-text"' . coletivo_main_heading_level() . '>' . wp_kses_post($hcl1_largetext) . '</h2>'; ?>
 						<?php if ($hcl1_smalltext != '') echo '<p class="hero-small-text"> ' . wp_kses_post( $hcl1_smalltext ) . '</p>' ?>
 						<?php if ($hcl1_btn1_text != '' && $hcl1_btn1_link != '') echo '<a href="' . esc_url($hcl1_btn1_link) . '" class="btn '.esc_attr( $btn_1_style ).' btn-lg"' . ( get_theme_mod( 'coletivo_hcl1_btn1_blank' ) == 1 ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . wp_kses_post($hcl1_btn1_text) . '</a>'; ?>
 						<?php if ($hcl1_btn2_text != '' && $hcl1_btn2_link != '') echo '<a href="' . esc_url($hcl1_btn2_link) . '" class="btn '.esc_attr( $btn_2_style ).' btn-lg"' . ( get_theme_mod( 'coletivo_hcl1_btn2_blank' ) == 1 ? ' target="_blank" rel="noopener noreferrer"' : '' ) . '>' . wp_kses_post($hcl1_btn2_text) . '</a>'; ?>

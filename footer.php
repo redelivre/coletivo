@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <div class="container">
                 <?php if ( $coletivo_btt_disable != '1' ) : ?>
                     <div class="btt">
-                        <a class="back-top-top" href="#page" title="<?php echo esc_html__('Back To Top', 'coletivo') ?>"><i class="fa fa-angle-double-up wow flash" data-wow-duration="2s"></i></a>
+                        <a class="back-top-top" href="#page" aria-label="<?php esc_attr_e( 'Back To Top', 'coletivo' ); ?>" title="<?php echo esc_html__('Back To Top', 'coletivo') ?>"><i aria-hidden="true" class="fa fa-angle-double-up wow flash" data-wow-duration="2s"></i></a>
                     </div><!-- btt -->
                 <?php endif; ?>
                 

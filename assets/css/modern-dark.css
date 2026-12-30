@@ -170,6 +170,17 @@ html.is-dark body, .is-dark .site-content, .is-dark .hentry, .is-dark body:not(.
 	color: var(--heading);
 }
 
+/* The blocks of the cart and the checkout have their own colors. */
+.is-dark :is(.wc-block-components-form, .wc-block-components-text-input, .wc-block-components-textarea, .wc-block-components-totals-coupon) :is(input:not([type="checkbox"], [type="radio"]), textarea) {
+	border-color: var(--line) !important;
+	background-color: var(--surface) !important;
+	color: var(--heading) !important;
+}
+
+.is-dark :is(.wc-block-components-notice-banner, .wc-block-components-order-summary-item__quantity) {
+	color: #1b1b1b;
+}
+
 .is-dark ::placeholder {
 	color: var(--text);
 	opacity: 0.8;

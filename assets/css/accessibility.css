@@ -1,0 +1,79 @@
+/*
+ * Accessible colors and links (ABNT NBR 17225 and WCAG 2.2 AA), loaded only
+ * when the option is on.
+ */
+/* Texts of the Classic style
+------------------------------*/
+.accessible-colors:not(.style-modern),
+.accessible-colors:not(.style-modern) :is(.site-content, .entry-content, .comment-content, .site-footer .footer-connect),
+.accessible-colors:not(.style-modern) .sidebar .widget a:not(:hover),
+.accessible-colors:not(.style-modern) :is(label, select, #reply-title, .comment-reply-title, .entry-meta) {
+	color: #5f5f5f;
+}
+
+.accessible-colors:not(.style-modern) .section-title-area .section-subtitle,
+.accessible-colors:not(.style-modern) #comments .comment .comment-wrapper .comment-meta :is(.comment-time, .comment-reply-link, .comment-edit-link),
+.accessible-colors:not(.style-modern) #comments .comment-time time {
+	color: #646464;
+}
+
+.accessible-colors .section-inverse .section-title-area .section-subtitle,
+.accessible-colors .has-section-color .section-title-area .section-subtitle {
+	color: inherit;
+}
+
+.accessible-colors:not(.style-modern) .nav-links a {
+	background-color: #646464;
+}
+
+/* Links in the texts
+------------------------------*/
+.accessible-colors :is(.entry-content, .comment-content, .section-desc, .taxonomy-description, .textwidget) :is(p, li, dd, td, figcaption) a:not(.btn, .button, .wp-block-button__link, .wp-element-button),
+.accessible-colors :is(.site-info, .logged-in-as, #comments p, #respond p, cite, .product_meta, .contact-text, .address-content) a:not(.back-top-top, .btn) {
+	text-decoration: underline !important;
+	text-underline-offset: .15em;
+}
+
+/* Fields
+------------------------------*/
+.accessible-colors :is(input[type="text"], input[type="email"], input[type="url"], input[type="password"], input[type="search"], input[type="tel"], input[type="number"], input[type="date"], textarea, select) {
+	border-color: #858585;
+}
+
+.accessible-colors ::placeholder {
+	color: #646464;
+	opacity: 1;
+}
+
+.accessible-colors.style-modern ::placeholder {
+	color: inherit;
+}
+
+/* Lines with up to 80 characters
+------------------------------*/
+.accessible-colors .entry-content > :is(p, ul, ol, dl, blockquote):not(.alignwide, .alignfull),
+.accessible-colors .comment-content > p,
+.accessible-colors .taxonomy-description {
+	max-width: 68ch;
+}
+
+/* WooCommerce
+------------------------------*/
+.accessible-colors:not(.style-modern) :is(.product, .products, .wc-block-grid__product) .price.price {
+	color: #5a6b00;
+}
+
+.accessible-colors .onsale.onsale.onsale {
+	background-color: #5a5600;
+	color: #fff;
+}
+
+.accessible-colors .price.price del, .accessible-colors .price.price del * {
+	opacity: 1 !important;
+}
+
+/* The buttons of the animations are always visible
+------------------------------*/
+.accessible-colors .motion-toggle {
+	opacity: 1;
+}

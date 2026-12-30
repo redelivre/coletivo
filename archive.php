@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header(); ?>
 
-	<div id="content" class="site-content">
+	<main id="content" class="site-content" role="main">
 
 		<div class="page-header">
 			<div class="container">
@@ -27,7 +27,7 @@ get_header(); ?>
 		<?php endif; ?>
 
 		<div id="content-inside" class="container">
-			<main id="main" class="site-main" role="main">
+			<div id="main" class="site-main">
 
 				<?php if ( have_posts() ) : ?>
 
@@ -52,8 +52,8 @@ get_header(); ?>
 
 				<?php endif; ?>
 
-			</main><!-- #main -->
+			</div><!-- #main -->
 		</div><!--#content-inside -->
-	</div><!-- #content -->
+	</main><!-- #content -->
 
 <?php get_footer(); ?>

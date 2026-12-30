@@ -24,7 +24,7 @@ if ( $coletivo_store_items ) :
 		<div class="container">
 			<?php if ( $coletivo_store_title || $coletivo_store_subtitle ) { ?>
 			<div class="section-title-area">
-				<?php if ( $coletivo_store_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_store_subtitle ) . '</h5>'; ?>
+				<?php if ( $coletivo_store_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_store_subtitle ) . '</h5>'; ?>
 				<?php if ( $coletivo_store_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_store_title ) . '</h2>'; ?>
 			</div>
 			<?php } ?>

@@ -22,7 +22,7 @@ if ( ! $coletivo_counter_disable && $coletivo_counter_items ) :
 		<div class="container">
 			<?php if ( $coletivo_counter_title || $coletivo_counter_subtitle ) { ?>
 			<div class="section-title-area">
-				<?php if ( $coletivo_counter_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_counter_subtitle ) . '</h5>'; ?>
+				<?php if ( $coletivo_counter_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_counter_subtitle ) . '</h5>'; ?>
 				<?php if ( $coletivo_counter_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_counter_title ) . '</h2>'; ?>
 			</div>
 			<?php } ?>

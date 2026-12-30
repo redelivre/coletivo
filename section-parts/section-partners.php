@@ -24,7 +24,7 @@ if ( ! $coletivo_partners_disable && $coletivo_partners_items ) :
 		<div class="container">
 			<?php if ( $coletivo_partners_title || $coletivo_partners_subtitle ) { ?>
 			<div class="section-title-area">
-				<?php if ( $coletivo_partners_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_partners_subtitle ) . '</h5>'; ?>
+				<?php if ( $coletivo_partners_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_partners_subtitle ) . '</h5>'; ?>
 				<?php if ( $coletivo_partners_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_partners_title ) . '</h2>'; ?>
 			</div>
 			<?php } ?>

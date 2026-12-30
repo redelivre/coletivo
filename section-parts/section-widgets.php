@@ -27,7 +27,7 @@ if ( ! $coletivo_widgets_disable && ( is_customize_preview() || array_filter( $c
 		<div class="container">
 			<?php if ( $coletivo_widgets_title || $coletivo_widgets_subtitle ) { ?>
 			<div class="section-title-area">
-				<?php if ( $coletivo_widgets_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_widgets_subtitle ) . '</h5>'; ?>
+				<?php if ( $coletivo_widgets_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_widgets_subtitle ) . '</h5>'; ?>
 				<?php if ( $coletivo_widgets_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_widgets_title ) . '</h2>'; ?>
 			</div>
 			<?php } ?>

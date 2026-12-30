@@ -41,11 +41,11 @@ function coletivo_get_luminance( $hex ) {
  * Darken a color until it can be read on a white background.
  *
  * @param string $hex Color with 6 digits, with "#".
+ * @param float  $contrast Contrast with white, 4.5:1 by default.
  * @return string
  */
-function coletivo_get_readable_color( $hex ) {
-	// Contrast of 4.5:1 with white.
-	while ( 1.05 / ( coletivo_get_luminance( $hex ) + 0.05 ) < 4.5 ) {
+function coletivo_get_readable_color( $hex, $contrast = 4.5 ) {
+	while ( 1.05 / ( coletivo_get_luminance( $hex ) + 0.05 ) < $contrast ) {
 		$darker = '#';
 		foreach ( str_split( ltrim( $hex, '#' ), 2 ) as $channel ) {
 			$darker .= sprintf( '%02x', (int) floor( hexdec( $channel ) * 0.94 ) );

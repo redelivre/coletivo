@@ -15,11 +15,11 @@ get_header(); ?>
 
 <?php if ( has_post_thumbnail() && $img = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full', true ) ) : ?>
 	<div class="page-fullheader">
-		<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php the_title_attribute(); ?>">
+		<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php echo esc_attr( coletivo_get_header_image_alt() ); ?>">
 	</div><!-- .page-fullheader -->
 <?php endif; ?>
 
-<div id="content" class="container">
+<main id="content" class="container" role="main">
 	<?php coletivo_page_title( 'h2', 'fullheader-title' ); ?>
 		<div id="fullwidth" class="content-area">
 				
@@ -34,6 +34,6 @@ get_header(); ?>
 			?>
 
 		</div><!-- #fullwidth -->
-</div><!-- #content -->
+</main><!-- #content -->
 
 <?php get_footer();

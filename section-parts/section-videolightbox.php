@@ -28,8 +28,8 @@ if ( ( ! $disable && ( $video || $heading ) )  || coletivo_is_selective_refresh(
         <div class="container">
             <?php if ( $video ) { ?>
             <div class="videolightbox__icon videolightbox-popup">
-                <a href="<?php echo esc_url( $video ); ?>" data-scr="<?php echo esc_url( $video ); ?>" class="popup-video">
-                    <span class="video_icon"><i class="fa fa-play"></i></span>
+                <a href="<?php echo esc_url( $video ); ?>" data-scr="<?php echo esc_url( $video ); ?>" class="popup-video" aria-label="<?php echo esc_attr( trim( __( 'Play video', 'coletivo' ) . ': ' . wp_strip_all_tags( do_shortcode( (string) $heading ) ), ': ' ) ); ?>">
+                    <span class="video_icon"><i aria-hidden="true" class="fa fa-play"></i></span>
                 </a>
             </div>
             <?php } ?>

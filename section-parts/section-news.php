@@ -25,7 +25,7 @@ $desc = get_theme_mod( 'coletivo_news_desc' );
 	<div class="container">
 		<?php if ( $coletivo_news_title ||  $coletivo_news_subtitle ||  $desc ) { ?>
 		<div class="section-title-area">
-			<?php if ( $coletivo_news_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_news_subtitle ) . '</h5>'; ?>
+			<?php if ( $coletivo_news_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_news_subtitle ) . '</h5>'; ?>
 			<?php if ( $coletivo_news_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_news_title ) . '</h2>'; ?>
             <?php if ( $desc ) {
                 echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';

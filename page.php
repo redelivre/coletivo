@@ -18,11 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header(); ?>
 
-<div id="content" class="site-content">
+<main id="content" class="site-content" role="main">
 	
 	<?php if ( has_post_thumbnail() && $img = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full', true ) ) : ?>
 		<div class="page-fullheader">
-			<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php the_title_attribute(); ?>">
+			<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php echo esc_attr( coletivo_get_header_image_alt() ); ?>">
 		</div><!-- .page-fullheader -->
 	<?php endif; ?>
 	
@@ -31,7 +31,7 @@ get_header(); ?>
 		<?php coletivo_page_title( 'h2', 'fullheader-title' ); ?>
 
 		<div id="primary" class="content-area">
-			<main id="main" class="site-main" role="main">
+			<div id="main" class="site-main">
 
 				<?php
 				while ( have_posts() ) : the_post();
@@ -43,11 +43,11 @@ get_header(); ?>
 				endwhile; // End of the loop.
 				?>
 
-			</main><!-- #main -->
+			</div><!-- #main -->
 		</div><!-- #primary -->
 
 	</div><!--#content-inside -->
 
-</div><!-- #content -->
+</main><!-- #content -->
 
 <?php get_footer();

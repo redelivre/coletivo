@@ -26,7 +26,7 @@ if ( coletivo_is_selective_refresh() ) {
                         ?>
                         <div class="footer-social">
                             <?php
-                            if ($coletivo_social_footer_title != '') echo '<h5 class="follow-heading">' . wp_kses_post( $coletivo_social_footer_title ) . '</h5>';
+                            if ($coletivo_social_footer_title != '') echo '<h5 class="follow-heading" aria-level="2">' . wp_kses_post( $coletivo_social_footer_title ) . '</h5>';
 
                             $socials = coletivo_get_social_profiles();
                             /**
@@ -49,11 +49,11 @@ if ( coletivo_is_selective_refresh() ) {
                                 $instagram = get_theme_mod('coletivo_social_instagram');
                                 $rss = get_theme_mod('coletivo_social_rss');
 
-                                if ($twitter != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $twitter ) . '" title="X"><i class="fa-brands fa-x-twitter"></i></a>';
-                                if ($facebook != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $facebook ) . '" title="Facebook"><i class="fa fa-facebook"></i></a>';
-                                if ($google != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $google ) . '" title="Google Plus"><i class="fa fa-google-plus"></i></a>';
-                                if ($instagram != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $instagram ) . '" title="Instagram"><i class="fa fa-instagram"></i></a>';
-                                if ($rss != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $rss ) . '"><i class="fa fa-rss"></i></a>';
+                                if ($twitter != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $twitter ) . '" title="X"><i aria-hidden="true" class="fa-brands fa-x-twitter"></i></a>';
+                                if ($facebook != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $facebook ) . '" title="Facebook"><i aria-hidden="true" class="fa fa-facebook"></i></a>';
+                                if ($google != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $google ) . '" title="Google Plus"><i aria-hidden="true" class="fa fa-google-plus"></i></a>';
+                                if ($instagram != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $instagram ) . '" title="Instagram"><i aria-hidden="true" class="fa fa-instagram"></i></a>';
+                                if ($rss != '') echo '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $rss ) . '" title="RSS"><i aria-hidden="true" class="fa fa-rss"></i></a>';
                             }
                             echo '</div>';
                             ?>

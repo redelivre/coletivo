@@ -488,6 +488,7 @@ require get_template_directory() . '/inc/page-builders.php';
 require get_template_directory() . '/inc/variations.php';
 require get_template_directory() . '/inc/animations.php';
 require get_template_directory() . '/inc/dark-mode.php';
+require get_template_directory() . '/inc/accessibility.php';
 require get_template_directory() . '/inc/recommended-plugins.php';
 require get_template_directory() . '/inc/section-styles.php';
 
@@ -509,4 +510,4 @@ require get_template_directory() . '/inc/customizer-update-fields.php';
 /**
  * Add theme info page
  */
-require get_template_directory() . '/inc/dashboard.php';
+require get_template_directory() . '/inc/dashboard.php';

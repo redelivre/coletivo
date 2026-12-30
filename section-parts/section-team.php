@@ -27,7 +27,7 @@ if ( ! empty( $user_ids ) ) {
             <div class="container">
                 <?php if ( $coletivo_team_title || $coletivo_team_subtitle || $desc ){ ?>
                 <div class="section-title-area">
-                    <?php if ($coletivo_team_subtitle != '') echo '<h5 class="section-subtitle">' . esc_html($coletivo_team_subtitle) . '</h5>'; ?>
+                    <?php if ($coletivo_team_subtitle != '') echo '<h5 class="section-subtitle" role="presentation">' . esc_html($coletivo_team_subtitle) . '</h5>'; ?>
                     <?php if ($coletivo_team_title != '') echo '<h2 class="section-title">' . esc_html($coletivo_team_title) . '</h2>'; ?>
                     <?php if ( $desc ) {
                         echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';
@@ -68,7 +68,7 @@ if ( ! empty( $user_ids ) ) {
                                         <?php do_action( 'coletivo_section_team_member_media', $member ); ?>
                                     </div>
                                     <div class="member-info">
-                                        <h5 class="member-name"><?php if ( $link ) { ?><a href="<?php echo esc_url( $link ); ?>"><?php } ?><?php echo esc_html( $data->post_title ); ?><?php if ( $link ) { ?></a><?php } ?></h5>
+                                        <h5 class="member-name" aria-level="3"><?php if ( $link ) { ?><a href="<?php echo esc_url( $link ); ?>"><?php } ?><?php echo esc_html( $data->post_title ); ?><?php if ( $link ) { ?></a><?php } ?></h5>
                                         <span class="member-position"><?php echo esc_html( $data->post_content ); ?></span>
                                     </div>
                                     <?php coletivo_card_box( false ); ?>

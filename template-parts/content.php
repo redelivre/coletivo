@@ -22,7 +22,7 @@ $blog_style = get_theme_mod( 'coletivo_blog_page_style', 'grid' );
 	<?php } ?>
 	<?php if ( has_post_thumbnail() ) { ?>
 	<div class="list-article-thumb">
-		<a href="<?php echo esc_url( get_permalink() ); ?>">
+		<a href="<?php echo esc_url( get_permalink() ); ?>" tabindex="-1" aria-hidden="true">
 			<?php
    				if ( 'list' === $blog_style ) {
    					the_post_thumbnail( 'large' );

@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header(); ?>
 
-	<div id="content" class="site-content">
+	<main id="content" class="site-content" role="main">
 
 		<div class="page-header">
 			<div class="container">
@@ -23,13 +23,13 @@ get_header(); ?>
 
 		<div id="content-inside" class="container no-sidebar">
 			<div id="primary" class="content-area">
-				<main id="main" class="site-main" role="main">
+				<div id="main" class="site-main">
 
 					<?php woocommerce_content(); ?>
 
-				</main><!-- #main -->
+				</div><!-- #main -->
 			</div><!-- #primary -->
 		</div><!--#content-inside -->
-	</div><!-- #content -->
+	</main><!-- #content -->
 
 <?php get_footer(); ?>

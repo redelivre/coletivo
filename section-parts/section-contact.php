@@ -35,7 +35,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
             <div class="container">
                 <?php if ( $coletivo_contact_title || $coletivo_contact_subtitle || $desc ){ ?>
                 <div class="section-title-area">
-                    <?php if ($coletivo_contact_subtitle != '') echo '<h5 class="section-subtitle">' . esc_html($coletivo_contact_subtitle) . '</h5>'; ?>
+                    <?php if ($coletivo_contact_subtitle != '') echo '<h5 class="section-subtitle" role="presentation">' . esc_html($coletivo_contact_subtitle) . '</h5>'; ?>
                     <?php if ($coletivo_contact_title != '') echo '<h2 class="section-title">' . esc_html($coletivo_contact_title) . '</h2>'; ?>
                     <?php if ( $desc ) {
                         echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';
@@ -58,14 +58,14 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 					endif; ?>
 
                     <div class="<?php echo esc_attr( $classe ); ?> wow slideInUp">
-                            <h3><?php if ($coletivo_contact_address_title != '') echo wp_kses_post($coletivo_contact_address_title); ?></h3>
+                            <?php if ($coletivo_contact_address_title != '') echo '<h3>' . wp_kses_post($coletivo_contact_address_title) . '</h3>'; ?>
                             <div class="contact-text"><?php if ($coletivo_contact_text != '') echo wp_kses_post($coletivo_contact_text); ?>
                             </div>
                         <div class="address-box">
 
                             <?php if ($coletivo_contact_address != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-map-marker fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-map-marker fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><?php echo wp_kses_post($coletivo_contact_address); ?></div>
                                 </div>
@@ -73,7 +73,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                             <?php if ($coletivo_contact_phone != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-phone fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-phone fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><?php echo nl2br( wp_kses_post( trim( $coletivo_contact_phone ) ) ); ?></div>
                                 </div>
@@ -81,7 +81,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
 							<?php if ($coletivo_contact_whats != ''): ?>
 								<div class="address-contact">
-									<span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-whatsapp fa-stack-1x fa-inverse"></i></span>
+									<span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-whatsapp fa-stack-1x fa-inverse"></i></span>
 
 									<div class="address-content">
 										<?php
@@ -94,7 +94,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                             <?php if ($coletivo_contact_email != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-envelope-o fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-envelope-o fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><?php
                                         foreach ( array_filter( array_map( 'sanitize_email', preg_split( '/\s+/', $coletivo_contact_email ) ) ) as $i => $email ) {
@@ -106,7 +106,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                             <?php if ($coletivo_contact_fb != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-facebook fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-facebook fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><a href="<?php echo esc_url( 'https://www.facebook.com/' . $coletivo_contact_fb ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_fb); ?></a></div>
                                 </div>
@@ -114,7 +114,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                             <?php if ($coletivo_contact_instagram != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa fa-instagram fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa fa-instagram fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><a href="<?php echo esc_url( 'https://www.instagram.com/' . $coletivo_contact_instagram ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_instagram); ?></a></div>
                                 </div>
@@ -122,7 +122,7 @@ if ( $coletivo_contact_cf7 || $coletivo_contact_text || $coletivo_contact_addres
 
                             <?php if ($coletivo_contact_twitter != ''): ?>
                                 <div class="address-contact">
-                                    <span class="fa-stack"><i class="fa fa-circle fa-stack-2x"></i><i class="fa-brands fa-x-twitter fa-stack-1x fa-inverse"></i></span>
+                                    <span class="fa-stack"><i aria-hidden="true" class="fa fa-circle fa-stack-2x"></i><i aria-hidden="true" class="fa-brands fa-x-twitter fa-stack-1x fa-inverse"></i></span>
 
                                     <div class="address-content"><a href="<?php echo esc_url( 'https://x.com/' . $coletivo_contact_twitter ); ?>" target="_blank" rel="noopener noreferrer"><?php echo wp_kses_post($coletivo_contact_twitter); ?></a></div>
                                 </div>

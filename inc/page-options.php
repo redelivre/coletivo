@@ -85,9 +85,10 @@ function coletivo_is_title_hidden( $post_id = 0 ) {
  * @param string $after  HTML after the title, only when it is visible.
  */
 function coletivo_page_title( $tag, $class, $before = '', $after = '' ) {
+	$level = 'h1' === $tag ? '' : coletivo_main_heading_level( (string) get_post_field( 'post_content', get_queried_object_id() ) );
 	if ( coletivo_is_title_hidden() ) {
-		the_title( '<' . $tag . ' class="screen-reader-text">', '</' . $tag . '>' );
+		the_title( '<' . $tag . $level . ' id="page-title" class="screen-reader-text">', '</' . $tag . '>' );
 		return;
 	}
-	the_title( $before . '<' . $tag . ' class="' . esc_attr( $class ) . '">', '</' . $tag . '>' . $after );
+	the_title( $before . '<' . $tag . $level . ' id="page-title" class="' . esc_attr( $class ) . '">', '</' . $tag . '>' . $after );
 }

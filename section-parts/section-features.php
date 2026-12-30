@@ -22,7 +22,7 @@ if ( !$disable && !empty( $data ) ) {
     <div class="container">
         <?php if ( $title ||  $subtitle || $desc ){ ?>
         <div class="section-title-area">
-            <?php if ($subtitle != '') echo '<h5 class="section-subtitle">' . esc_html($subtitle) . '</h5>'; ?>
+            <?php if ($subtitle != '') echo '<h5 class="section-subtitle" role="presentation">' . esc_html($subtitle) . '</h5>'; ?>
             <?php if ($title != '') echo '<h2 class="section-title">' . esc_html($title) . '</h2>'; ?>
             <?php if ( $desc ) {
                 echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';
@@ -50,7 +50,7 @@ if ( !$disable && !empty( $data ) ) {
                     }
                 } else if ( $f['icon'] ) {
                     $f['icon'] = trim( $f['icon'] );
-                    $media = '<span class="fa-stack fa-5x"><i class="fa fa-circle fa-stack-2x icon-background-default"></i> <i class="feature-icon '.esc_attr( coletivo_icon_class( $f['icon'] ) ).' fa-stack-1x"></i></span>';
+                    $media = '<span class="fa-stack fa-5x"><i aria-hidden="true" class="fa fa-circle fa-stack-2x icon-background-default"></i> <i aria-hidden="true" class="feature-icon '.esc_attr( coletivo_icon_class( $f['icon'] ) ).' fa-stack-1x"></i></span>';
                 }
 
                 ?>
@@ -61,7 +61,7 @@ if ( !$disable && !empty( $data ) ) {
                         <?php echo $media; ?>
                         <?php if ( $f['link'] )  { ?></a><?php } ?>
                     </div>
-                    <h4><?php if ( $f['link'] ) { ?><a href="<?php echo esc_url( $f['link']  ); ?>"><?php } ?><?php echo esc_html( $f['title'] ); ?><?php if ( $f['link'] )  { ?></a><?php } ?></h4>
+                    <h4 aria-level="3"><?php if ( $f['link'] ) { ?><a href="<?php echo esc_url( $f['link']  ); ?>"><?php } ?><?php echo esc_html( $f['title'] ); ?><?php if ( $f['link'] )  { ?></a><?php } ?></h4>
                     <div><?php echo wp_kses_post( $f['desc'] ); ?></div>
                     <?php coletivo_card_box( false ); ?>
                 </div>

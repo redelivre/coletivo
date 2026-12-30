@@ -180,6 +180,7 @@ jQuery( document ).ready( function( $ ) {
 * Smooth scroll for navigation and other elements
 */
 ( function( $ ) {
+    var reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
     var mobile_max_width =  1140; // Media max width for mobile
     var main_navigation = jQuery('.main-navigation .coletivo-menu');
     var stite_header =  $( '.site-header' );
@@ -407,10 +408,15 @@ jQuery( document ).ready( function( $ ) {
             return false;
         }
         h = headerOffset();
+        // The keyboard and the screen readers continue from the section.
+        if ( ! element.is( 'a[href], button, input, select, textarea, [tabindex]' ) ) {
+            element.attr( 'tabindex', '-1' );
+        }
+        element[0].focus( { preventScroll: true } );
         jQuery("html, body").animate({
             scrollTop: ( jQuery( element ).offset().top - h) + "px"
         }, {
-            duration: 800,
+            duration: reducedMotion ? 0 : 800,
             easing: "swing",
             complete: function(){
                 window.current_nav_item = false;
@@ -425,7 +431,7 @@ jQuery( document ).ready( function( $ ) {
             jQuery("html, body").animate({
                 scrollTop: "0px"
             }, {
-                duration: 300,
+                duration: reducedMotion ? 0 : 300,
                 easing: "swing"
             });
         } );

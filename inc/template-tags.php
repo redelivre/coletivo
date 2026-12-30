@@ -75,7 +75,7 @@ if ( ! function_exists( 'coletivo_site_header' ) ) {
 
                 <div class="header-right-wrapper">
                     <a href="#0" id="nav-toggle" role="button" aria-controls="site-navigation" aria-expanded="false"><?php _e('Menu', 'coletivo'); ?><span></span></a>
-                    <nav id="site-navigation" class="main-navigation" role="navigation">
+                    <nav id="site-navigation" class="main-navigation" role="navigation" aria-label="<?php esc_attr_e( 'Main menu', 'coletivo' ); ?>">
                         <ul class="coletivo-menu">
                             <?php wp_nav_menu(array('theme_location' => 'primary', 'container' => '', 'items_wrap' => '%3$s')); ?>
                             <?php coletivo_header_button( true ); ?>
@@ -764,7 +764,7 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
 
         foreach ( (array) $array as $s) {
             if ($s['icon'] != '') {
-                $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $s['link'] ) . '" title="' . esc_attr($s['network']) . '"><i class="' . esc_attr( coletivo_icon_class( $s['icon'] ) ) . '"></i></a>';
+                $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $s['link'] ) . '" title="' . esc_attr($s['network']) . '" aria-label="' . esc_attr($s['network']) . '"><i aria-hidden="true" class="' . esc_attr( coletivo_icon_class( $s['icon'] ) ) . '"></i></a>';
             }
         }
 
@@ -1116,7 +1116,8 @@ function coletivo_gallery_html( $data, $inner = true, $size = 'thumbnail' ) {
         $title   = html_entity_decode( wp_strip_all_tags( $photo['title'] ), ENT_QUOTES, 'UTF-8' );
         $caption = '<span>' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '</span>';
 
-        $html .= '<a href="' . esc_url( $photo['full'] ) . '" class="g-item" title="' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '" data-sub-html="' . htmlspecialchars( $caption, ENT_QUOTES, 'UTF-8' ) . '">';
+        $name  = '' !== trim( $title ) ? $title : sprintf( /* translators: %d: number of the photo. */ __( 'Photo %d', 'coletivo' ), $i );
+        $html .= '<a href="' . esc_url( $photo['full'] ) . '" class="g-item" aria-label="' . esc_attr( $name ) . '" title="' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '" data-sub-html="' . htmlspecialchars( $caption, ENT_QUOTES, 'UTF-8' ) . '">';
         if ( $inner ) {
             $html .= '<span class="inner">';
                 $html .= '<span class="inner-content">';
@@ -1264,11 +1265,11 @@ add_action( 'coletivo_footer_site_info', 'coletivo_footer_site_info' );
 function coletivo_breadcrumb() {
 	if ( function_exists('bcn_display') ) {
         ?>
-        <div class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/">
+        <nav class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'coletivo' ); ?>">
             <div class="container">
                 <?php bcn_display(); ?>
             </div>
-        </div>
+        </nav>
         <?php
 	}
 }

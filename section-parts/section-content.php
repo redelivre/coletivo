@@ -26,7 +26,7 @@ if ( ! $coletivo_content_disable && $coletivo_content_page ) :
 		<?php if ( $coletivo_content_title || $coletivo_content_subtitle ) { ?>
 			<div class="container">
 				<div class="section-title-area">
-					<?php if ( $coletivo_content_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_content_subtitle ) . '</h5>'; ?>
+					<?php if ( $coletivo_content_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_content_subtitle ) . '</h5>'; ?>
 					<?php if ( $coletivo_content_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_content_title ) . '</h2>'; ?>
 				</div>
 			</div>

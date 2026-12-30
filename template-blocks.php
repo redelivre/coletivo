@@ -23,7 +23,16 @@ get_header(); ?>
 			?>
 			<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 				<div class="entry-content">
-					<?php the_content(); ?>
+					<?php
+					ob_start();
+					the_content();
+					$content = ob_get_clean();
+					// The page needs a main heading, even if it is not in the blocks.
+					if ( '' !== coletivo_main_heading_level( $content ) ) {
+						the_title( '<h1 class="screen-reader-text">', '</h1>' );
+					}
+					echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Printed by the_content().
+					?>
 				</div><!-- .entry-content -->
 			</article><!-- #post-## -->
 			<?php

@@ -24,7 +24,7 @@ $layout = get_theme_mod( 'coletivo_gallery_layout', 'default' );
     <div class="g-layout-<?php echo esc_attr( $layout ); ?> container">
         <?php if ( $title || $subtitle || $desc ){ ?>
             <div class="section-title-area">
-                <?php if ($subtitle != '') echo '<h5 class="section-subtitle">' . esc_html($subtitle) . '</h5>'; ?>
+                <?php if ($subtitle != '') echo '<h5 class="section-subtitle" role="presentation">' . esc_html($subtitle) . '</h5>'; ?>
                 <?php if ($title != '') echo '<h2 class="section-title">' . esc_html($title) . '</h2>'; ?>
                 <?php if ( $desc ) {
                     echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';

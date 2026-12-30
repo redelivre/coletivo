@@ -4,7 +4,7 @@ Theme URI: http://tema.coletivowp.com.br/
 Author: Rede Livre
 Author URI: http://redelivre.org
 Description: Coletivo theme is an outstanding creative and flexible WordPress one page theme well suited for business, portfolio, digital agency, product showcase, freelancers and everyone else who appreciate good design.
-Version: 2.5
+Version: 2.6
 Tested up to: 7.2
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -533,9 +533,78 @@ input[type="radio"], input[type="checkbox"] {
 	/* Above WP toolbar */
 }
 
-/*------------------------------
-	2.8 Accessibility
-------------------------------*/
+/* The focus has a dark and a light line, to be seen on any color. */
+:focus-visible:not([tabindex="-1"]) {
+	outline: 3px solid #1b1b1b !important;
+	outline-offset: 2px !important;
+	box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff !important;
+}
+
+[tabindex="-1"]:focus {
+	outline: none;
+}
+
+.skip-link.screen-reader-text:focus {
+	position: fixed !important;
+	color: #1b1b1b;
+	font-weight: 600;
+}
+
+/* Header above the focused element. */
+html {
+	scroll-padding-top: 100px;
+}
+
+@media screen and (min-width: 1141px) {
+	.coletivo-menu li.submenu-closed ul {
+		display: none !important;
+	}
+}
+
+#comments .comment .comment-wrapper .comment-meta :is(.comment-time, .comment-reply-link, .comment-edit-link) {
+	display: inline-block;
+	min-width: 24px;
+	min-height: 24px;
+}
+
+/* Button that stops the animations of the Hero, see accessibility.js. */
+.motion-toggle {
+	position: absolute;
+	right: 16px;
+	bottom: 16px;
+	z-index: 5;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: #1b1b1b;
+	color: #fff;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+	opacity: 0;
+}
+
+.motion-toggle:focus-visible, :hover > .motion-toggle {
+	opacity: 1;
+}
+
+@media (hover: none) {
+	.motion-toggle {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: .01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
 /*------------------------------
 	2.9 Alignments
 ------------------------------*/
