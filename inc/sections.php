@@ -117,7 +117,14 @@ function coletivo_render_sections() {
 		/**
 		 * Load section template part
 		 */
-		get_template_part( 'section-parts/section', $section );
+		if ( is_customize_preview() ) {
+			// Hidden sections also need a place to be shown without reloading.
+			echo '<div data-coletivo-section="' . esc_attr( $section ) . '">';
+			get_template_part( 'section-parts/section', $section );
+			echo '</div>';
+		} else {
+			get_template_part( 'section-parts/section', $section );
+		}
 
 		/**
 		 * Hook after section

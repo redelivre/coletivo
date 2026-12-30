@@ -232,10 +232,7 @@ class coletivo_Editor_Custom_Control extends WP_Customize_Control
     public $mod;
 
     public function render_content() {
-        $this->mod = strtolower( $this->mod );
-        if( ! $this->mod = 'html' ) {
-            $this->mod = 'tmce';
-        }
+        $this->mod = 'html';
         ?>
         <div class="wp-js-editor">
             <label>

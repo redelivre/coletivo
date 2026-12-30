@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+## 1.9.9
+* Customizer: all options of the sections update the preview without reloading the page ([#2](https://github.com/redelivre/coletivo/issues/2))
+
 ## 1.9.8
 * New section: Store, with products or product categories of WooCommerce ([#34](https://github.com/redelivre/coletivo/issues/34), based on [#42](https://github.com/redelivre/coletivo/pull/42))
 

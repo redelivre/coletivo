@@ -458,46 +458,6 @@ jQuery(document).ready(function ( $ ) {
     }
 
     /**
-     * Text rotator
-     */
-    jQuery(".js-rotating").Morphext({
-        // The [in] animation type. Refer to Animate.css for a list of available animations.
-        animation: coletivo_js_settings.hero_animation,
-        // An array of phrases to rotate are created based on this separator. Change it if you wish to separate the phrases differently (e.g. So Simple | Very Doge | Much Wow | Such Cool).
-        separator: "|",
-        // The delay between the changing of each phrase in milliseconds.
-        speed: parseInt( coletivo_js_settings.hero_speed ),
-        complete: function () {
-            // Called after the entrance animation is executed.
-        }
-    });
-
-    /**
-     * Responsive Videos
-     */
-    jQuery('.site-content').fitVids();
-
-
-    /**
-     * Video lightbox
-     */
-
-    if ($.fn.lightGallery ) {
-
-        // Captions only come from data-sub-html, escaped on the server: title and
-        // alt are plain text and would be parsed as HTML. See CVE-2025-5092.
-        $(".videolightbox-popup").lightGallery({
-            getCaptionFromTitleOrAlt: false
-        });
-    }
-
-    // Counter Up
-    $('.counter').counterUp({
-        delay: 10,
-        time: 1000
-    });
-
-    /**
      * Center vertical align for navigation.
      */
     if ( coletivo_js_settings.coletivo_vertical_align_menu == '1' ) {
@@ -600,25 +560,6 @@ jQuery(document).ready(function ( $ ) {
             hero.find('.hero-slideshow-wrapper').find('.slider-spinner').remove();
         });
     });
-
-    $('.section-parallax').each(function () {
-        var s = $(this);
-        $('.parallax-bg', s).imagesLoaded({background: true}, function () {
-
-            s.stellar({
-                scrollProperty: 'scroll',
-                positionProperty: 'position',
-                horizontalScrolling: false,
-            });
-
-        }).fail(function (instance) {
-
-        });
-    });
-
-
-
-
 
     /**
      * Gallery
@@ -765,13 +706,59 @@ jQuery(document).ready(function ( $ ) {
         }
     }
 
-    coletivo_gallery_init( $( '.gallery-content' ) );
+    /**
+     * Start the scripts of the sections inside an element.
+     */
+    function coletivo_sections_init( $context ) {
+        // Text rotator
+        $( '.js-rotating', $context ).Morphext({
+            // The [in] animation type. Refer to Animate.css for a list of available animations.
+            animation: coletivo_js_settings.hero_animation,
+            // An array of phrases to rotate are created based on this separator.
+            separator: "|",
+            // The delay between the changing of each phrase in milliseconds.
+            speed: parseInt( coletivo_js_settings.hero_speed )
+        });
+
+        // Responsive videos
+        $context.fitVids();
+
+        // Video lightbox
+        if ( $.fn.lightGallery ) {
+            // Captions only come from data-sub-html, escaped on the server: title and
+            // alt are plain text and would be parsed as HTML. See CVE-2025-5092.
+            $( '.videolightbox-popup', $context ).lightGallery({
+                getCaptionFromTitleOrAlt: false
+            });
+        }
+
+        // Counter Up
+        $( '.counter', $context ).counterUp({
+            delay: 10,
+            time: 1000
+        });
+
+        // Parallax
+        $( '.section-parallax', $context ).each( function() {
+            var section = $( this );
+            $( '.parallax-bg', section ).imagesLoaded( { background: true }, function() {
+                section.stellar({
+                    scrollProperty: 'scroll',
+                    positionProperty: 'position',
+                    horizontalScrolling: false
+                });
+            } );
+        } );
+
+        coletivo_gallery_init( $( '.gallery-content', $context ) );
+    }
+
+    coletivo_sections_init( $( '.site-content' ) );
 
     if ( 'undefined' !== typeof wp && wp.customize && wp.customize.selectiveRefresh ) {
         wp.customize.selectiveRefresh.bind( 'partial-content-rendered', function( placement ) {
-            if ( placement.partial.id == 'section-gallery' ) {
-                coletivo_gallery_init( placement.container.find( '.gallery-content' ) );
-
+            if ( 0 === placement.partial.id.indexOf( 'section-' ) ) {
+                coletivo_sections_init( placement.container );
                 // Trigger resize to make other sections work.
                 $( window ).resize();
             }
