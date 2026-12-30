@@ -20,7 +20,7 @@ if ( '' !== $text && $link ) {
 }
 ?>
 <!-- wp:group {"align":"full","className":"footer-bar","style":{"elements":{"link":{"color":{"text":"var:preset|color|white"}}},"spacing":{"padding":{"top":"2.5rem","bottom":"2.5rem"}}},"backgroundColor":"secondary","textColor":"white","fontSize":"small","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull footer-bar has-white-color has-secondary-background-color has-text-color has-background has-link-color has-small-font-size" style="padding-top:2.5rem;padding-bottom:2.5rem"><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<div class="wp-block-group alignfull footer-bar has-white-color has-secondary-background-color has-text-color has-background has-link-color has-small-font-size" style="padding-top:2.5rem;padding-bottom:2.5rem"><?php echo coletivo_get_footer_widgets_blocks(); // phpcs:ignore -- Blocks made with the widgets of the site. ?><!-- wp:group {"align":"wide","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"style":{"spacing":{"blockGap":"0.25rem"}},"layout":{"type":"flex","orientation":"vertical"}} -->
 <div class="wp-block-group"><?php if ( '' !== $text ) : ?><!-- wp:paragraph -->
 <p><?php echo $text; // phpcs:ignore -- Escaped above. ?></p>

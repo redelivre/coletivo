@@ -120,6 +120,7 @@ function coletivo_theme_info_page() {
                             </p>
                         </div>
                         <?php coletivo_block_mode_box(); ?>
+                        <?php coletivo_converter_box(); ?>
                         <?php coletivo_block_pages_box(); ?>
                         <?php coletivo_elementor_box(); ?>
                         <div class="theme_link">

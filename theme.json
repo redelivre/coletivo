@@ -193,6 +193,11 @@
 			"name": "sidebar",
 			"title": "Sidebar",
 			"area": "uncategorized"
+		},
+		{
+			"name": "sidebar-page",
+			"title": "Sidebar of the pages",
+			"area": "uncategorized"
 		}
 	],
 	"styles": {

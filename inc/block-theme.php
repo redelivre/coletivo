@@ -436,7 +436,7 @@ function coletivo_block_mode_box() {
 		<?php if ( $on ) : ?>
 			<p class="about"><?php esc_html_e( 'The header, the footer and the templates are changed in the Site Editor. The sections of the front page, the dark mode and the accessibility are still in the Customizer.', 'coletivo' ); ?></p>
 		<?php else : ?>
-			<p class="about"><?php esc_html_e( 'Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are not: they can be added again as blocks. You can go back at any time.', 'coletivo' ); ?></p>
+			<p class="about"><?php esc_html_e( 'Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are shown as blocks. You can go back at any time.', 'coletivo' ); ?></p>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="coletivo_block_mode">

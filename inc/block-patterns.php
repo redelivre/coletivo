@@ -218,6 +218,7 @@ function coletivo_block_editor_assets() {
 	wp_localize_script( 'coletivo-block-editor', 'coletivoBlockEditor', array(
 		'template' => coletivo_is_block_mode() ? 'template-blocks' : 'template-blocks.php',
 		'notice'   => esc_html__( 'The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel.', 'coletivo' ),
+		'notices'  => coletivo_get_converted_notices(),
 	) );
 }
 add_action( 'enqueue_block_editor_assets', 'coletivo_block_editor_assets' );

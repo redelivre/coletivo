@@ -259,3 +259,12 @@ html:has(.is-sticky-header) {
 		transition-duration: 0.01ms !important;
 	}
 }
+
+/* Widgets of plugins, shown as blocks. */
+.widget > .widgettitle {
+	font-size: var(--wp--preset--font-size--medium);
+}
+
+.footer-bar .footer-widgets {
+	margin-bottom: 2.5rem;
+}

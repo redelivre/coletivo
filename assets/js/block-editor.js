@@ -3,6 +3,11 @@
  * theme. It happens only once, so the choice of the user is respected.
  */
 ( function ( data, settings ) {
+	// What to know about a draft made with the sections of the Customizer.
+	settings.notices.forEach( function ( notice ) {
+		data.dispatch( 'core/notices' ).createInfoNotice( notice );
+	} );
+
 	var unsubscribe = data.subscribe( function () {
 		var editor = data.select( 'core/editor' );
 		var status = editor.getEditedPostAttribute( 'status' );

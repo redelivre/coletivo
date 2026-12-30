@@ -376,3 +376,48 @@ html:not(.is-dark) .wp-block-group:is(.is-style-coletivo-section-dark, .is-style
 	border-radius: 0;
 	object-fit: cover;
 }
+
+.logos-gray .wp-block-image img {
+	filter: grayscale(1);
+}
+
+/* Converted sections
+------------------------------*/
+.wp-block-coletivo-icon {
+	color: var(--primary-text, var(--primary));
+	font-size: 2.5rem;
+	line-height: 1;
+}
+
+.has-text-color .wp-block-coletivo-icon {
+	color: inherit;
+}
+
+.hero-centered {
+	text-align: center;
+}
+
+.is-layout-grid > .wp-block-group.is-style-coletivo-card {
+	padding: 1.5rem;
+}
+
+.is-layout-grid > .wp-block-group :is(h2, h3, p) {
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+
+:is(.wp-block-cover, .wp-block-group.has-text-color) .wp-block-quote.wp-block-quote:not(.has-text-color, .has-background) p {
+	color: inherit;
+}
+
+.wp-block-calendar.wp-block-calendar :is(table, caption, th, td) {
+	color: inherit;
+}
+
+.wp-block-calendar.wp-block-calendar th {
+	background: var(--tint);
+}
+
+.wp-block-calendar.wp-block-calendar :is(th, td) {
+	border-color: var(--line);
+}

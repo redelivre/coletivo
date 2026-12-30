@@ -2813,6 +2813,40 @@ section > .customize-partial-edit-shortcut {
 	color: #fff;
 }
 
+/* The text follows the color chosen in the container. */
+.blocks-page .wp-block-group.has-text-color :is(h1, h2, h3, h4, h5, h6):not(.has-text-color),
+.blocks-page .wp-block-group.has-text-color :is(h2, h3, p, li) > a:not(.wp-element-button),
+.blocks-page .wp-block-cover p a {
+	color: inherit;
+}
+
+.blocks-page .wp-block-group.has-text-color :is(h2, h3, p, li) > a:not(.wp-element-button),
+.blocks-page .wp-block-cover p a {
+	text-decoration: underline;
+}
+
+.blocks-page :is(.wp-block-cover, .wp-block-group.has-text-color) .wp-block-quote:not(.has-background) {
+	background: none;
+}
+
+.blocks-page .logos-grid .wp-block-image img {
+	max-height: 72px;
+	object-fit: contain;
+}
+
+.blocks-page .logos-gray .wp-block-image img {
+	filter: grayscale(1);
+}
+
+.blocks-page .wp-block-coletivo-icon {
+	font-size: 2.5rem;
+	line-height: 1;
+}
+
+.blocks-page .hero-centered {
+	text-align: center;
+}
+
 .blocks-page .wp-block-button__link {
 	border-radius: 2px;
 }

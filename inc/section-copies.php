@@ -143,6 +143,22 @@ function coletivo_get_suffixed_mod( $name, $suffixes, $original, $copy ) {
  * @param int    $page    Page with its own sections or 0.
  */
 function coletivo_render_section( $section, $page = 0 ) {
+	coletivo_with_section( $section, $page, function( $type ) {
+		get_template_part( 'section-parts/section', $type );
+	} );
+}
+
+/**
+ * Run a function while the options of a copy and page replace the original.
+ *
+ * @since 3.0
+ *
+ * @param string   $section  Name used in the order, e.g. "features__2".
+ * @param int      $page     Page with its own sections or 0.
+ * @param callable $callback Receives the type of the section.
+ * @return mixed Result of the function.
+ */
+function coletivo_with_section( $section, $page, $callback ) {
 	list( $type, $copy ) = coletivo_parse_section( $section );
 	$suffixes = coletivo_get_section_suffixes( $copy, $page );
 	$filters  = array();
@@ -156,12 +172,13 @@ function coletivo_render_section( $section, $page = 0 ) {
 	$previous = isset( $GLOBALS['coletivo_section_suffix'] ) ? $GLOBALS['coletivo_section_suffix'] : '';
 	$GLOBALS['coletivo_section_suffix'] = coletivo_get_section_suffix( $copy, $page );
 
-	get_template_part( 'section-parts/section', $type );
+	$result = $callback( $type );
 
 	$GLOBALS['coletivo_section_suffix'] = $previous;
 	foreach ( $filters as $name => $filter ) {
 		remove_filter( 'theme_mod_' . $name, $filter, PHP_INT_MAX );
 	}
+	return $result;
 }
 
 /**
