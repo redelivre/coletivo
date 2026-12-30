@@ -1806,3 +1806,419 @@ msgstr "Grande"
 
 msgid "Extra large"
 msgstr "Extragrande"
+
+msgid "Answer in one or two sentences."
+msgstr "Responde en una o dos frases."
+
+msgid "Calendar, calls and records of what happened."
+msgstr "Agenda, convocatorias y registros de lo que pasó."
+
+msgid "Come and take part"
+msgstr "Ven a participar"
+
+msgid "Communication"
+msgstr "Comunicación"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Coordination"
+msgstr "Coordinación"
+
+msgid "Do I need to sign up?"
+msgstr "¿Necesito inscribirme?"
+
+msgid "E-mail"
+msgstr "Correo electrónico"
+
+msgid "Explain what happens, who can join and how much it costs."
+msgstr "Explica qué pasa, quién puede participar y cuánto cuesta."
+
+msgid "Frequently asked questions"
+msgstr "Preguntas frecuentes"
+
+msgid "How much does it cost?"
+msgstr "¿Cuánto cuesta?"
+
+msgid "If it is free, say it here."
+msgstr "Si es gratis, dilo aquí."
+
+msgid "In numbers"
+msgstr "En números"
+
+msgid "Is the place accessible?"
+msgstr "¿El lugar es accesible?"
+
+msgid "Latest news"
+msgstr "Últimas noticias"
+
+msgid "Meet the team"
+msgstr "Conoce al equipo"
+
+msgid "Meetings"
+msgstr "Encuentros"
+
+msgid "Name, how they took part"
+msgstr "Nombre, cómo participó"
+
+msgid "Our story"
+msgstr "Nuestra historia"
+
+msgid "Projects"
+msgstr "Proyectos"
+
+msgid "Say what happens after the click."
+msgstr "Di qué pasa después del clic."
+
+msgid "Say what you do in one sentence"
+msgstr "Di en una frase lo que haces"
+
+msgid "See how it works"
+msgstr "Mira cómo funciona"
+
+msgid "Show a finished work and the result it brought."
+msgstr "Muestra un trabajo terminado y el resultado que trajo."
+
+msgid "Street, number and neighborhood"
+msgstr "Calle, número y barrio"
+
+msgid "Tell about ramps, toilets and sign language."
+msgstr "Habla de rampas, baños y lengua de señas."
+
+msgid "Tell how it started, in two or three sentences. A real detail is worth more than a list of qualities."
+msgstr "Cuenta cómo empezó, en dos o tres frases. Un detalle real vale más que una lista de cualidades."
+
+msgid "Tell the day, the time and how to arrive."
+msgstr "Di el día, la hora y cómo llegar."
+
+msgid "Tell who it is for and what changes in the life of who arrives here."
+msgstr "Cuenta para quién es y qué cambia en la vida de quien llega aquí."
+
+msgid "Then say what you are doing now and what comes next."
+msgstr "Después di qué estás haciendo ahora y qué viene después."
+
+msgid "Three fronts, open all year."
+msgstr "Tres frentes, abiertos todo el año."
+
+msgid "We answer on weekdays."
+msgstr "Respondemos en días hábiles."
+
+msgid "What we do"
+msgstr "Qué hacemos"
+
+msgid "Who makes it"
+msgstr "Quién lo hace"
+
+msgid "A small team and many people around."
+msgstr "Un equipo pequeño y mucha gente cerca."
+
+msgid "Workshops"
+msgstr "Talleres"
+
+msgid "Write here the words of someone who took part, the way they said them."
+msgstr "Escribe aquí las palabras de alguien que participó, tal como las dijo."
+
+msgid "partner groups"
+msgstr "colectivos asociados"
+
+msgid "people in the workshops"
+msgstr "personas en los talleres"
+
+msgid "radio shows on air"
+msgstr "programas de radio al aire"
+
+msgid "Alex"
+msgstr "Alex"
+
+msgid "Sam"
+msgstr "Sam"
+
+msgid "Kim"
+msgstr "Kim"
+
+msgid "Huge"
+msgstr "Enorme"
+
+msgid "Blocks"
+msgstr "Bloques"
+
+msgctxt "Pattern title"
+msgid "About, with photo"
+msgstr "Acerca de, con foto"
+
+msgctxt "Pattern title"
+msgid "Call to action"
+msgstr "Llamada a la acción"
+
+msgctxt "Pattern title"
+msgid "Contact"
+msgstr "Contacto"
+
+msgctxt "Pattern title"
+msgid "Features in cards"
+msgstr "Destacados en tarjetas"
+
+msgctxt "Pattern title"
+msgid "Hero with text and photo"
+msgstr "Hero con texto y foto"
+
+msgctxt "Pattern title"
+msgid "Hero with photo"
+msgstr "Hero con foto"
+
+msgctxt "Pattern title"
+msgid "Latest posts"
+msgstr "Últimas noticias"
+
+msgctxt "Pattern title"
+msgid "Numbers"
+msgstr "Números"
+
+msgctxt "Pattern title"
+msgid "Home page"
+msgstr "Página de inicio"
+
+msgctxt "Pattern title"
+msgid "Testimonial"
+msgstr "Testimonio"
+
+msgctxt "Pattern title"
+msgid "Team"
+msgstr "Equipo"
+
+msgctxt "Pattern title"
+msgid "Frequently asked questions"
+msgstr "Preguntas frecuentes"
+
+msgid "Card"
+msgstr "Tarjeta"
+
+msgid "Check marks"
+msgstr "Marcas de verificación"
+
+msgid "Without markers"
+msgstr "Sin viñetas"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "About"
+msgstr "Acerca de"
+
+msgid "Event"
+msgstr "Evento"
+
+msgid "Services"
+msgstr "Servicios"
+
+msgid "You are not allowed to create pages."
+msgstr "No tienes permiso para crear páginas."
+
+msgid "Pages ready to use"
+msgstr "Páginas listas para usar"
+
+msgid "Create a draft with the sections in place and change the texts and photos in the editor. Your current pages are not changed."
+msgstr "Crea un borrador con las secciones en su lugar y cambia los textos y las fotos en el editor. Tus páginas actuales no cambian."
+
+msgid "The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel."
+msgstr "La página ahora usa la plantilla Bloques, sin título ni barra lateral. Puedes cambiarla en el panel Página."
+
+msgid "Schedule"
+msgstr "Programa"
+
+msgid "Arrive ten minutes early."
+msgstr "Llega diez minutos antes."
+
+msgid "10 am"
+msgstr "10:00"
+
+msgid "11 am"
+msgstr "11:00"
+
+msgid "4 pm"
+msgstr "16:00"
+
+msgid "Opening"
+msgstr "Apertura"
+
+msgid "Closing"
+msgstr "Cierre"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Activity"
+msgstr "Actividad"
+
+msgid "How it works"
+msgstr "Cómo funciona"
+
+msgid "From the first contact to the first day."
+msgstr "Del primer contacto al primer día."
+
+msgid "Write to us"
+msgstr "Escríbenos"
+
+msgid "Tell what you need in one message."
+msgstr "Cuenta en un mensaje lo que necesitas."
+
+msgid "We set the date"
+msgstr "Fijamos la fecha"
+
+msgid "You receive the answer in up to two days."
+msgstr "Recibes la respuesta en un máximo de dos días."
+
+msgid "Come and start"
+msgstr "Ven y empieza"
+
+msgid "Bring only what you want to use."
+msgstr "Trae solo lo que quieras usar."
+
+msgid "Say who the services are for and how they are hired."
+msgstr "Di para quién son los servicios y cómo contratarlos."
+
+msgid "Ask for a quote"
+msgstr "Pide un presupuesto"
+
+msgid "Workshops for schools and companies"
+msgstr "Talleres para escuelas y empresas"
+
+msgid "Recording of podcasts and videos"
+msgstr "Grabación de pódcasts y videos"
+
+msgid "Rental of the space for events"
+msgstr "Alquiler del espacio para eventos"
+
+msgid "Visual identity for groups and collectives"
+msgstr "Identidad visual para grupos y colectivos"
+
+msgid "Photos of the last meetings."
+msgstr "Fotos de los últimos encuentros."
+
+msgid "Prices"
+msgstr "Precios"
+
+msgid "Choose what fits you now. You can change later."
+msgstr "Elige lo que te conviene ahora. Puedes cambiar después."
+
+msgid "Single class"
+msgstr "Clase suelta"
+
+msgid "Monthly"
+msgstr "Mensual"
+
+msgid "Supporter"
+msgstr "Colaborador"
+
+msgid "One workshop"
+msgstr "Un taller"
+
+msgid "Material included"
+msgstr "Material incluido"
+
+msgid "Four workshops"
+msgstr "Cuatro talleres"
+
+msgid "Use of the space"
+msgstr "Uso del espacio"
+
+msgid "All the workshops"
+msgstr "Todos los talleres"
+
+msgid "Name on the wall of supporters"
+msgstr "Nombre en el mural de colaboradores"
+
+msgid "Choose"
+msgstr "Elegir"
+
+msgid "Who took part tells"
+msgstr "Quienes participaron cuentan"
+
+msgid "One sentence about what changed after the workshop."
+msgstr "Una frase sobre lo que cambió después del taller."
+
+msgid "One sentence about how the person was received."
+msgstr "Una frase sobre cómo recibieron a la persona."
+
+msgid "One sentence about what the person made here."
+msgstr "Una frase sobre lo que la persona hizo aquí."
+
+msgid "Name, workshop"
+msgstr "Nombre, taller"
+
+msgid "Name, neighborhood"
+msgstr "Nombre, barrio"
+
+msgid "Name, project"
+msgstr "Nombre, proyecto"
+
+msgid "What is already on the street."
+msgstr "Lo que ya está en la calle."
+
+msgid "Mural of the square"
+msgstr "Mural de la plaza"
+
+msgid "Painted by 40 residents in two weekends."
+msgstr "Pintado por 40 vecinos en dos fines de semana."
+
+msgid "Printing at school"
+msgstr "Serigrafía en la escuela"
+
+msgid "Six classes, from drawing to T-shirt."
+msgstr "Seis clases, del dibujo a la camiseta."
+
+msgid "Registration is open until Friday. Choose your workshop and secure your place."
+msgstr "Inscripciones abiertas hasta el viernes. Elige tu taller y asegura tu lugar."
+
+msgctxt "Pattern title"
+msgid "Schedule"
+msgstr "Programa"
+
+msgctxt "Pattern title"
+msgid "About page"
+msgstr "Página acerca de"
+
+msgctxt "Pattern title"
+msgid "Event page"
+msgstr "Página de evento"
+
+msgctxt "Pattern title"
+msgid "Contact page"
+msgstr "Página de contacto"
+
+msgctxt "Pattern title"
+msgid "Services page"
+msgstr "Página de servicios"
+
+msgctxt "Pattern title"
+msgid "Projects page"
+msgstr "Página de proyectos"
+
+msgctxt "Pattern title"
+msgid "How it works, in steps"
+msgstr "Cómo funciona, en pasos"
+
+msgctxt "Pattern title"
+msgid "Services, with list"
+msgstr "Servicios, con lista"
+
+msgctxt "Pattern title"
+msgid "Gallery"
+msgstr "Galería"
+
+msgctxt "Pattern title"
+msgid "Prices in cards"
+msgstr "Precios en tarjetas"
+
+msgctxt "Pattern title"
+msgid "Testimonials in cards"
+msgstr "Testimonios en tarjetas"
+
+msgctxt "Pattern title"
+msgid "Projects with photo"
+msgstr "Proyectos con foto"
+
+msgctxt "Pattern title"
+msgid "Notice"
+msgstr "Aviso"
+

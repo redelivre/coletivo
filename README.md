@@ -11,7 +11,7 @@ by Fame Themes.
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 2.1
+* Stable tag: 2.2
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,14 @@ For each section, you will need to create a text link menu with anchor point to 
 	http://yourdomain.com/#news
 	http://yourdomain.com/#contact
 You can also change the section ID by going to Customizer -> Section: About ( for example. ) -> Section Settings -> Section ID.
+
+### How to build a page with blocks?
+
+Create a page, choose the Blocks template and open the Patterns tab of the inserter: the sections of the theme are in the Coletivo category. There are also complete pages: Home, About, Services, Projects, Event and Contact. To start from one of them, use the buttons in Appearance > Coletivo Theme. The options of the Customizer sections are not changed.
+
+### How to try the theme without installing it?
+
+Open the [demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/viniciusdsales/tema-coletivo/update-boostrap/blueprint.json). It runs in the browser and nothing is saved.
 
 ## Credits
  - OnePress Contributors: famethemes, congthien, kientrong

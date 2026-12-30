@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+## 2.2
+* Block patterns: 19 sections ready to use in the block editor (Heroes, Features, About, Services, Steps, Prices, Projects, Gallery, Numbers, Team, Testimonials, Schedule, Latest posts, Questions, Notice, Call to action and Contact), in the Classic and Modern styles
+* Pages ready to use: Home, About, Services, Projects, Event and Contact. Create them with one click in Appearance > Coletivo Theme, or choose one when a new page is created
+* Block styles: Card for groups; Check marks and Without markers for lists
+* Blueprint to try the theme in the browser with WordPress Playground
+* New page template: Blocks, without title and sidebar, for pages made only of blocks
+* Block editor: secondary color in the palette of both styles; in the Modern style, the light color follows the primary color
+
 ## 2.1
 * New style: Modern, with new typography, spacing, buttons, cards, forms, header and footer. Choose it in Customizer > Theme Options > Global
 * Sites that already use the theme keep the Classic style, without changes; new sites start with the Modern one

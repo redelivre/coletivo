@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T18:24:56+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.1\n"
+"POT-Creation-Date: 2026-12-30T18:36:46+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -96,72 +96,138 @@ msgid "Primary Color"
 msgstr ""
 
 #: functions.php:114
-msgid "Dark"
+#: inc/customizer/options.php:52
+msgid "Secondary Color"
 msgstr ""
 
 #: functions.php:119
-msgid "Gray"
+msgid "Dark"
 msgstr ""
 
 #: functions.php:124
-msgid "Light"
+msgid "Gray"
 msgstr ""
 
 #: functions.php:129
+msgid "Light"
+msgstr ""
+
+#: functions.php:134
 msgid "White"
 msgstr ""
 
-#: functions.php:195
+#: functions.php:200
 #: inc/customizer/options.php:118
 msgid "Sidebar"
 msgstr ""
 
-#: functions.php:197
+#: functions.php:202
 msgid "Default sidebar for blog template"
 msgstr ""
 
-#: functions.php:206
+#: functions.php:211
 msgid "Page"
 msgstr ""
 
-#: functions.php:208
+#: functions.php:213
 msgid "Sidebar for template With Sidebar"
 msgstr ""
 
 #. translators: %d: column number
-#: functions.php:219
+#: functions.php:224
 #, php-format
 msgid "Footer: column %d"
 msgstr ""
 
-#: functions.php:221
+#: functions.php:226
 msgid "Only the columns with widgets are shown."
 msgstr ""
 
 #. translators: %d: column number
-#: functions.php:235
+#: functions.php:240
 #, php-format
 msgid "Widgets Section: column %d"
 msgstr ""
 
-#: functions.php:237
+#: functions.php:242
 msgid "Shown in the Widgets section of the front page."
 msgstr ""
 
 #. Translators: If there are characters in your language that are not supported by Open Sans, translate this to 'off'. Do not translate into your own language.
-#: functions.php:350
+#: functions.php:355
 msgctxt "Open Sans font: on or off"
 msgid "on"
 msgstr ""
 
 #. Translators: If there are characters in your language that are not supported by Raleway, translate this to 'off'. Do not translate into your own language.
-#: functions.php:356
+#: functions.php:361
 msgctxt "Raleway font: on or off"
 msgid "on"
 msgstr ""
 
 #: header.php:29
 msgid "Skip to content"
+msgstr ""
+
+#: inc/block-patterns.php:20
+#: inc/dashboard.php:105
+msgid "Coletivo"
+msgstr ""
+
+#: inc/block-patterns.php:24
+msgid "Card"
+msgstr ""
+
+#: inc/block-patterns.php:29
+msgid "Check marks"
+msgstr ""
+
+#: inc/block-patterns.php:34
+msgid "Without markers"
+msgstr ""
+
+#: inc/block-patterns.php:47
+msgid "Home"
+msgstr ""
+
+#: inc/block-patterns.php:48
+msgid "About"
+msgstr ""
+
+#: inc/block-patterns.php:49
+#: patterns/services.php:19
+msgid "Services"
+msgstr ""
+
+#: inc/block-patterns.php:50
+#: patterns/features.php:39
+#: patterns/projects.php:18
+msgid "Projects"
+msgstr ""
+
+#: inc/block-patterns.php:51
+msgid "Event"
+msgstr ""
+
+#: inc/block-patterns.php:52
+#: patterns/contact.php:18
+msgid "Contact"
+msgstr ""
+
+#: inc/block-patterns.php:88
+msgid "You are not allowed to create pages."
+msgstr ""
+
+#: inc/block-patterns.php:103
+msgid "Pages ready to use"
+msgstr ""
+
+#: inc/block-patterns.php:104
+msgid "Create a draft with the sections in place and change the texts and photos in the editor. Your current pages are not changed."
+msgstr ""
+
+#: inc/block-patterns.php:130
+msgid "The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel."
 msgstr ""
 
 #: inc/customizer.php:25
@@ -408,11 +474,6 @@ msgstr ""
 msgid "Modern"
 msgstr ""
 
-#: inc/customizer/options.php:52
-#: incheme-style.php:209
-msgid "Secondary Color"
-msgstr ""
-
 #: inc/customizer/options.php:53
 msgid "Footer, Counter section and Hero of the Modern style."
 msgstr ""
@@ -518,7 +579,7 @@ msgid "Footer"
 msgstr ""
 
 #: inc/customizer/options.php:270
-#: incemplate-tags.php:1241
+#: incemplate-tags.php:1242
 msgid "Few Rights Reserved"
 msgstr ""
 
@@ -609,6 +670,9 @@ msgid "contact"
 msgstr ""
 
 #: inc/customizer/section-contact.php:80
+#: patterns/call-to-action.php:29
+#: patterns/hero-split.php:28
+#: patterns/hero.php:27
 #: section-parts/section-contact.php:8
 msgid "Get in touch"
 msgstr ""
@@ -671,10 +735,12 @@ msgid "Contact Text"
 msgstr ""
 
 #: inc/customizer/section-contact.php:204
+#: patterns/contact.php:29
 msgid "Address"
 msgstr ""
 
 #: inc/customizer/section-contact.php:218
+#: patterns/contact.php:39
 msgid "Phone"
 msgstr ""
 
@@ -914,6 +980,7 @@ msgid "gallery"
 msgstr ""
 
 #: inc/customizer/section-gallery.php:65
+#: patterns/gallery.php:18
 #: section-parts/section-gallery.php:8
 msgid "Gallery"
 msgstr ""
@@ -1603,10 +1670,6 @@ msgstr ""
 msgid "Coletivo is a creative and flexible WordPress theme well suited for business, social projects, portfolio, digital agency, product showcase, freelancers websites."
 msgstr ""
 
-#: inc/dashboard.php:105
-msgid "Coletivo"
-msgstr ""
-
 #: inc/dashboard.php:106
 msgid "Actions Required"
 msgstr ""
@@ -1624,55 +1687,55 @@ msgstr ""
 msgid "Start Customize"
 msgstr ""
 
-#: inc/dashboard.php:123
+#: inc/dashboard.php:124
 msgid "Theme Documentation"
 msgstr ""
 
-#: inc/dashboard.php:124
+#: inc/dashboard.php:125
 #, php-format
 msgid "Need any help to setup and configure %s? Please have a look at our documentations instructions."
 msgstr ""
 
-#: inc/dashboard.php:126
+#: inc/dashboard.php:127
 msgid "Coletivo Documentation"
 msgstr ""
 
-#: inc/dashboard.php:145
-#: inc/dashboard.php:158
+#: inc/dashboard.php:146
+#: inc/dashboard.php:159
 msgid "Dismiss"
 msgstr ""
 
-#: inc/dashboard.php:146
+#: inc/dashboard.php:147
 msgid "Switch \"Front page displays\" to \"A static page\""
 msgstr ""
 
-#: inc/dashboard.php:148
+#: inc/dashboard.php:149
 msgid "In order to have the one page look for your website, please go to Customize -&gt; Static Front Page and switch \"Front page displays\" to \"A static page\"."
 msgstr ""
 
-#: inc/dashboard.php:151
-#: inc/dashboard.php:169
+#: inc/dashboard.php:152
+#: inc/dashboard.php:170
 msgid "Setup front page displays"
 msgstr ""
 
-#: inc/dashboard.php:159
+#: inc/dashboard.php:160
 msgid "Set your homepage page template to \"Frontpage\"."
 msgstr ""
 
-#: inc/dashboard.php:162
+#: inc/dashboard.php:163
 msgid "In order to change homepage section contents, you will need to set template \"Frontpage\" for your homepage."
 msgstr ""
 
-#: inc/dashboard.php:176
+#: inc/dashboard.php:177
 msgid "Change homepage page template"
 msgstr ""
 
-#: inc/dashboard.php:185
+#: inc/dashboard.php:186
 #, php-format
 msgid "Keep update with %s"
 msgstr ""
 
-#: inc/dashboard.php:186
+#: inc/dashboard.php:187
 msgid "Hooray! There are no required actions for you right now."
 msgstr ""
 
@@ -1829,35 +1892,522 @@ msgid "Your comment is awaiting moderation."
 msgstr ""
 
 #. translators: %s: logo or name of the developer
-#: incemplate-tags.php:1229
+#: incemplate-tags.php:1230
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: incemplate-tags.php:1247
+#: incemplate-tags.php:1248
 #, php-format
 msgid "%2$s %1$s"
 msgstr ""
 
-#: incemplate-tags.php:1249
+#: incemplate-tags.php:1250
 #, php-format
 msgid "Proudly Powered by %1$s"
 msgstr ""
 
-#: incheme-style.php:217
+#: incheme-style.php:248
 msgid "Small"
 msgstr ""
 
-#: incheme-style.php:222
+#: incheme-style.php:253
 msgid "Medium"
 msgstr ""
 
-#: incheme-style.php:227
+#: incheme-style.php:258
 msgid "Large"
 msgstr ""
 
-#: incheme-style.php:232
+#: incheme-style.php:263
 msgid "Extra large"
+msgstr ""
+
+#: incheme-style.php:268
+msgid "Huge"
+msgstr ""
+
+#: patterns/about.php:3
+msgctxt "Pattern title"
+msgid "About, with photo"
+msgstr ""
+
+#: patterns/about.php:25
+msgid "Our story"
+msgstr ""
+
+#: patterns/about.php:29
+msgid "Tell how it started, in two or three sentences. A real detail is worth more than a list of qualities."
+msgstr ""
+
+#: patterns/about.php:33
+msgid "Then say what you are doing now and what comes next."
+msgstr ""
+
+#: patterns/about.php:38
+msgid "Meet the team"
+msgstr ""
+
+#: patterns/call-to-action.php:3
+msgctxt "Pattern title"
+msgid "Call to action"
+msgstr ""
+
+#: patterns/call-to-action.php:20
+msgid "Come and take part"
+msgstr ""
+
+#: patterns/call-to-action.php:24
+msgid "Say what happens after the click."
+msgstr ""
+
+#: patterns/contact.php:3
+msgctxt "Pattern title"
+msgid "Contact"
+msgstr ""
+
+#: patterns/contact.php:22
+msgid "We answer on weekdays."
+msgstr ""
+
+#: patterns/contact.php:33
+msgid "Street, number and neighborhood"
+msgstr ""
+
+#: patterns/contact.php:49
+msgid "E-mail"
+msgstr ""
+
+#: patterns/faq.php:3
+msgctxt "Pattern title"
+msgid "Frequently asked questions"
+msgstr ""
+
+#: patterns/faq.php:17
+msgid "Frequently asked questions"
+msgstr ""
+
+#: patterns/faq.php:21
+msgid "Do I need to sign up?"
+msgstr ""
+
+#: patterns/faq.php:22
+msgid "Answer in one or two sentences."
+msgstr ""
+
+#: patterns/faq.php:27
+msgid "How much does it cost?"
+msgstr ""
+
+#: patterns/faq.php:28
+msgid "If it is free, say it here."
+msgstr ""
+
+#: patterns/faq.php:33
+msgid "Is the place accessible?"
+msgstr ""
+
+#: patterns/faq.php:34
+msgid "Tell about ramps, toilets and sign language."
+msgstr ""
+
+#: patterns/features.php:3
+msgctxt "Pattern title"
+msgid "Features in cards"
+msgstr ""
+
+#: patterns/features.php:18
+msgid "What we do"
+msgstr ""
+
+#: patterns/features.php:22
+msgid "Three fronts, open all year."
+msgstr ""
+
+#: patterns/features.php:29
+#: patterns/schedule.php:27
+#: patternseam.php:51
+msgid "Workshops"
+msgstr ""
+
+#: patterns/features.php:33
+msgid "Explain what happens, who can join and how much it costs."
+msgstr ""
+
+#: patterns/features.php:43
+msgid "Show a finished work and the result it brought."
+msgstr ""
+
+#: patterns/features.php:49
+msgid "Meetings"
+msgstr ""
+
+#: patterns/features.php:53
+msgid "Tell the day, the time and how to arrive."
+msgstr ""
+
+#: patterns/gallery.php:3
+msgctxt "Pattern title"
+msgid "Gallery"
+msgstr ""
+
+#: patterns/gallery.php:22
+msgid "Photos of the last meetings."
+msgstr ""
+
+#: patterns/hero-split.php:3
+msgctxt "Pattern title"
+msgid "Hero with text and photo"
+msgstr ""
+
+#: patterns/hero-split.php:19
+#: patterns/hero.php:18
+msgid "Say what you do in one sentence"
+msgstr ""
+
+#: patterns/hero-split.php:23
+#: patterns/hero.php:22
+msgid "Tell who it is for and what changes in the life of who arrives here."
+msgstr ""
+
+#: patterns/hero.php:3
+msgctxt "Pattern title"
+msgid "Hero with photo"
+msgstr ""
+
+#: patterns/hero.php:31
+msgid "See how it works"
+msgstr ""
+
+#: patterns/news.php:3
+msgctxt "Pattern title"
+msgid "Latest posts"
+msgstr ""
+
+#: patterns/news.php:18
+msgid "Latest news"
+msgstr ""
+
+#: patterns/news.php:22
+msgid "Calendar, calls and records of what happened."
+msgstr ""
+
+#: patterns/notice.php:3
+msgctxt "Pattern title"
+msgid "Notice"
+msgstr ""
+
+#: patterns/notice.php:19
+msgid "Registration is open until Friday. Choose your workshop and secure your place."
+msgstr ""
+
+#: patterns/numbers.php:3
+msgctxt "Pattern title"
+msgid "Numbers"
+msgstr ""
+
+#: patterns/numbers.php:19
+msgid "In numbers"
+msgstr ""
+
+#: patterns/numbers.php:29
+msgid "people in the workshops"
+msgstr ""
+
+#: patterns/numbers.php:39
+msgid "radio shows on air"
+msgstr ""
+
+#: patterns/numbers.php:49
+msgid "partner groups"
+msgstr ""
+
+#: patterns/page-about.php:3
+msgctxt "Pattern title"
+msgid "About page"
+msgstr ""
+
+#: patterns/page-contact.php:3
+msgctxt "Pattern title"
+msgid "Contact page"
+msgstr ""
+
+#: patterns/page-event.php:3
+msgctxt "Pattern title"
+msgid "Event page"
+msgstr ""
+
+#: patterns/page-home.php:3
+msgctxt "Pattern title"
+msgid "Home page"
+msgstr ""
+
+#: patterns/page-projects.php:3
+msgctxt "Pattern title"
+msgid "Projects page"
+msgstr ""
+
+#: patterns/page-services.php:3
+msgctxt "Pattern title"
+msgid "Services page"
+msgstr ""
+
+#: patterns/pricing.php:3
+msgctxt "Pattern title"
+msgid "Prices in cards"
+msgstr ""
+
+#: patterns/pricing.php:18
+msgid "Prices"
+msgstr ""
+
+#: patterns/pricing.php:22
+msgid "Choose what fits you now. You can change later."
+msgstr ""
+
+#: patterns/pricing.php:30
+msgid "Single class"
+msgstr ""
+
+#: patterns/pricing.php:39
+msgid "One workshop"
+msgstr ""
+
+#: patterns/pricing.php:43
+#: patterns/pricing.php:71
+msgid "Material included"
+msgstr ""
+
+#: patterns/pricing.php:49
+#: patterns/pricing.php:81
+#: patterns/pricing.php:113
+msgid "Choose"
+msgstr ""
+
+#: patterns/pricing.php:58
+msgid "Monthly"
+msgstr ""
+
+#: patterns/pricing.php:67
+msgid "Four workshops"
+msgstr ""
+
+#: patterns/pricing.php:75
+#: patterns/pricing.php:103
+msgid "Use of the space"
+msgstr ""
+
+#: patterns/pricing.php:90
+msgid "Supporter"
+msgstr ""
+
+#: patterns/pricing.php:99
+msgid "All the workshops"
+msgstr ""
+
+#: patterns/pricing.php:107
+msgid "Name on the wall of supporters"
+msgstr ""
+
+#: patterns/projects.php:3
+msgctxt "Pattern title"
+msgid "Projects with photo"
+msgstr ""
+
+#: patterns/projects.php:22
+msgid "What is already on the street."
+msgstr ""
+
+#: patterns/projects.php:30
+msgid "Mural of the square"
+msgstr ""
+
+#: patterns/projects.php:34
+msgid "Painted by 40 residents in two weekends."
+msgstr ""
+
+#: patterns/projects.php:42
+msgid "Printing at school"
+msgstr ""
+
+#: patterns/projects.php:46
+msgid "Six classes, from drawing to T-shirt."
+msgstr ""
+
+#: patterns/quote.php:3
+msgctxt "Pattern title"
+msgid "Testimonial"
+msgstr ""
+
+#: patterns/quote.php:18
+msgid "Write here the words of someone who took part, the way they said them."
+msgstr ""
+
+#: patterns/quote.php:19
+msgid "Name, how they took part"
+msgstr ""
+
+#: patterns/schedule.php:3
+msgctxt "Pattern title"
+msgid "Schedule"
+msgstr ""
+
+#: patterns/schedule.php:18
+msgid "Schedule"
+msgstr ""
+
+#: patterns/schedule.php:22
+msgid "Arrive ten minutes early."
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "Time"
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "Activity"
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "10 am"
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "Opening"
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "11 am"
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "4 pm"
+msgstr ""
+
+#: patterns/schedule.php:27
+msgid "Closing"
+msgstr ""
+
+#: patterns/services.php:3
+msgctxt "Pattern title"
+msgid "Services, with list"
+msgstr ""
+
+#: patterns/services.php:23
+msgid "Say who the services are for and how they are hired."
+msgstr ""
+
+#: patterns/services.php:28
+msgid "Ask for a quote"
+msgstr ""
+
+#: patterns/services.php:36
+msgid "Workshops for schools and companies"
+msgstr ""
+
+#: patterns/services.php:40
+msgid "Recording of podcasts and videos"
+msgstr ""
+
+#: patterns/services.php:44
+msgid "Rental of the space for events"
+msgstr ""
+
+#: patterns/services.php:48
+msgid "Visual identity for groups and collectives"
+msgstr ""
+
+#: patterns/steps.php:3
+msgctxt "Pattern title"
+msgid "How it works, in steps"
+msgstr ""
+
+#: patterns/steps.php:18
+msgid "How it works"
+msgstr ""
+
+#: patterns/steps.php:22
+msgid "From the first contact to the first day."
+msgstr ""
+
+#: patterns/steps.php:33
+msgid "Write to us"
+msgstr ""
+
+#: patterns/steps.php:37
+msgid "Tell what you need in one message."
+msgstr ""
+
+#: patterns/steps.php:47
+msgid "We set the date"
+msgstr ""
+
+#: patterns/steps.php:51
+msgid "You receive the answer in up to two days."
+msgstr ""
+
+#: patterns/steps.php:61
+msgid "Come and start"
+msgstr ""
+
+#: patterns/steps.php:65
+msgid "Bring only what you want to use."
+msgstr ""
+
+#: patternseam.php:18
+msgid "Who makes it"
+msgstr ""
+
+#: patternseam.php:22
+msgid "A small team and many people around."
+msgstr ""
+
+#: patternseam.php:33
+msgid "Alex"
+msgstr ""
+
+#: patternseam.php:37
+msgid "Coordination"
+msgstr ""
+
+#: patternseam.php:47
+msgid "Sam"
+msgstr ""
+
+#: patternseam.php:61
+msgid "Kim"
+msgstr ""
+
+#: patternseam.php:65
+msgid "Communication"
+msgstr ""
+
+#: patternsestimonials.php:17
+msgid "Who took part tells"
+msgstr ""
+
+#: patternsestimonials.php:24
+msgid "One sentence about what changed after the workshop."
+msgstr ""
+
+#: patternsestimonials.php:28
+msgid "Name, workshop"
+msgstr ""
+
+#: patternsestimonials.php:36
+msgid "One sentence about how the person was received."
+msgstr ""
+
+#: patternsestimonials.php:40
+msgid "Name, neighborhood"
+msgstr ""
+
+#: patternsestimonials.php:48
+msgid "One sentence about what the person made here."
+msgstr ""
+
+#: patternsestimonials.php:52
+msgid "Name, project"
 msgstr ""
 
 #: search.php:20
@@ -1889,6 +2439,11 @@ msgstr ""
 #: single-jetpack-portfolio.php:33
 #: single.php:38
 msgid "Next <i class=\"fa fa-caret-right\" aria-hidden=\"true\"></i>"
+msgstr ""
+
+#. Template Name of the theme
+#: emplate-blocks.php:3
+msgid "Blocks"
 msgstr ""
 
 #. Template Name of the theme
