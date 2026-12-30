@@ -519,6 +519,7 @@ body .wp-full-overlay{
 }
 .coletivo-sections .button-link .dashicons {
     padding: 8px 6px;
+    text-decoration: none;
 }
 .coletivo-sections .is-hidden .coletivo-section-name,
 .coletivo-sections .dashicons-hidden {

@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+## 1.9.8
+* New section: Store, with products or product categories of WooCommerce ([#34](https://github.com/redelivre/coletivo/issues/34), based on [#42](https://github.com/redelivre/coletivo/pull/42))
+
 ## 1.9.7
 * Customizer: new list of sections, with buttons to show, hide and edit each one and support for the keyboard ([#35](https://github.com/redelivre/coletivo/issues/35))
 * Customizer: fix the name of the sections, broken since jQuery 3

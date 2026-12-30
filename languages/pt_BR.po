@@ -1445,6 +1445,69 @@ msgstr "Editar seção"
 msgid "Move section: drag or use the up and down arrow keys"
 msgstr "Mover seção: arraste ou use as setas para cima e para baixo"
 
+msgid "Section: Store"
+msgstr "Seção: Loja"
+
+msgid "What to show"
+msgstr "O que mostrar"
+
+msgid "Products"
+msgstr "Produtos"
+
+msgid "Product categories"
+msgstr "Categorias de produtos"
+
+msgid "Maximum number of items"
+msgstr "Número máximo de itens"
+
+msgid "Items per row"
+msgstr "Itens por linha"
+
+msgid "Order by"
+msgstr "Ordenar por"
+
+msgid "Categories can only be ordered by name or by their own order."
+msgstr "As categorias só podem ser ordenadas por nome ou pela ordem própria."
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Own order"
+msgstr "Ordem própria"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Sales"
+msgstr "Vendas"
+
+msgid "Rating"
+msgstr "Avaliação"
+
+msgid "Random"
+msgstr "Aleatória"
+
+msgid "Direction"
+msgstr "Direção"
+
+msgid "Ascending"
+msgstr "Crescente"
+
+msgid "Descending"
+msgstr "Decrescente"
+
+msgid "Show only products on sale?"
+msgstr "Mostrar só produtos em promoção?"
+
+msgid "Button text"
+msgstr "Texto do botão"
+
+msgid "The button opens the store page. Leave empty to hide it."
+msgstr "O botão abre a página da loja. Deixe vazio para esconder."
+
+msgid "Browse our store"
+msgstr "Conheça nossa loja"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

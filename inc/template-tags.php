@@ -794,6 +794,36 @@ if ( ! function_exists( 'coletivo_icon_class' ) ) {
     }
 }
 
+if ( ! function_exists( 'coletivo_get_section_store_items' ) ) {
+    /**
+     * Get the products or the product categories of the Store section.
+     *
+     * @since 1.9.8
+     *
+     * @return string HTML created by the WooCommerce shortcodes. Empty without items.
+     */
+    function coletivo_get_section_store_items() {
+        if ( ! class_exists( 'WooCommerce' ) ) {
+            return '';
+        }
+        $orderby = sanitize_key( get_theme_mod( 'coletivo_store_orderby', 'date' ) );
+        $atts    = array(
+            'limit'   => min( 48, max( 1, absint( get_theme_mod( 'coletivo_store_number', 4 ) ) ) ),
+            'columns' => min( 6, max( 1, absint( get_theme_mod( 'coletivo_store_columns', 4 ) ) ) ),
+            'orderby' => $orderby,
+            'order'   => 'ASC' === get_theme_mod( 'coletivo_store_order', 'DESC' ) ? 'ASC' : 'DESC',
+        );
+        if ( 'categories' === get_theme_mod( 'coletivo_store_source', 'products' ) ) {
+            $atts['orderby'] = 'menu_order' === $orderby ? 'menu_order' : 'name';
+            $html = WC_Shortcodes::product_categories( $atts );
+            return false === strpos( $html, '<li' ) ? '' : $html;
+        }
+        $atts['on_sale'] = get_theme_mod( 'coletivo_store_on_sale' ) == 1 ? 'true' : 'false';
+        $html = WC_Shortcodes::products( $atts );
+        return false === strpos( $html, '<li' ) ? '' : $html;
+    }
+}
+
 if ( ! function_exists( 'coletivo_get_content_section_page' ) ) {
     /**
      * Get the page printed by the Content section.
