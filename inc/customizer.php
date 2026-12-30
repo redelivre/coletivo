@@ -155,17 +155,6 @@ function coletivo_customize_register( $wp_customize ) {
 				'panel'       => 'theme_options',
 			)
 		);
-		// Hidden field to reorder home sections
-		$wp_customize->add_setting( 'coletivo_sections_order',
-			array(
-				'default' => apply_filters( 'coletivo_sections_order_default_value', 'hero,features,yourslider,featuredpage,services,portfolio,videolightbox,gallery,team,news,contact,social' )
-			) );
-		$wp_customize->add_control( 'coletivo_sections_order',
-			array(
-				'type'			=> 'hidden',
-				'section'		=> 'coletivo_header_settings'
-			)
-		);
 		// Header BG Color
 		$wp_customize->add_setting( 'coletivo_header_bg_color',
 			array(
@@ -2754,7 +2743,8 @@ function coletivo_customize_register( $wp_customize ) {
 	// Hidden field to reorder home sections
 	$wp_customize->add_setting( 'coletivo_sections_order',
 		array(
-			'default' => apply_filters( 'coletivo_sections_order_default_value', 'hero,features,yourslider,featuredpage,services,portfolio,videolightbox,gallery,team,news,contact,social' )
+			'sanitize_callback' => 'coletivo_sanitize_sections_order',
+			'default'           => implode( ',', coletivo_get_default_sections_order() ),
 		)
 	);
 	$wp_customize->add_control( 'coletivo_sections_order',
@@ -2772,6 +2762,11 @@ function coletivo_customize_register( $wp_customize ) {
 }
 
 add_action( 'customize_register', 'coletivo_customize_register' );
+
+/**
+ * Panels of the sections created since 1.9.4.
+ */
+require get_template_directory() . '/inc/customizer-sections.php';
 
 /**
 * Selective refresh
@@ -2929,9 +2924,8 @@ add_action( 'customize_controls_enqueue_scripts', 'coletivo_customize_controls_e
  */
 function coletivo_get_customizer_priority ( $panel ) {
 	$panel = str_replace( array( 'coletivo_', '_panel' ), '', $panel );
-	$order = get_theme_mod( 'coletivo_sections_order', 'hero,features,yourslider,featuredpage,services,portfolio,videolightbox,gallery,team,news,contact,social' );
+	$order = coletivo_get_sections_order();
 	$index = 129;
-	$order = explode( ',', $order );
 	foreach ( $order as $key => $value ) {
 		$index++;
 		if ( $panel === $value ) {

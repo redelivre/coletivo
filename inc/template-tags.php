@@ -432,6 +432,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 {
                     color: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
+                .section-content-home .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-background),
                 input[type="reset"], input[type="submit"], input[type="submit"], .nav-links a:hover, .btn-theme-primary, .btn-theme-primary:hover, .btn-theme-primary:focus, .btn-theme-primary:active, .btn-theme-primary-outline:hover, .card-theme-primary,
 				.woocommerce #respond input#submit, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce button.button.alt
                 {
@@ -790,6 +791,29 @@ if ( ! function_exists( 'coletivo_icon_class' ) ) {
             $icon = 'fa-' . $icon;
         }
         return 'fa ' . $icon;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_content_section_page' ) ) {
+    /**
+     * Get the page printed by the Content section.
+     *
+     * @since 1.9.4
+     *
+     * @return WP_Post|null Nothing when there is no content that the visitor can read.
+     */
+    function coletivo_get_content_section_page() {
+        $page_id = absint( get_theme_mod( 'coletivo_content_page', 0 ) );
+        $page_id = $page_id ? apply_filters( 'wpml_object_id', $page_id, 'page', true ) : get_queried_object_id();
+        $page    = $page_id ? get_post( $page_id ) : null;
+        if ( ! $page || 'page' !== $page->post_type || '' === trim( $page->post_content ) ) {
+            return null;
+        }
+        // Another page must be public, the displayed one was checked by WordPress.
+        if ( get_queried_object_id() !== $page->ID && 'publish' !== $page->post_status ) {
+            return null;
+        }
+        return $page;
     }
 }
 

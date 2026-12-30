@@ -373,6 +373,11 @@ require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/extras.php';
 
 /**
+ * Sections of the front page.
+ */
+require get_template_directory() . '/inc/sections.php';
+
+/**
  * Options of each page.
  */
 require get_template_directory() . '/inc/page-options.php';

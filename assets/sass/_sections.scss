@@ -1138,3 +1138,63 @@ div.wpcf7-response-output {
 		display: block;
 	}
 }
+
+/* Section: Content
+------------------------------*/
+.section-content-home .entry-content > *:last-child {
+	margin-bottom: 0px;
+}
+
+.section-content-home .content-fullwidth {
+	position: relative;
+	z-index: 5;
+}
+
+.section-content-full .entry-content > *:not(.alignwide):not(.alignfull):not(.alignleft):not(.alignright) {
+	max-width: 1110px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.section-content-full .entry-content > .alignwide {
+	max-width: 1320px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.section-content-home .wp-block-image img,
+.section-content-home .wp-block-cover img {
+	height: auto;
+}
+
+.section-content-home .wp-block-cover img.wp-block-cover__image-background {
+	height: 100%;
+}
+
+.section-content-home .wp-block-columns {
+	margin-bottom: 1.5rem;
+}
+
+.section-content-home .wp-block-button__link:not(.has-background) {
+	background-color: #03c4eb;
+}
+
+.section-content-home .wp-block-button__link:not(.has-text-color) {
+	color: #FFF;
+}
+
+.section-content-home .is-style-outline > .wp-block-button__link:not(.has-background) {
+	background-color: transparent;
+}
+
+.section-content-home .is-style-outline > .wp-block-button__link:not(.has-text-color) {
+	color: inherit;
+}
+
+@media screen and (max-width: 1140px) {
+	.section-content-full .entry-content > *:not(.alignfull) {
+		padding-left: 15px;
+		padding-right: 15px;
+	}
+}
+

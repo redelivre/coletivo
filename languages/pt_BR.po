@@ -1391,6 +1391,21 @@ msgstr "Link do desenvolvedor"
 msgid "Developed by %s"
 msgstr "Desenvolvido por %s"
 
+msgid "Section: Content"
+msgstr "Seção: Conteúdo"
+
+msgid "Page with the content"
+msgstr "Página com o conteúdo"
+
+msgid "The content is edited in the page editor."
+msgstr "O conteúdo é editado no editor da página."
+
+msgid "The page being displayed"
+msgstr "A própria página exibida"
+
+msgid "Use the full width of the window?"
+msgstr "Usar toda a largura da janela?"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

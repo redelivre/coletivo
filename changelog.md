@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+## 1.9.4
+* New section: Content, with the content of a page, in the normal or in the full width ([#19](https://github.com/redelivre/coletivo/issues/19))
+* Styles for the blocks of the block editor in the Content section ([#21](https://github.com/redelivre/coletivo/issues/21))
+* Sections created after the order was saved are now shown
+
 ## 1.9.3
 * Footer: option to show the logo and link of who developed the site ([#6](https://github.com/redelivre/coletivo/issues/6))
 
