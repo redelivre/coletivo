@@ -1421,6 +1421,15 @@ msgstr "Seção Widgets: coluna %d"
 msgid "Shown in the Widgets section of the front page."
 msgstr "Aparece na seção Widgets da página inicial."
 
+msgid "Section background color"
+msgstr "Cor de fundo da seção"
+
+msgid "Section background image"
+msgstr "Imagem de fundo da seção"
+
+msgid "Section text color"
+msgstr "Cor do texto da seção"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

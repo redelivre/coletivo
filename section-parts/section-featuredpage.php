@@ -30,7 +30,9 @@ if ( ! empty( $page_ids ) ) {
                 $style = 'background:#222;';
             } else {
                 $style = sprintf( 'background:url( %s ) center no-repeat;background-size:cover;', esc_url( $thumb[0] ) );
-            }?>
+            }
+            $style .= coletivo_get_section_css( 'featuredpage' );
+            ?>
         <section style="<?php echo esc_attr( $style );?>" id="<?php if ($coletivo_featuredpage_id != '') {
             echo esc_attr( $coletivo_featuredpage_id );
         }; ?>" <?php do_action('coletivo_section_atts', 'featuredpage'); ?> class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-featuredpage section-padding onepage-section', 'featuredpage')); ?>">

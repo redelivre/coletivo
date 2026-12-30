@@ -391,6 +391,7 @@ require get_template_directory() . '/inc/extras.php';
  * Sections of the front page.
  */
 require get_template_directory() . '/inc/sections.php';
+require get_template_directory() . '/inc/section-styles.php';
 
 /**
  * Options of each page.

@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+## 1.9.6
+* Sections: background color, background image and text color ([#29](https://github.com/redelivre/coletivo/issues/29))
+
 ## 1.9.5
 * New section: Widgets, from 1 to 4 columns ([#28](https://github.com/redelivre/coletivo/issues/28))
 

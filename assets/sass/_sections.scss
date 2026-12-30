@@ -1219,3 +1219,32 @@ div.wpcf7-response-output {
 	height: auto;
 }
 
+/* Background and text color of the sections
+------------------------------*/
+.has-section-image {
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: cover;
+}
+
+.has-section-color h1, .has-section-color h2, .has-section-color h3, .has-section-color h4, .has-section-color h5, .has-section-color h6,
+.has-section-color h1 a, .has-section-color h2 a, .has-section-color h3 a, .has-section-color h4 a, .has-section-color h5 a,
+.has-section-color p, .has-section-color .entry-content, .has-section-color .entry-meta,
+.has-section-color .section-title-area .section-title,
+.has-section-color .section-title-area .section-subtitle,
+.has-section-color.section-featuredpage h2.section-title,
+.has-section-color.section-featuredpage .section-desc,
+.has-section-color .footer-connect .follow-heading,
+.has-section-color .member-position {
+	color: inherit;
+}
+
+/* Cards with their own background keep their colors */
+.has-section-color .service-item {
+	color: #777777;
+}
+
+.has-section-color .service-item .service-title {
+	color: #333333;
+}
+
