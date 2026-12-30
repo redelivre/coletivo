@@ -264,12 +264,13 @@ if ( ! function_exists( 'coletivo_fonts_url' ) ) :
                 }
 
                 if ( 'off' !== $open_sans ) {
-                    $font_families[] = 'Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic';
+                    $font_families[] = 'Open Sans:400,300,300italic,400italic,600,600italic,700,700italic';
                 }
 
                 $query_args = array(
                     'family' => urlencode( implode( '|', $font_families ) ),
                     'subset' => urlencode( 'latin,latin-ext' ),
+                    'display' => 'swap',
                 );
 
                 $fonts_url = add_query_arg( $query_args, 'https://fonts.googleapis.com/css' );
@@ -328,13 +329,22 @@ remove_action('wp_head', 'adjacent_posts_rel_link_wp_head', 10, 0);
 remove_action('wp_head', 'print_emoji_detection_script', 7);
 remove_action('wp_print_styles', 'print_emoji_styles');
 
-//Remove query strings from all static resources
-function coletivo_cleanup_query_string( $src ){
-        $parts = explode( '?', $src );
-        return $parts[0];
+/**
+ * Hide the WordPress version from static resources.
+ *
+ * Only the version is replaced, by a hash: the other query arguments are
+ * needed (e.g. the font families of Google Fonts) and the hash still changes on
+ * every update, so browsers do not keep outdated files.
+ */
+function coletivo_hide_wp_version( $src ) {
+        $version = get_bloginfo( 'version' );
+        if ( ! is_string( $src ) || false === strpos( $src, 'ver=' . $version ) ) {
+                return $src;
+        }
+        return str_replace( 'ver=' . $version, 'ver=' . substr( wp_hash( $version ), 0, 8 ), $src );
 }
-add_filter('script_loader_src', 'coletivo_cleanup_query_string', 15, 1);
-add_filter('style_loader_src', 'coletivo_cleanup_query_string', 15, 1);
+add_filter( 'script_loader_src', 'coletivo_hide_wp_version', 15, 1 );
+add_filter( 'style_loader_src', 'coletivo_hide_wp_version', 15, 1 );
 
 // Remove the REST API lines from the HTML Header
 remove_action( 'wp_head', 'rest_output_link_wp_head', 10 );
@@ -351,12 +361,6 @@ remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
 remove_action( 'wp_head', 'wp_oembed_add_host_js' );
 // Remove all embeds rewrite rules.
 //add_filter( 'rewrite_rules_array', 'disable_embeds_rewrites' );
-// Filters for WP-API version 1.x
-add_filter('json_enabled', '__return_false');
-add_filter('json_jsonp_enabled', '__return_false');
-// Filters for WP-API version 2.x
-add_filter('rest_enabled', '__return_false');
-add_filter('rest_jsonp_enabled', '__return_false');
 // ******************** Clean up WordPress Header END ********************** //
 
 /**
@@ -382,4 +386,4 @@ require get_template_directory() . '/inc/customizer-update-fields.php';
 /**
  * Add theme info page
  */
-require get_template_directory() . '/inc/dashboard.php';
+require get_template_directory() . '/inc/dashboard.php';

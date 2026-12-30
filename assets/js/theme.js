@@ -223,23 +223,52 @@ jQuery( document ).ready( function( $ ) {
         }
     );
 
-    // Get the header height and wpadminbar height if enable.
-    var h;
+    // Height covered by the admin bar and the sticky header, when present.
+    // jQuery 3 returns undefined for missing elements, so always fall back to 0.
+    function headerOffset() {
+        var offset = $( '#wpadminbar' ).height() || 0;
+        if ( coletivo_js_settings.coletivo_disable_sticky_header != '1' ) {
+            offset += $( '.site-header' ).height() || 0;
+        }
+        return offset;
+    }
+
+    var h = headerOffset();
     window.current_nav_item = false;
-    if ( coletivo_js_settings.coletivo_disable_sticky_header != '1' ) {
-        h = jQuery('#wpadminbar').height() + jQuery('.site-header').height();
-    } else {
-        h = jQuery('#wpadminbar').height();
+
+    // Get the element a link points to, only when it lives in the current page.
+    function samePageTarget( link ) {
+        var id, element;
+        if ( ! link.hash || link.hash.length < 2 || link.host !== window.location.host ) {
+            return null;
+        }
+        if ( link.pathname.replace( /\/+$/, '' ) !== window.location.pathname.replace( /\/+$/, '' ) ) {
+            return null;
+        }
+        try {
+            id = decodeURIComponent( link.hash.substring( 1 ) );
+        } catch ( e ) {
+            return null;
+        }
+        element = document.getElementById( id );
+        if ( ! element && 'home' === id ) {
+            element = document.getElementById( 'page' );
+        }
+        return element ? $( element ) : null;
     }
 
     // Navigation click to section.
-    jQuery('.home #site-navigation li a[href*="#"]').on('click', function(event){
+    jQuery('#site-navigation li a[href*="#"]').on('click', function(event){
+        var target = samePageTarget( this );
+        if ( ! target ) {
+            return;
+        }
         event.preventDefault();
         // if in mobile mod
         if (  jQuery( '.coletivo-menu' ).hasClass( 'coletivo-menu-mobile' ) ) {
             jQuery( '#nav-toggle' ).trigger( 'click' );
         }
-        smoothScroll( jQuery( this.hash ) );
+        smoothScroll( target );
     });
 
     function setNavActive( currentNode ){
@@ -300,11 +329,7 @@ jQuery( document ).ready( function( $ ) {
         if ( ! window.current_nav_item ) {
             var current_top = jQuery( window ).scrollTop();
 
-            if ( coletivo_js_settings.coletivo_disable_sticky_header != '1' ) {
-                h = jQuery('#wpadminbar').height() + jQuery('.site-header').height();
-            } else {
-                h = jQuery('#wpadminbar').height();
-            }
+            h = headerOffset();
 
             if( _scroll_top < current_top )
             {
@@ -340,17 +365,21 @@ jQuery( document ).ready( function( $ ) {
     });
 
     // Move to the right section on page load.
-    jQuery(window).load(function(){
-        var urlCurrent = location.hash;
-        if ( jQuery( urlCurrent ).length > 0 ) {
-            smoothScroll( urlCurrent );
+    jQuery( window ).on( 'load', function(){
+        var target = samePageTarget( window.location );
+        if ( target ) {
+            smoothScroll( target );
         }
     });
 
     // Other scroll to elements
     jQuery('.hero-slideshow-wrapper a[href*="#"]:not([href="#"]), .parallax-content a[href*="#"]:not([href="#"]), .back-top-top').on('click', function(event){
+        var target = samePageTarget( this );
+        if ( ! target ) {
+            return;
+        }
         event.preventDefault();
-        smoothScroll( jQuery( this.hash ) );
+        smoothScroll( target );
     });
 
     // Smooth scroll animation
@@ -358,6 +387,7 @@ jQuery( document ).ready( function( $ ) {
         if ( element.length <= 0 ) {
             return false;
         }
+        h = headerOffset();
         jQuery("html, body").animate({
             scrollTop: ( jQuery( element ).offset().top - h) + "px"
         }, {
@@ -486,7 +516,7 @@ jQuery(document).ready(function ( $ ) {
             }
             var images = hero.data('images') || false;
             if (typeof images == 'string') {
-                images = jQuery.parseJSON(images);
+                images = JSON.parse(images);
             }
 
             if (images) {
@@ -724,12 +754,4 @@ jQuery(document).ready(function ( $ ) {
         } );
     }
 
-});
-
-var $doc = jQuery('html, body');
-$('a').click(function() {
-    $doc.animate({
-        scrollTop: $( $.attr(this, 'href') ).offset().top
-    }, 500);
-    return false;
 });
