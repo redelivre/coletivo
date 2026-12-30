@@ -1,0 +1,1877 @@
+# Copyright (C) 2026 Rede Livre
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-30T18:04:56+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
+"X-Domain: coletivo\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Tema Coletivo"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "http://tema.coletivowp.com.br/"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Coletivo theme is an outstanding creative and flexible WordPress one page theme well suited for business, portfolio, digital agency, product showcase, freelancers and everyone else who appreciate good design."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Rede Livre"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css:5
+msgid "http://redelivre.org"
+msgstr ""
+
+#: 404.php:18
+msgid "Oops! That page can&rsquo;t be found."
+msgstr ""
+
+#: 404.php:25
+msgid "It looks like nothing was found at this location. Maybe try one of the links below or a search?"
+msgstr ""
+
+#: 404.php:33
+msgid "Most Used Categories"
+msgstr ""
+
+#: comments.php:35
+#, php-format
+msgctxt "comments title"
+msgid "One thought on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s thoughts on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:44
+#: comments.php:64
+msgid "Comment navigation"
+msgstr ""
+
+#: comments.php:47
+#: comments.php:67
+msgid "Older Comments"
+msgstr ""
+
+#: comments.php:48
+#: comments.php:68
+msgid "Newer Comments"
+msgstr ""
+
+#: comments.php:80
+msgid "Comments are closed."
+msgstr ""
+
+#: footer.php:23
+msgid "Back To Top"
+msgstr ""
+
+#: functions.php:63
+msgid "Primary Menu"
+msgstr ""
+
+#: functions.php:64
+msgid "Page Menu"
+msgstr ""
+
+#: functions.php:92
+#: inc/customizer/options.php:40
+msgid "Primary Color"
+msgstr ""
+
+#: functions.php:97
+msgid "Dark"
+msgstr ""
+
+#: functions.php:102
+msgid "Gray"
+msgstr ""
+
+#: functions.php:107
+msgid "Light"
+msgstr ""
+
+#: functions.php:112
+msgid "White"
+msgstr ""
+
+#: functions.php:178
+#: inc/customizer/options.php:85
+msgid "Sidebar"
+msgstr ""
+
+#: functions.php:180
+msgid "Default sidebar for blog template"
+msgstr ""
+
+#: functions.php:189
+msgid "Page"
+msgstr ""
+
+#: functions.php:191
+msgid "Sidebar for template With Sidebar"
+msgstr ""
+
+#. translators: %d: column number
+#: functions.php:202
+#, php-format
+msgid "Footer: column %d"
+msgstr ""
+
+#: functions.php:204
+msgid "Only the columns with widgets are shown."
+msgstr ""
+
+#. translators: %d: column number
+#: functions.php:218
+#, php-format
+msgid "Widgets Section: column %d"
+msgstr ""
+
+#: functions.php:220
+msgid "Shown in the Widgets section of the front page."
+msgstr ""
+
+#. Translators: If there are characters in your language that are not supported by Open Sans, translate this to 'off'. Do not translate into your own language.
+#: functions.php:333
+msgctxt "Open Sans font: on or off"
+msgid "on"
+msgstr ""
+
+#. Translators: If there are characters in your language that are not supported by Raleway, translate this to 'off'. Do not translate into your own language.
+#: functions.php:339
+msgctxt "Raleway font: on or off"
+msgid "on"
+msgstr ""
+
+#: header.php:29
+msgid "Skip to content"
+msgstr ""
+
+#: inc/customizer.php:25
+msgid "Site Title, Tagline & Logo"
+msgstr ""
+
+#: inc/customizer.php:35
+msgid "Select page"
+msgstr ""
+
+#: inc/customizer.php:44
+msgid "Select member"
+msgstr ""
+
+#: inc/customizer.php:137
+msgid "Search"
+msgstr ""
+
+#: inc/customizer.php:141
+msgid "Font Awesome"
+msgstr ""
+
+#. translators: %s: page title
+#: inc/customizer.php:187
+#, php-format
+msgid "Sections of the page %s"
+msgstr ""
+
+#: inc/customizer.php:187
+#: inc/customizer/sections-list.php:19
+msgid "Sections"
+msgstr ""
+
+#: inc/customizer.php:188
+msgid "Drag to change the order. Use the icons to show or hide, edit and duplicate a section."
+msgstr ""
+
+#: inc/customizer/controls.php:404
+#: inc/customizer/controls.php:518
+msgid "Item"
+msgstr ""
+
+#: inc/customizer/controls.php:503
+msgid "Add an item"
+msgstr ""
+
+#: inc/customizer/controls.php:634
+#: inc/customizer/controls.php:656
+#: inc/customizer/controls.php:666
+msgid "Remove"
+msgstr ""
+
+#: inc/customizer/controls.php:635
+msgid "Add"
+msgstr ""
+
+#: inc/customizer/controls.php:635
+msgid "Change"
+msgstr ""
+
+#: inc/customizer/controls.php:668
+msgid "Close"
+msgstr ""
+
+#: inc/customizer/controls.php:741
+msgid "Section: "
+msgstr ""
+
+#: inc/customizer/controls.php:742
+msgid "Show section"
+msgstr ""
+
+#: inc/customizer/controls.php:743
+msgid "Hide section"
+msgstr ""
+
+#: inc/customizer/controls.php:744
+msgid "Edit section"
+msgstr ""
+
+#: inc/customizer/controls.php:745
+msgid "Duplicate section"
+msgstr ""
+
+#: inc/customizer/controls.php:746
+msgid "Remove copy"
+msgstr ""
+
+#: inc/customizer/controls.php:747
+msgid "Move section: drag or use the up and down arrow keys"
+msgstr ""
+
+#: inc/customizer/helpers.php:32
+#: inc/customizer/section-contact.php:27
+#: inc/customizer/section-featuredpage.php:27
+#: inc/customizer/section-features.php:27
+#: inc/customizer/section-gallery.php:27
+#: inc/customizer/section-news.php:27
+#: inc/customizer/section-portfolio.php:27
+#: inc/customizer/section-services.php:27
+#: inc/customizer/section-team.php:27
+#: inc/customizer/section-videolightbox.php:27
+#: inc/customizer/section-yourslider.php:27
+msgid "Section Settings"
+msgstr ""
+
+#: inc/customizer/helpers.php:37
+#: inc/customizer/section-contact.php:42
+#: inc/customizer/section-featuredpage.php:42
+#: inc/customizer/section-features.php:42
+#: inc/customizer/section-gallery.php:42
+#: inc/customizer/section-hero.php:43
+#: inc/customizer/section-news.php:42
+#: inc/customizer/section-portfolio.php:42
+#: inc/customizer/section-services.php:42
+#: inc/customizer/section-team.php:42
+#: inc/customizer/section-videolightbox.php:42
+#: inc/customizer/section-yourslider.php:42
+msgid "Hide this section?"
+msgstr ""
+
+#: inc/customizer/helpers.php:38
+#: inc/customizer/section-contact.php:44
+#: inc/customizer/section-featuredpage.php:44
+#: inc/customizer/section-features.php:44
+#: inc/customizer/section-gallery.php:44
+#: inc/customizer/section-hero.php:45
+#: inc/customizer/section-news.php:44
+#: inc/customizer/section-portfolio.php:44
+#: inc/customizer/section-services.php:44
+#: inc/customizer/section-team.php:44
+#: inc/customizer/section-videolightbox.php:44
+#: inc/customizer/section-yourslider.php:44
+msgid "Check this box to hide this section."
+msgstr ""
+
+#: inc/customizer/helpers.php:41
+#: inc/customizer/section-contact.php:71
+#: inc/customizer/section-featuredpage.php:71
+#: inc/customizer/section-features.php:56
+#: inc/customizer/section-gallery.php:56
+#: inc/customizer/section-hero.php:74
+#: inc/customizer/section-news.php:56
+#: inc/customizer/section-portfolio.php:56
+#: inc/customizer/section-services.php:56
+#: inc/customizer/section-team.php:56
+#: inc/customizer/section-videolightbox.php:70
+#: inc/customizer/section-yourslider.php:56
+msgid "Section ID:"
+msgstr ""
+
+#: inc/customizer/helpers.php:42
+#: inc/customizer/section-contact.php:73
+#: inc/customizer/section-featuredpage.php:73
+#: inc/customizer/section-features.php:58
+#: inc/customizer/section-gallery.php:58
+#: inc/customizer/section-hero.php:76
+#: inc/customizer/section-news.php:58
+#: inc/customizer/section-portfolio.php:58
+#: inc/customizer/section-services.php:58
+#: inc/customizer/section-team.php:58
+#: inc/customizer/section-videolightbox.php:72
+#: inc/customizer/section-yourslider.php:58
+msgid "The section id, we will use this for link anchor."
+msgstr ""
+
+#: inc/customizer/helpers.php:45
+#: inc/customizer/section-contact.php:85
+#: inc/customizer/section-features.php:70
+#: inc/customizer/section-gallery.php:70
+#: inc/customizer/section-news.php:70
+#: inc/customizer/section-portfolio.php:99
+#: inc/customizer/section-services.php:70
+#: inc/customizer/section-team.php:70
+#: inc/customizer/section-yourslider.php:78
+msgid "Section Title"
+msgstr ""
+
+#: inc/customizer/helpers.php:48
+#: inc/customizer/section-contact.php:99
+#: inc/customizer/section-features.php:84
+#: inc/customizer/section-gallery.php:84
+#: inc/customizer/section-news.php:84
+#: inc/customizer/section-portfolio.php:113
+#: inc/customizer/section-services.php:84
+#: inc/customizer/section-team.php:84
+#: inc/customizer/section-yourslider.php:92
+msgid "Section Subtitle"
+msgstr ""
+
+#: inc/customizer/helpers.php:106
+#: inc/customizer/section-gallery.php:139
+msgid "Layout"
+msgstr ""
+
+#: inc/customizer/helpers.php:108
+#: inc/customizer/options.php:379
+msgid "List"
+msgstr ""
+
+#: inc/customizer/helpers.php:109
+msgid "Cards"
+msgstr ""
+
+#: inc/customizer/helpers.php:110
+msgid "Grid of images"
+msgstr ""
+
+#: inc/customizer/helpers.php:115
+#: inc/customizer/section-partners.php:48
+#: inc/customizer/section-store.php:39
+msgid "Items per row"
+msgstr ""
+
+#: inc/customizer/helpers.php:116
+msgid "For cards and grid."
+msgstr ""
+
+#: inc/customizer/helpers.php:127
+msgid "Projects (Jetpack)"
+msgstr ""
+
+#: inc/customizer/options.php:21
+msgid "Theme Options"
+msgstr ""
+
+#: inc/customizer/options.php:30
+msgid "Global"
+msgstr ""
+
+#: inc/customizer/options.php:58
+msgid "Disable animation effect?"
+msgstr ""
+
+#: inc/customizer/options.php:60
+msgid "Check this box to disable all element animation when scroll."
+msgstr ""
+
+#: inc/customizer/options.php:75
+msgid "Header Transparent"
+msgstr ""
+
+#: inc/customizer/options.php:77
+msgid "Apply for front page template only."
+msgstr ""
+
+#: inc/customizer/options.php:86
+msgid "For the blog, search and pages with sidebar."
+msgstr ""
+
+#: inc/customizer/options.php:88
+msgid "On the right"
+msgstr ""
+
+#: inc/customizer/options.php:89
+msgid "On the left"
+msgstr ""
+
+#: inc/customizer/options.php:90
+msgid "Without sidebar"
+msgstr ""
+
+#: inc/customizer/options.php:95
+msgid "Disable Google Fonts?"
+msgstr ""
+
+#: inc/customizer/options.php:96
+msgid "The site uses the fonts of the device and does not connect to Google."
+msgstr ""
+
+#: inc/customizer/options.php:101
+msgid "Header"
+msgstr ""
+
+#: inc/customizer/options.php:115
+msgid "Background Color"
+msgstr ""
+
+#: inc/customizer/options.php:129
+msgid "Site Title Color"
+msgstr ""
+
+#: inc/customizer/options.php:131
+msgid "Only set if you don't use an image logo."
+msgstr ""
+
+#: inc/customizer/options.php:143
+msgid "Menu Link Color"
+msgstr ""
+
+#: inc/customizer/options.php:157
+msgid "Menu Link Hover/Active Color"
+msgstr ""
+
+#: inc/customizer/options.php:171
+msgid "Menu Link Hover/Active BG Color"
+msgstr ""
+
+#: inc/customizer/options.php:185
+msgid "Responsive Menu Button Color"
+msgstr ""
+
+#: inc/customizer/options.php:200
+msgid "Center vertical align for menu"
+msgstr ""
+
+#: inc/customizer/options.php:202
+msgid "If you use logo and your logo is too tall, check this box to auto vertical align menu."
+msgstr ""
+
+#: inc/customizer/options.php:216
+msgid "Disable Sticky Header?"
+msgstr ""
+
+#: inc/customizer/options.php:218
+msgid "Check this box to disable sticky header when scroll."
+msgstr ""
+
+#: inc/customizer/options.php:227
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer/options.php:237
+#: incemplate-tags.php:1241
+msgid "Few Rights Reserved"
+msgstr ""
+
+#: inc/customizer/options.php:244
+msgid "Footer Text"
+msgstr ""
+
+#: inc/customizer/options.php:260
+msgid "Footer Link"
+msgstr ""
+
+#: inc/customizer/options.php:276
+msgid "Show who developed the site?"
+msgstr ""
+
+#: inc/customizer/options.php:288
+msgid "Developer Logo"
+msgstr ""
+
+#: inc/customizer/options.php:301
+msgid "Developer Name"
+msgstr ""
+
+#: inc/customizer/options.php:302
+msgid "Shown when there is no logo and read by screen readers."
+msgstr ""
+
+#: inc/customizer/options.php:316
+msgid "Developer Link"
+msgstr ""
+
+#: inc/customizer/options.php:331
+msgid "Footer Info Background"
+msgstr ""
+
+#: inc/customizer/options.php:348
+msgid "Hide footer back to top?"
+msgstr ""
+
+#: inc/customizer/options.php:350
+msgid "Check this box to hide footer back to top button."
+msgstr ""
+
+#: inc/customizer/options.php:359
+msgid "Blog Settings"
+msgstr ""
+
+#: inc/customizer/options.php:372
+msgid "Blog style"
+msgstr ""
+
+#: inc/customizer/options.php:378
+#: inc/customizer/section-gallery.php:163
+msgid "Grid"
+msgstr ""
+
+#: inc/customizer/options.php:389
+msgid "Hero Options"
+msgstr ""
+
+#: inc/customizer/options.php:416
+msgid "Text animation"
+msgstr ""
+
+#: inc/customizer/options.php:432
+msgid "Speed"
+msgstr ""
+
+#: inc/customizer/options.php:433
+msgid "The delay between the changing of each phrase in milliseconds."
+msgstr ""
+
+#: inc/customizer/section-contact.php:19
+msgid "Section: Contact"
+msgstr ""
+
+#: inc/customizer/section-contact.php:57
+msgid "Hide contact form completely."
+msgstr ""
+
+#: inc/customizer/section-contact.php:59
+msgid "Check this box to hide contact form."
+msgstr ""
+
+#: inc/customizer/section-contact.php:66
+#: section-parts/section-contact.php:6
+msgid "contact"
+msgstr ""
+
+#: inc/customizer/section-contact.php:80
+#: section-parts/section-contact.php:8
+msgid "Get in touch"
+msgstr ""
+
+#: inc/customizer/section-contact.php:94
+#: inc/customizer/section-features.php:79
+#: inc/customizer/section-gallery.php:79
+#: inc/customizer/section-news.php:79
+#: inc/customizer/section-portfolio.php:108
+#: inc/customizer/section-services.php:79
+#: inc/customizer/section-team.php:79
+#: section-parts/section-contact.php:9
+#: section-parts/section-gallery.php:9
+#: section-parts/section-news.php:9
+#: section-parts/section-portfolio.php:9
+#: section-parts/section-services.php:9
+#: section-parts/section-team.php:9
+msgid "Section subtitle"
+msgstr ""
+
+#: inc/customizer/section-contact.php:115
+#: inc/customizer/section-features.php:100
+#: inc/customizer/section-gallery.php:100
+#: inc/customizer/section-news.php:100
+#: inc/customizer/section-portfolio.php:129
+#: inc/customizer/section-services.php:100
+#: inc/customizer/section-team.php:100
+msgid "Section Description"
+msgstr ""
+
+#: inc/customizer/section-contact.php:123
+#: inc/customizer/section-content.php:18
+#: inc/customizer/section-counter.php:18
+#: inc/customizer/section-featuredpage.php:79
+#: inc/customizer/section-features.php:128
+#: inc/customizer/section-gallery.php:108
+#: inc/customizer/section-partners.php:18
+#: inc/customizer/section-portfolio.php:85
+#: inc/customizer/section-services.php:128
+#: inc/customizer/section-store.php:21
+#: inc/customizer/section-team.php:128
+#: inc/customizer/section-yourslider.php:64
+msgid "Section Content"
+msgstr ""
+
+#: inc/customizer/section-contact.php:138
+msgid "In order to display a contact form install a plugin and then copy the shortcode and paste it here, the shortcode will be like this <code>[contact-form][contact-field...][/contact-form]</code>"
+msgstr ""
+
+#: inc/customizer/section-contact.php:150
+msgid "Contact Form Shortcode"
+msgstr ""
+
+#: inc/customizer/section-contact.php:174
+msgid "Contact Box Title"
+msgstr ""
+
+#: inc/customizer/section-contact.php:189
+msgid "Contact Text"
+msgstr ""
+
+#: inc/customizer/section-contact.php:204
+msgid "Address"
+msgstr ""
+
+#: inc/customizer/section-contact.php:218
+msgid "Phone"
+msgstr ""
+
+#: inc/customizer/section-contact.php:221
+#: inc/customizer/section-contact.php:250
+msgid "One per line."
+msgstr ""
+
+#: inc/customizer/section-contact.php:233
+msgid "What´s App"
+msgstr ""
+
+#: inc/customizer/section-contact.php:247
+msgid "Email"
+msgstr ""
+
+#: inc/customizer/section-contact.php:262
+msgid "Facebook"
+msgstr ""
+
+#: inc/customizer/section-contact.php:264
+msgid "Enter the name of the page url after the \"/\" (example of url https://www.facebook.com/facebook, just put facebook)"
+msgstr ""
+
+#: inc/customizer/section-contact.php:275
+msgid "Instagram"
+msgstr ""
+
+#: inc/customizer/section-contact.php:277
+msgid "Enter your Instagram username"
+msgstr ""
+
+#: inc/customizer/section-contact.php:288
+msgid "Twitter"
+msgstr ""
+
+#: inc/customizer/section-contact.php:290
+msgid "Enter your Twitter username"
+msgstr ""
+
+#: inc/customizer/section-content.php:15
+msgid "Section: Content"
+msgstr ""
+
+#: inc/customizer/section-content.php:23
+msgid "Page with the content"
+msgstr ""
+
+#: inc/customizer/section-content.php:24
+msgid "The content is edited in the page editor."
+msgstr ""
+
+#: inc/customizer/section-content.php:25
+msgid "The page being displayed"
+msgstr ""
+
+#: inc/customizer/section-content.php:29
+msgid "Use the full width of the window?"
+msgstr ""
+
+#: inc/customizer/section-counter.php:15
+msgid "Section: Counter"
+msgstr ""
+
+#: inc/customizer/section-counter.php:25
+msgid "Numbers"
+msgstr ""
+
+#: inc/customizer/section-counter.php:30
+msgid "Only 12 numbers allowed"
+msgstr ""
+
+#: inc/customizer/section-counter.php:33
+#: inc/customizer/section-features.php:155
+#: inc/customizer/section-news.php:129
+msgid "Title"
+msgstr ""
+
+#: inc/customizer/section-counter.php:37
+msgid "Number"
+msgstr ""
+
+#: inc/customizer/section-counter.php:41
+msgid "Text before the number"
+msgstr ""
+
+#: inc/customizer/section-counter.php:45
+msgid "Text after the number"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:19
+msgid "Section: Page Featured"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:56
+#: inc/customizer/section-hero.php:58
+#: inc/customizer/section-videolightbox.php:56
+msgid "Title section in customizer"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:58
+#: inc/customizer/section-hero.php:60
+#: inc/customizer/section-videolightbox.php:58
+msgid "This title is only showed in customizer"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:66
+#: section-parts/section-featuredpage.php:6
+msgid "featuredpage"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:91
+msgid "Featured Page"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:93
+msgid "You need to select a Featured Image for a background in full size."
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:109
+msgid "Content source"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:113
+msgid "Full Page Content"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:114
+msgid "Page Excerpt"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:122
+#: section-parts/section-featuredpage.php:8
+msgid "Discover"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:127
+msgid "Featured Page Button Text"
+msgstr ""
+
+#: inc/customizer/section-featuredpage.php:145
+#: inc/customizer/section-hero.php:181
+msgid "Background Overlay Color"
+msgstr ""
+
+#: inc/customizer/section-features.php:19
+msgid "Section: Features"
+msgstr ""
+
+#: inc/customizer/section-features.php:51
+#: section-parts/section-features.php:6
+msgid "features"
+msgstr ""
+
+#: inc/customizer/section-features.php:65
+#: section-parts/section-features.php:8
+msgid "Features"
+msgstr ""
+
+#: inc/customizer/section-features.php:114
+msgid "Features Layout Setting"
+msgstr ""
+
+#: inc/customizer/section-features.php:119
+#: inc/customizer/section-services.php:119
+#: inc/customizer/section-team.php:119
+msgid "4 Columns"
+msgstr ""
+
+#: inc/customizer/section-features.php:120
+#: inc/customizer/section-services.php:120
+#: inc/customizer/section-team.php:120
+msgid "3 Columns"
+msgstr ""
+
+#: inc/customizer/section-features.php:121
+#: inc/customizer/section-services.php:121
+#: inc/customizer/section-team.php:121
+msgid "2 Columns"
+msgstr ""
+
+#: inc/customizer/section-features.php:146
+msgid "Features content"
+msgstr ""
+
+#: inc/customizer/section-features.php:150
+#: inc/customizer/section-services.php:149
+#: inc/customizer/section-social.php:115
+#: inc/customizer/section-team.php:149
+msgid "[live_title]"
+msgstr ""
+
+#: inc/customizer/section-features.php:152
+msgid "Only 12 features allowed"
+msgstr ""
+
+#: inc/customizer/section-features.php:159
+#: inc/customizer/section-services.php:154
+msgid "Custom icon"
+msgstr ""
+
+#: inc/customizer/section-features.php:162
+#: inc/customizer/section-features.php:167
+#: inc/customizer/section-services.php:157
+#: inc/customizer/section-services.php:162
+#: inc/customizer/section-social.php:124
+msgid "Icon"
+msgstr ""
+
+#: inc/customizer/section-features.php:163
+#: inc/customizer/section-services.php:158
+msgid "image"
+msgstr ""
+
+#: inc/customizer/section-features.php:172
+#: inc/customizer/section-hero.php:404
+#: inc/customizer/section-services.php:167
+msgid "Image"
+msgstr ""
+
+#: inc/customizer/section-features.php:177
+msgid "Description"
+msgstr ""
+
+#: inc/customizer/section-features.php:181
+#: inc/customizer/section-team.php:159
+msgid "Custom Link"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:19
+msgid "Section: Gallery"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:51
+#: section-parts/section-gallery.php:6
+msgid "gallery"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:65
+#: section-parts/section-gallery.php:8
+msgid "Gallery"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:122
+msgid "Select Gallery Page"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:127
+msgid "Select a page which have content contain [gallery] shortcode."
+msgstr ""
+
+#: inc/customizer/section-gallery.php:144
+msgid "Default, inside container"
+msgstr ""
+
+#. Template Name of the theme
+#: inc/customizer/section-gallery.php:145
+#: emplate-fullwidth.php:3
+msgid "Full Width"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:158
+msgid "Display"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:164
+msgid "Carousel"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:165
+msgid "Slider"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:166
+msgid "Justified"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:179
+msgid "Item Spacing"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:193
+msgid "Row Height"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:207
+msgid "Layout columns"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:230
+msgid "Number items"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:244
+msgid "Enable Lightbox"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:259
+msgid "Read More Link"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:268
+#: section-parts/section-gallery.php:41
+msgid "View More"
+msgstr ""
+
+#: inc/customizer/section-gallery.php:273
+msgid "Read More Text"
+msgstr ""
+
+#: inc/customizer/section-hero.php:19
+msgid "Section: Hero"
+msgstr ""
+
+#: inc/customizer/section-hero.php:28
+msgid "Hero Settings"
+msgstr ""
+
+#: inc/customizer/section-hero.php:69
+#: section-parts/section-hero.php:6
+msgid "hero"
+msgstr ""
+
+#: inc/customizer/section-hero.php:89
+msgid "Make hero section full screen"
+msgstr ""
+
+#: inc/customizer/section-hero.php:91
+msgid "Check this box to make hero section full screen."
+msgstr ""
+
+#: inc/customizer/section-hero.php:98
+#: inc/customizer/section-hero.php:113
+msgid "10"
+msgstr ""
+
+#: inc/customizer/section-hero.php:103
+msgid "Padding Top:"
+msgstr ""
+
+#: inc/customizer/section-hero.php:105
+msgid "The hero content padding top in percent (%)."
+msgstr ""
+
+#: inc/customizer/section-hero.php:118
+msgid "Padding Bottom:"
+msgstr ""
+
+#: inc/customizer/section-hero.php:120
+msgid "The hero content padding bottom in percent (%)."
+msgstr ""
+
+#: inc/customizer/section-hero.php:127
+msgid "Hero Background Media"
+msgstr ""
+
+#: inc/customizer/section-hero.php:150
+msgid "Background Images"
+msgstr ""
+
+#: inc/customizer/section-hero.php:154
+msgid "Background"
+msgstr ""
+
+#: inc/customizer/section-hero.php:158
+msgid "Background Image"
+msgstr ""
+
+#: inc/customizer/section-hero.php:197
+msgid "Enable parallax effect (apply for first BG image only)"
+msgstr ""
+
+#: inc/customizer/section-hero.php:207
+msgid "Hero Content Layout"
+msgstr ""
+
+#: inc/customizer/section-hero.php:221
+msgid "Display Layout"
+msgstr ""
+
+#: inc/customizer/section-hero.php:226
+msgid "Layout 1"
+msgstr ""
+
+#: inc/customizer/section-hero.php:227
+msgid "Layout 2"
+msgstr ""
+
+#: inc/customizer/section-hero.php:237
+msgid "We are <span class=\"js-rotating\">coletivo | One Page | Responsive | Perfection</span>"
+msgstr ""
+
+#: inc/customizer/section-hero.php:244
+msgid "Large Text"
+msgstr ""
+
+#: inc/customizer/section-hero.php:246
+msgid "Text Rotating Guide: Put your rotate texts separate by \"|\" into <span class=\"js-rotating\">...</span>, go to Customizer->Site Option->Animate to control rotate animation."
+msgstr ""
+
+#: inc/customizer/section-hero.php:253
+msgid "Morbi tempus porta nunc <strong>pharetra quisque</strong> ligula imperdiet posuere<br> vitae felis proin sagittis leo ac tellus blandit sollicitudin quisque vitae placerat."
+msgstr ""
+
+#: inc/customizer/section-hero.php:260
+msgid "Small Text"
+msgstr ""
+
+#: inc/customizer/section-hero.php:263
+msgid "You can use text rotate slider in this textarea too."
+msgstr ""
+
+#: inc/customizer/section-hero.php:270
+msgid "About Us"
+msgstr ""
+
+#: inc/customizer/section-hero.php:275
+msgid "Button #1 Text"
+msgstr ""
+
+#: inc/customizer/section-hero.php:283
+msgid "#about"
+msgstr ""
+
+#: inc/customizer/section-hero.php:288
+msgid "Button #1 Link"
+msgstr ""
+
+#: inc/customizer/section-hero.php:294
+msgid "Open button #1 in a new tab?"
+msgstr ""
+
+#: inc/customizer/section-hero.php:305
+#: inc/customizer/section-hero.php:359
+msgid "Button #1 style"
+msgstr ""
+
+#: inc/customizer/section-hero.php:309
+#: inc/customizer/section-hero.php:363
+msgid "Button Primary"
+msgstr ""
+
+#: inc/customizer/section-hero.php:310
+#: inc/customizer/section-hero.php:364
+msgid "Button Secondary"
+msgstr ""
+
+#: inc/customizer/section-hero.php:311
+#: inc/customizer/section-hero.php:365
+msgid "Button"
+msgstr ""
+
+#: inc/customizer/section-hero.php:312
+#: inc/customizer/section-hero.php:366
+msgid "Primary"
+msgstr ""
+
+#: inc/customizer/section-hero.php:313
+#: inc/customizer/section-hero.php:367
+msgid "Success"
+msgstr ""
+
+#: inc/customizer/section-hero.php:314
+#: inc/customizer/section-hero.php:368
+msgid "Info"
+msgstr ""
+
+#: inc/customizer/section-hero.php:315
+#: inc/customizer/section-hero.php:369
+msgid "Warning"
+msgstr ""
+
+#: inc/customizer/section-hero.php:316
+#: inc/customizer/section-hero.php:370
+msgid "Danger"
+msgstr ""
+
+#: inc/customizer/section-hero.php:324
+#: section-parts/section-hero.php:82
+msgid "Get Started"
+msgstr ""
+
+#: inc/customizer/section-hero.php:329
+msgid "Button #2 Text"
+msgstr ""
+
+#: inc/customizer/section-hero.php:337
+#: section-parts/section-hero.php:83
+msgid "#contact"
+msgstr ""
+
+#: inc/customizer/section-hero.php:342
+msgid "Button #2 Link"
+msgstr ""
+
+#: inc/customizer/section-hero.php:348
+msgid "Open button #2 in a new tab?"
+msgstr ""
+
+#: inc/customizer/section-hero.php:387
+msgid "Content Text"
+msgstr ""
+
+#: inc/customizer/section-news.php:19
+msgid "Section: News"
+msgstr ""
+
+#: inc/customizer/section-news.php:51
+#: section-parts/section-news.php:6
+msgid "news"
+msgstr ""
+
+#: inc/customizer/section-news.php:65
+#: section-parts/section-news.php:8
+msgid "Latest News"
+msgstr ""
+
+#: inc/customizer/section-news.php:120
+msgid "Category"
+msgstr ""
+
+#: inc/customizer/section-news.php:121
+msgid "All categories"
+msgstr ""
+
+#: inc/customizer/section-news.php:125
+#: inc/customizer/section-store.php:44
+msgid "Order by"
+msgstr ""
+
+#: inc/customizer/section-news.php:127
+#: inc/customizer/section-store.php:49
+msgid "Date"
+msgstr ""
+
+#: inc/customizer/section-news.php:128
+msgid "Date of the last change"
+msgstr ""
+
+#: inc/customizer/section-news.php:130
+msgid "Number of comments"
+msgstr ""
+
+#: inc/customizer/section-news.php:131
+#: inc/customizer/section-store.php:52
+msgid "Random"
+msgstr ""
+
+#: inc/customizer/section-news.php:136
+#: inc/customizer/section-store.php:57
+msgid "Direction"
+msgstr ""
+
+#: inc/customizer/section-news.php:138
+#: inc/customizer/section-store.php:59
+msgid "Ascending"
+msgstr ""
+
+#: inc/customizer/section-news.php:139
+#: inc/customizer/section-store.php:60
+msgid "Descending"
+msgstr ""
+
+#: inc/customizer/section-news.php:151
+msgid "Number of post to show"
+msgstr ""
+
+#: inc/customizer/section-news.php:165
+msgid "More News button link"
+msgstr ""
+
+#: inc/customizer/section-news.php:167
+msgid "It should be your blog page link."
+msgstr ""
+
+#: inc/customizer/section-news.php:173
+#: section-parts/section-news.php:12
+msgid "Read Our Blog"
+msgstr ""
+
+#: inc/customizer/section-news.php:178
+msgid "More News Button Text"
+msgstr ""
+
+#: inc/customizer/section-partners.php:15
+msgid "Section: Partners"
+msgstr ""
+
+#: inc/customizer/section-partners.php:25
+msgid "Partners"
+msgstr ""
+
+#: inc/customizer/section-partners.php:30
+msgid "Only 60 partners allowed"
+msgstr ""
+
+#: inc/customizer/section-partners.php:33
+#: inc/customizer/section-store.php:47
+msgid "Name"
+msgstr ""
+
+#: inc/customizer/section-partners.php:37
+msgid "Logo"
+msgstr ""
+
+#: inc/customizer/section-partners.php:41
+msgid "Link"
+msgstr ""
+
+#: inc/customizer/section-partners.php:53
+msgid "Show the logos in gray until the mouse is over them?"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:19
+msgid "Section: Portfolio"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:51
+#: section-parts/section-portfolio.php:6
+msgid "portfolio"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:63
+#: inc/customizer/section-store.php:26
+msgid "What to show"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:64
+msgid "Any type of content created by the site or by plugins."
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:77
+msgid "Number of projects to show"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:94
+#: section-parts/section-portfolio.php:8
+msgid "Our Work"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:143
+msgid "Portfolio Button Link"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:145
+msgid "It should be your portfolio page link."
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:151
+msgid "See Our Portfolio"
+msgstr ""
+
+#: inc/customizer/section-portfolio.php:156
+msgid "Portfolio Button Text"
+msgstr ""
+
+#: inc/customizer/section-services.php:19
+msgid "Section: Services"
+msgstr ""
+
+#: inc/customizer/section-services.php:51
+#: section-parts/section-services.php:6
+msgid "services"
+msgstr ""
+
+#: inc/customizer/section-services.php:65
+#: section-parts/section-hero.php:80
+#: section-parts/section-services.php:8
+msgid "Our Services"
+msgstr ""
+
+#: inc/customizer/section-services.php:114
+msgid "Services Layout Setting"
+msgstr ""
+
+#: inc/customizer/section-services.php:145
+msgid "Service content"
+msgstr ""
+
+#: inc/customizer/section-services.php:151
+msgid "Only 12 Services highlights allowed "
+msgstr ""
+
+#: inc/customizer/section-services.php:172
+msgid "Select a page"
+msgstr ""
+
+#: inc/customizer/section-services.php:177
+msgid "Link to single page"
+msgstr ""
+
+#: inc/customizer/section-social.php:19
+msgid "Section: Social"
+msgstr ""
+
+#: inc/customizer/section-social.php:28
+msgid "Social Settings"
+msgstr ""
+
+#: inc/customizer/section-social.php:43
+msgid "Hide Footer Social?"
+msgstr ""
+
+#: inc/customizer/section-social.php:45
+msgid "Check this box to hide footer social section."
+msgstr ""
+
+#: inc/customizer/section-social.php:56
+#: section-parts/section-social.php:8
+msgid "Keep Updated"
+msgstr ""
+
+#: inc/customizer/section-social.php:63
+msgid "Social Footer Title"
+msgstr ""
+
+#: inc/customizer/section-social.php:77
+msgid "Footer Background"
+msgstr ""
+
+#: inc/customizer/section-social.php:85
+msgid "Social Profiles"
+msgstr ""
+
+#: inc/customizer/section-social.php:95
+msgid "These social profiles setting below will display at the footer of your site."
+msgstr ""
+
+#: inc/customizer/section-social.php:111
+msgid "Socials"
+msgstr ""
+
+#: inc/customizer/section-social.php:117
+msgid "Only 9 social networks allowed"
+msgstr ""
+
+#: inc/customizer/section-social.php:120
+msgid "Social network"
+msgstr ""
+
+#: inc/customizer/section-social.php:128
+msgid "URL"
+msgstr ""
+
+#: inc/customizer/section-store.php:18
+msgid "Section: Store"
+msgstr ""
+
+#: inc/customizer/section-store.php:28
+msgid "Products"
+msgstr ""
+
+#: inc/customizer/section-store.php:29
+msgid "Product categories"
+msgstr ""
+
+#: inc/customizer/section-store.php:34
+msgid "Maximum number of items"
+msgstr ""
+
+#: inc/customizer/section-store.php:45
+msgid "Categories can only be ordered by name or by their own order."
+msgstr ""
+
+#: inc/customizer/section-store.php:48
+msgid "Own order"
+msgstr ""
+
+#: inc/customizer/section-store.php:50
+msgid "Sales"
+msgstr ""
+
+#: inc/customizer/section-store.php:51
+msgid "Rating"
+msgstr ""
+
+#: inc/customizer/section-store.php:65
+msgid "Show only products on sale?"
+msgstr ""
+
+#: inc/customizer/section-store.php:68
+msgid "Button text"
+msgstr ""
+
+#: inc/customizer/section-store.php:69
+msgid "The button opens the store page. Leave empty to hide it."
+msgstr ""
+
+#: inc/customizer/section-store.php:70
+#: section-parts/section-store.php:10
+msgid "Browse our store"
+msgstr ""
+
+#: inc/customizer/section-team.php:19
+msgid "Section: Team"
+msgstr ""
+
+#: inc/customizer/section-team.php:51
+#: section-parts/section-team.php:6
+msgid "team"
+msgstr ""
+
+#: inc/customizer/section-team.php:65
+#: section-parts/section-team.php:8
+msgid "Our Team"
+msgstr ""
+
+#: inc/customizer/section-team.php:114
+msgid "Team Layout Setting"
+msgstr ""
+
+#: inc/customizer/section-team.php:145
+msgid "Team members"
+msgstr ""
+
+#: inc/customizer/section-team.php:151
+msgid "Only 12 members allowed"
+msgstr ""
+
+#: inc/customizer/section-team.php:154
+msgid "User media"
+msgstr ""
+
+#: inc/customizer/section-videolightbox.php:19
+msgid "Section: Video Lightbox"
+msgstr ""
+
+#: inc/customizer/section-videolightbox.php:86
+msgid "Section heading"
+msgstr ""
+
+#: inc/customizer/section-videolightbox.php:100
+msgid "Video url"
+msgstr ""
+
+#: inc/customizer/section-videolightbox.php:102
+msgid "Paste Youtube or Vimeo url here"
+msgstr ""
+
+#: inc/customizer/section-videolightbox.php:116
+msgid "Background image"
+msgstr ""
+
+#: inc/customizer/section-widgets.php:15
+msgid "Section: Widgets"
+msgstr ""
+
+#: inc/customizer/section-widgets.php:18
+msgid "Number of columns"
+msgstr ""
+
+#: inc/customizer/section-widgets.php:19
+msgid "Each column is a widget area. Add the widgets in Appearance > Widgets."
+msgstr ""
+
+#: inc/customizer/section-yourslider.php:19
+msgid "Section: Your Slider"
+msgstr ""
+
+#: inc/customizer/section-yourslider.php:51
+#: section-parts/section-yourslider.php:6
+msgid "yourslider"
+msgstr ""
+
+#: inc/customizer/section-yourslider.php:73
+#: section-parts/section-yourslider.php:8
+msgid "Your Slider"
+msgstr ""
+
+#: inc/customizer/section-yourslider.php:87
+#: section-parts/section-yourslider.php:9
+msgid "See all we Do"
+msgstr ""
+
+#: inc/customizer/section-yourslider.php:106
+msgid "Slider Shortcode"
+msgstr ""
+
+#: inc/customizer/section-yourslider.php:108
+msgid "In order to display a Slider install the plugin of your preference and then copy the shortcode and paste it here, the shortcode will be like this <code>[metaslider id=XXX]</code> or this <code>[brasa_slider id=\"123\"]</code>"
+msgstr ""
+
+#: inc/customizer/sections-control.php:70
+msgid "Publish to edit the new sections. The Customizer will be reloaded."
+msgstr ""
+
+#: inc/customizer/site-identity.php:26
+msgid "Hide site title"
+msgstr ""
+
+#: inc/customizer/site-identity.php:40
+msgid "Hide site tagline"
+msgstr ""
+
+#: inc/dashboard.php:21
+#, php-format
+msgid "%1$s action required"
+msgid_plural "%1$s actions required"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/dashboard.php:23
+#, php-format
+msgid "Coletivo Theme %s"
+msgstr ""
+
+#: inc/dashboard.php:25
+msgid "Coletivo Theme"
+msgstr ""
+
+#: inc/dashboard.php:28
+msgid "Coletivo Dashboard"
+msgstr ""
+
+#: inc/dashboard.php:51
+#, php-format
+msgid "Welcome! Thank you for choosing %1$s! To fully take advantage of the best our theme can offer please make sure you visit our <a href=\"%2$s\">Welcome page</a>"
+msgstr ""
+
+#: inc/dashboard.php:101
+#, php-format
+msgid "Welcome to Coletivo - Version %1s"
+msgstr ""
+
+#: inc/dashboard.php:102
+msgid "Coletivo is a creative and flexible WordPress theme well suited for business, social projects, portfolio, digital agency, product showcase, freelancers websites."
+msgstr ""
+
+#: inc/dashboard.php:105
+msgid "Coletivo"
+msgstr ""
+
+#: inc/dashboard.php:106
+msgid "Actions Required"
+msgstr ""
+
+#: inc/dashboard.php:116
+msgid "Theme Customizer"
+msgstr ""
+
+#: inc/dashboard.php:117
+#, php-format
+msgid "%s supports the Theme Customizer for all theme settings. Click \"Customize\" to start customize your site."
+msgstr ""
+
+#: inc/dashboard.php:119
+msgid "Start Customize"
+msgstr ""
+
+#: inc/dashboard.php:123
+msgid "Theme Documentation"
+msgstr ""
+
+#: inc/dashboard.php:124
+#, php-format
+msgid "Need any help to setup and configure %s? Please have a look at our documentations instructions."
+msgstr ""
+
+#: inc/dashboard.php:126
+msgid "Coletivo Documentation"
+msgstr ""
+
+#: inc/dashboard.php:145
+#: inc/dashboard.php:158
+msgid "Dismiss"
+msgstr ""
+
+#: inc/dashboard.php:146
+msgid "Switch \"Front page displays\" to \"A static page\""
+msgstr ""
+
+#: inc/dashboard.php:148
+msgid "In order to have the one page look for your website, please go to Customize -&gt; Static Front Page and switch \"Front page displays\" to \"A static page\"."
+msgstr ""
+
+#: inc/dashboard.php:151
+#: inc/dashboard.php:169
+msgid "Setup front page displays"
+msgstr ""
+
+#: inc/dashboard.php:159
+msgid "Set your homepage page template to \"Frontpage\"."
+msgstr ""
+
+#: inc/dashboard.php:162
+msgid "In order to change homepage section contents, you will need to set template \"Frontpage\" for your homepage."
+msgstr ""
+
+#: inc/dashboard.php:176
+msgid "Change homepage page template"
+msgstr ""
+
+#: inc/dashboard.php:185
+#, php-format
+msgid "Keep update with %s"
+msgstr ""
+
+#: inc/dashboard.php:186
+msgid "Hooray! There are no required actions for you right now."
+msgstr ""
+
+#: inc/page-options.php:17
+msgid "Page Options"
+msgstr ""
+
+#: inc/page-options.php:32
+msgid "Hide Page Title"
+msgstr ""
+
+#: inc/recommended-plugins.php:20
+msgid "Form of the Contact section."
+msgstr ""
+
+#: inc/recommended-plugins.php:21
+msgid "Products of the Store section."
+msgstr ""
+
+#: inc/recommended-plugins.php:22
+msgid "Projects of the Portfolio section."
+msgstr ""
+
+#: inc/recommended-plugins.php:23
+msgid "Site in more than one language."
+msgstr ""
+
+#: inc/recommended-plugins.php:24
+msgid "Simple calendar of events."
+msgstr ""
+
+#: inc/recommended-plugins.php:25
+msgid "Complete calendar of events."
+msgstr ""
+
+#: inc/recommended-plugins.php:26
+msgid "Library of files to download."
+msgstr ""
+
+#: inc/recommended-plugins.php:27
+msgid "Copy the options of the theme to another site."
+msgstr ""
+
+#: inc/recommended-plugins.php:37
+msgid "Recommended Plugins"
+msgstr ""
+
+#: inc/recommended-plugins.php:56
+msgid "None of them is required. Install only what your site is going to use."
+msgstr ""
+
+#: inc/recommended-plugins.php:67
+msgid "Active"
+msgstr ""
+
+#: inc/recommended-plugins.php:70
+msgid "Activate"
+msgstr ""
+
+#: inc/recommended-plugins.php:73
+msgid "Install"
+msgstr ""
+
+#: inc/section-copies.php:264
+msgid "Use its own sections"
+msgstr ""
+
+#: inc/section-copies.php:267
+msgid "For pages with the Frontpage template. The sections start as a copy of the shared ones and are edited in the Customizer, while the page is displayed."
+msgstr ""
+
+#: inc/section-styles.php:122
+msgid "Section background color"
+msgstr ""
+
+#: inc/section-styles.php:123
+msgid "Section background image"
+msgstr ""
+
+#: inc/section-styles.php:124
+msgid "Section text color"
+msgstr ""
+
+#: incemplate-tags.php:77
+msgid "Menu"
+msgstr ""
+
+#: incemplate-tags.php:135
+#, php-format
+msgid "Posted on %s"
+msgstr ""
+
+#: incemplate-tags.php:140
+#, php-format
+msgid "by %s"
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: incemplate-tags.php:159
+#: incemplate-tags.php:165
+msgid ", "
+msgstr ""
+
+#: incemplate-tags.php:161
+#, php-format
+msgid "Posted in %1$s"
+msgstr ""
+
+#: incemplate-tags.php:167
+#, php-format
+msgid "Tagged %1$s"
+msgstr ""
+
+#: incemplate-tags.php:173
+msgid "Leave a comment"
+msgstr ""
+
+#: incemplate-tags.php:173
+msgid "1 Comment"
+msgstr ""
+
+#: incemplate-tags.php:173
+msgid "% Comments"
+msgstr ""
+
+#: incemplate-tags.php:244
+msgid "Pingback:"
+msgstr ""
+
+#: incemplate-tags.php:244
+msgid "(Edit)"
+msgstr ""
+
+#: incemplate-tags.php:263
+msgid "Post author"
+msgstr ""
+
+#. translators: 1: date, 2: time
+#: incemplate-tags.php:269
+#, php-format
+msgid "%1$s"
+msgstr ""
+
+#: incemplate-tags.php:271
+msgid "Reply"
+msgstr ""
+
+#: incemplate-tags.php:272
+msgid "Edit"
+msgstr ""
+
+#: incemplate-tags.php:277
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#. translators: %s: logo or name of the developer
+#: incemplate-tags.php:1229
+#, php-format
+msgid "Developed by %s"
+msgstr ""
+
+#: incemplate-tags.php:1247
+#, php-format
+msgid "%2$s %1$s"
+msgstr ""
+
+#: incemplate-tags.php:1249
+#, php-format
+msgid "Proudly Powered by %1$s"
+msgstr ""
+
+#: search.php:20
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: section-parts/section-features.php:9
+msgid "Why choose Us"
+msgstr ""
+
+#: section-parts/section-hero.php:81
+msgid "#services"
+msgstr ""
+
+#: section-parts/section-portfolio.php:12
+msgid "See our portfolio"
+msgstr ""
+
+#: section-parts/section-social.php:6
+msgid "social"
+msgstr ""
+
+#: single-jetpack-portfolio.php:30
+#: single.php:35
+msgid "<i class=\"fa fa-caret-left\" aria-hidden=\"true\"></i> Previous"
+msgstr ""
+
+#: single-jetpack-portfolio.php:33
+#: single.php:38
+msgid "Next <i class=\"fa fa-caret-right\" aria-hidden=\"true\"></i>"
+msgstr ""
+
+#. Template Name of the theme
+#: emplate-frontpage.php:3
+msgid "Frontpage"
+msgstr ""
+
+#: emplate-parts/content-list.php:42
+#: emplate-parts/content-page.php:25
+#: emplate-parts/content-single.php:22
+#: emplate-parts/content.php:55
+msgid "Pages:"
+msgstr ""
+
+#: emplate-parts/content-none.php:18
+msgid "Nothing Found"
+msgstr ""
+
+#: emplate-parts/content-none.php:22
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: emplate-parts/content-none.php:26
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr ""
+
+#: emplate-parts/content-none.php:31
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr ""
+
+#. Template Name of the theme
+#: emplate-withsidebar.php:4
+msgid "With Sidebar"
+msgstr ""

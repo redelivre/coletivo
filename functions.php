@@ -11,6 +11,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/**
+ * Use the Spanish translation in all Spanish locales, e.g. es_MX and es_AR.
+ *
+ * @since 2.0
+ *
+ * @param string $file   Path of the .mo file.
+ * @param string $domain
+ * @return string
+ */
+function coletivo_spanish_translation( $file, $domain ) {
+        if ( 'coletivo' === $domain && ! is_readable( $file ) && preg_match( '/^(?:coletivo-)?es_[A-Z]{2}\.mo$/', basename( $file ) ) ) {
+                return get_template_directory() . '/languages/es_ES.mo';
+        }
+        return $file;
+}
+add_filter( 'load_textdomain_mofile', 'coletivo_spanish_translation', 10, 2 );
+
 if ( ! function_exists( 'coletivo_setup' ) ) :
         /**
          * Sets up theme defaults and registers support for various WordPress features.

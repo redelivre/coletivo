@@ -2,6 +2,25 @@
 CHANGELOG
 =========
 
+## 2.0
+* Sections can be repeated: duplicate and remove them in the list of the Customizer ([#20](https://github.com/redelivre/coletivo/issues/20))
+* Pages with the Frontpage template can have their own sections, order and options ([#23](https://github.com/redelivre/coletivo/issues/23), [#37](https://github.com/redelivre/coletivo/issues/37))
+* New section: Partners, with logos and links ([#25](https://github.com/redelivre/coletivo/issues/25))
+* New section: Counter, with animated numbers
+* Portfolio: show any type of content, as a list, cards or a grid of images, without Jetpack ([#25](https://github.com/redelivre/coletivo/issues/25))
+* News: choose the category, the order and the layout
+* Recommended plugins in Appearance > Coletivo Theme ([#25](https://github.com/redelivre/coletivo/issues/25))
+* Footer: four widget areas
+* Global: sidebar on the left or removed, and option to disable the Google Fonts
+* Hero: open the buttons in a new tab
+* Contact: more than one phone and e-mail; show the section when only the address or WhatsApp is filled
+* Block editor: wide and full width blocks, theme colors and styles
+* WooCommerce: zoom, lightbox and slider in the product gallery
+* Bootstrap: remove the components that need its JavaScript, never loaded; 28% smaller ([#36](https://github.com/redelivre/coletivo/issues/36))
+* Customizer: the fields of each section are now in their own file, in `inc/customizer`
+* Spanish translation; Brazilian Portuguese completed; new `languages/coletivo.pot`
+* Tested with WordPress 7.2, PHP 8.4 and WooCommerce
+
 ## 1.9.9
 * Customizer: all options of the sections update the preview without reloading the page ([#2](https://github.com/redelivre/coletivo/issues/2))
 

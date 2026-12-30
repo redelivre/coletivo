@@ -11,7 +11,7 @@ by Fame Themes.
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 1.9.9
+* Stable tag: 2.0
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,32 @@ Coletivo is distributed under the terms of the GNU GPL
 
 ## What's new
 
-Version 1.9 (December 2026) was tested with WordPress 7.2, PHP 8.4 and jQuery 3.7.
+### 2.0 (December 2026)
+
+Tested with WordPress 7.2, PHP 8.4 and jQuery 3.7.
+
+* **Repeated sections:** in Customize > Sections, use the duplicate button and
+  publish. The copy follows the original until its options are changed.
+* **Sections by page:** in the editor of a page with the Frontpage template,
+  check "Use its own sections" and open the page in the Customizer.
+* **New sections since 1.9:** Content, Widgets, Store (WooCommerce), Partners and
+  Counter. They are hidden until you show them, so updating does not change the
+  site.
+* **Section styles:** background color, background image and text color.
+* **Languages:** English, Brazilian Portuguese and Spanish.
+
+For developers:
+
+* The fields of the Customizer are in `inc/customizer`, one file per section.
+* The options of copies and pages have a suffix, explained in
+  `inc/section-copies.php`. Read them with `get_theme_mod()` as usual inside the
+  templates of the sections.
+* `inc/customizer-*.php` files were moved. Child themes that load them directly
+  must use the new paths.
+* The Bootstrap CSS no longer has modal, dropdown, navbar, carousel, tabs and
+  other components that need its JavaScript.
+
+### 1.9 (December 2026)
 
 | Library | Before | Now |
 | --- | --- | --- |
@@ -53,7 +78,7 @@ First create a page and give it a name ( Note this page will also be the URL of 
 
 ### How to set up the one page menu like the demo? 
 
-There are a lot of sections available in these theme: Hero, Features, Your Slider, Featured Page, Services, Portfolio, Video Lightbox, Gallery, Team, News, Contact.
+There are a lot of sections available in these theme: Hero, Features, Your Slider, Featured Page, Content, Services, Counter, Portfolio, Store, Video Lightbox, Gallery, Team, Partners, Widgets, News, Contact.
 For each section, you will need to create a text link menu with anchor point to the ID of the section, like:
 	http://yourdomain.com/#features
 	http://yourdomain.com/#yourslider
