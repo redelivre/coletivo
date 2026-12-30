@@ -2570,9 +2570,6 @@ msgstr "Editor del sitio"
 msgid "The header, the footer and the templates are changed in the Site Editor. The sections of the front page, the dark mode and the accessibility are still in the Customizer."
 msgstr "El encabezado, el pie de página y las plantillas se cambian en el Editor del sitio. Las secciones de la página de inicio, el modo oscuro y la accesibilidad siguen en el Personalizador."
 
-msgid "Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are not: they can be added again as blocks. You can go back at any time."
-msgstr "Cambia el encabezado, el pie de página y las plantillas con bloques. Se mantienen los colores, el logo y el menú del sitio, y también las secciones de la página de inicio. Los widgets no: se pueden añadir de nuevo como bloques. Puedes volver cuando quieras."
-
 msgid "Open the Site Editor"
 msgstr "Abrir el Editor del sitio"
 
@@ -2689,4 +2686,51 @@ msgstr "Fondo en el color principal"
 
 msgid "Background slides"
 msgstr "Fotos de fondo que se alternan"
+
+msgid "The page \"%s\" was made with a page builder: only its text was copied."
+msgstr "La página \"%s\" se hizo con un constructor de páginas: solo se copió su texto."
+
+msgid "The posts are now in order of date: the list in blocks does not have the order chosen in the Customizer."
+msgstr "Las entradas ahora están en orden de fecha: la lista en bloques no tiene el orden elegido en el Personalizador."
+
+msgid "The section \"%s\" is not from the theme and was not copied."
+msgstr "La sección \"%s\" no es del tema y no se copió."
+
+msgid "%s (blocks)"
+msgstr "%s (bloques)"
+
+msgid "Convert the sections to blocks"
+msgstr "Convertir las secciones en bloques"
+
+msgid "Create a draft with everything you filled in the sections of the Customizer, now in blocks. The current page is not changed: compare the two and publish the new one when you like it."
+msgstr "Crea un borrador con todo lo que rellenaste en las secciones del Personalizador, ahora en bloques. La página actual no cambia: compara las dos y publica la nueva cuando te guste."
+
+msgid "Convert \"%s\""
+msgstr "Convertir \"%s\""
+
+msgid "This draft was made with the sections of the Customizer. Your current page was not changed. To use the new one, publish it and choose it as the homepage in Settings > Reading."
+msgstr "Este borrador se hizo con las secciones del Personalizador. Tu página actual no cambió. Para usar la nueva, publícala y elígela como página de inicio en Ajustes > Lectura."
+
+msgid "Icon of the theme"
+msgstr "Icono del tema"
+
+msgid "The same icons of the sections of the Customizer."
+msgstr "Los mismos iconos de las secciones del Personalizador."
+
+msgid "Type to search, for example: heart"
+msgstr "Escribe para buscar, por ejemplo: heart"
+
+msgid "Change the header, the footer and the templates with blocks. The colors, the logo and the menu of the site are kept, and also the sections of the front page. The widgets are shown as blocks. You can go back at any time."
+msgstr "Cambia el encabezado, el pie de página y las plantillas con bloques. Se mantienen los colores, el logo y el menú del sitio, y también las secciones de la página de inicio. Los widgets aparecen como bloques. Puedes volver cuando quieras."
+
+msgid "The widget \"%s\" has no block of its own and was kept as a widget."
+msgstr "El widget \"%s\" no tiene un bloque propio y se mantuvo como widget."
+
+msgctxt "Pattern title"
+msgid "Sidebar of the pages (block mode)"
+msgstr "Barra lateral de las páginas (modo de bloques)"
+
+msgctxt "Template part name"
+msgid "Sidebar of the pages"
+msgstr "Barra lateral de las páginas"
 
