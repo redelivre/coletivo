@@ -410,7 +410,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 {
                     color: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
-                input[type="reset"], input[type="submit"], input[type="submit"], .nav-links a:hover, .btn-theme-primary, .btn-theme-primary-outline:hover, .card-theme-primary,
+                input[type="reset"], input[type="submit"], input[type="submit"], .nav-links a:hover, .btn-theme-primary, .btn-theme-primary:hover, .btn-theme-primary:focus, .btn-theme-primary:active, .btn-theme-primary-outline:hover, .card-theme-primary,
 				.woocommerce #respond input#submit, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce button.button.alt
                 {
                     background: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;

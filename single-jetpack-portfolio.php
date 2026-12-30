@@ -25,7 +25,7 @@ get_header(); ?>
 
 			<div class="container">
 				<?php the_title( '<h2 class="fullheader-title">', '</h2>' ); ?>
-				<div class="nav-links">
+				<div class="nav-links row">
 					<div class="col-sm-6">
 					<div class="nav-previous"><?php previous_post_link( '%link', __( '<i class="fa fa-caret-left" aria-hidden="true"></i> Previous', 'coletivo' ) ); ?></div>
 					</div>

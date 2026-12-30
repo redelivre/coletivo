@@ -9,8 +9,8 @@ by Fame Themes.
 
 * Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
-* Tested up to: 5.2
-* Stable tag: 1.7
+* Tested up to: 7.2
+* Stable tag: 1.8
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,10 +80,6 @@ normalize.css http://necolas.github.io/normalize.css/, (C) 2012-2015 Nicolas Gal
  - WOWjs
     Source: http://mynameismatthieu.com/WOW/
     License: https://github.com/matthieua/WOW/blob/master/LICENSE-MIT
-
- - Tether
-    Source: https://github.com/HubSpot/tether
-    License: https://github.com/HubSpot/tether#license MIT LICENSE
 
  - bootstrap
     Source: https://github.com/twbs/bootstrap

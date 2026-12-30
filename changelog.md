@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+## 1.8
+* Fix smooth scroll with jQuery 3 and links to other pages
+* Fix Google Fonts blocked by the query string removal
+* Security: fix stored XSS in the gallery lightbox (CVE-2025-5092)
+* Security: escape section ids, links and colors; add nonce to the dashboard actions
+* Update Bootstrap to 5.3.9 and remove Tether and the unused Bootstrap files
+
 ## 1.7
 * Add Section: Sections for ordering
 * New feature for rename each section

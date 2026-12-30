@@ -18,10 +18,12 @@
 }
 
 .btn-theme-primary {
-    background: $primary;
-    color: #FFFFFF;
-    &:hover {
+    &, &:hover, &:focus, &:active {
+        background: $primary;
         color: #FFFFFF;
+    }
+    &:hover, &:focus {
+        filter: brightness(0.92);
     }
 }
 .btn-theme-primary-outline {

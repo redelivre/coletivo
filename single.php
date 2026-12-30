@@ -23,7 +23,7 @@ get_header(); ?>
 	
 	<div class="page-header">
 		<div class="container">
-			<header class="entry-header">
+			<header class="entry-header row">
 				<div class="col-sm-9">
 					<?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
 					<div class="entry-meta">

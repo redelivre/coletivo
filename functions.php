@@ -167,21 +167,22 @@ function coletivo_widgets_init() {
  * Enqueue scripts and styles.
  */
 function coletivo_scripts() {
+        $theme_version = wp_get_theme( get_template() )->get( 'Version' );
+
         // Check if a child theme or a plugin disable default fonts
         if ( true === apply_filters( 'coletivo_load_default_fonts', true ) ) {
                 wp_enqueue_style( 'coletivo-fonts', coletivo_fonts_url(), array(), null );
         }
         wp_enqueue_style( 'coletivo-animate', get_template_directory_uri() .'/assets/css/animate.min.css', array(), '1.0.0' );
         wp_enqueue_style( 'coletivo-fa', get_template_directory_uri() .'/assets/css/font-awesome.min.css', array(), '4.4.0' );
-        wp_enqueue_style( 'coletivo-bootstrap', get_template_directory_uri() .'/assets/css/bootstrap.min.css', false, '4.0.0' );
-        wp_enqueue_style( 'coletivo-style', get_template_directory_uri().'/style.css' );
+        wp_enqueue_style( 'coletivo-bootstrap', get_template_directory_uri() .'/assets/css/bootstrap.min.css', array(), '5.3.9' );
+        wp_enqueue_style( 'coletivo-style', get_template_directory_uri().'/style.css', array( 'coletivo-bootstrap' ), $theme_version );
         if ( is_child_theme() ) {
-                wp_enqueue_style( 'coletivo-style-child', get_stylesheet_directory_uri() .'/style.css' );
+                wp_enqueue_style( 'coletivo-style-child', get_stylesheet_directory_uri() .'/style.css', array( 'coletivo-style' ), wp_get_theme()->get( 'Version' ) );
         }
         wp_enqueue_script( 'jquery' );
-        wp_enqueue_script( 'coletivo-js-plugins', get_template_directory_uri() . '/assets/js/plugins.js', array(), '1.0.0', true );
-        wp_enqueue_script( 'coletivo-js-bootstrap', get_template_directory_uri() . '/assets/js/bootstrap.min.js', array(), '4.0.0', true );
-        wp_enqueue_script( 'coletivo-theme', get_template_directory_uri() . '/assets/js/theme.js', array(), '20120206', true );
+        wp_enqueue_script( 'coletivo-js-plugins', get_template_directory_uri() . '/assets/js/plugins.js', array( 'jquery' ), $theme_version, true );
+        wp_enqueue_script( 'coletivo-theme', get_template_directory_uri() . '/assets/js/theme.js', array( 'jquery', 'coletivo-js-plugins' ), $theme_version, true );
         if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
                 wp_enqueue_script( 'comment-reply' );
         }
@@ -194,41 +195,35 @@ function coletivo_scripts() {
                 'hero_animation'                                 => get_theme_mod( 'coletivo_hero_option_animation', 'flipInX' ),
                 'hero_speed'                                     => intval( get_theme_mod( 'coletivo_hero_option_speed', 5000 ) ),
         );
-        wp_localize_script( 'jquery', 'coletivo_js_settings', $coletivo_js_settings );
-
           // Load gallery scripts
-    $galley_disable  = get_theme_mod( 'coletivo_gallery_disable' ) ==  1 ? true : false;
+    $galley_disable  = get_theme_mod( 'coletivo_gallery_disable', 1 ) ==  1 ? true : false;
     if ( ! $galley_disable || is_customize_preview() ) {
         $coletivo_js_settings['gallery_enable'] = 1;
         $display = get_theme_mod( 'coletivo_gallery_display', 'grid' );
         if ( ! is_customize_preview() ) {
             switch ( $display ) {
                 case 'masonry':
-                    wp_enqueue_script('coletivo-gallery-masonry', get_template_directory_uri() . '/assets/js/isotope.pkgd.min.js');
+                    wp_enqueue_script('coletivo-gallery-masonry', get_template_directory_uri() . '/assets/js/isotope.pkgd.min.js', array( 'jquery' ), $theme_version );
                     break;
                 case 'justified':
-                    wp_enqueue_script('coletivo-gallery-justified', get_template_directory_uri() . '/assets/js/jquery.justifiedGallery.min.js');
+                    wp_enqueue_script('coletivo-gallery-justified', get_template_directory_uri() . '/assets/js/jquery.justifiedGallery.min.js', array( 'jquery' ), $theme_version );
                     break;
                 case 'slider':
                 case 'carousel':
-                    wp_enqueue_script('coletivo-gallery-carousel', get_template_directory_uri() . '/assets/js/owl.carousel.min.js');
+                    wp_enqueue_script('coletivo-gallery-carousel', get_template_directory_uri() . '/assets/js/owl.carousel.min.js', array( 'jquery' ), $theme_version );
                     break;
                 default:
                     break;
             }
         } else {
-            wp_enqueue_script('coletivo-gallery-masonry', get_template_directory_uri() . '/assets/js/isotope.pkgd.min.js');
-            wp_enqueue_script('coletivo-gallery-justified', get_template_directory_uri() . '/assets/js/jquery.justifiedGallery.min.js');
-            wp_enqueue_script('coletivo-gallery-carousel', get_template_directory_uri() . '/assets/js/owl.carousel.min.js');
+            wp_enqueue_script('coletivo-gallery-masonry', get_template_directory_uri() . '/assets/js/isotope.pkgd.min.js', array( 'jquery' ), $theme_version );
+            wp_enqueue_script('coletivo-gallery-justified', get_template_directory_uri() . '/assets/js/jquery.justifiedGallery.min.js', array( 'jquery' ), $theme_version );
+            wp_enqueue_script('coletivo-gallery-carousel', get_template_directory_uri() . '/assets/js/owl.carousel.min.js', array( 'jquery' ), $theme_version );
         }
 
     }
 
-    wp_enqueue_style( 'coletivo-gallery-lightgallery', get_template_directory_uri().'/assets/css/lightgallery.css' );
-        wp_enqueue_script( 'coletivo-theme', get_template_directory_uri() . '/assets/js/theme.js' );
-        if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-                wp_enqueue_script( 'comment-reply' );
-        }
+    wp_enqueue_style( 'coletivo-gallery-lightgallery', get_template_directory_uri().'/assets/css/lightgallery.css', array(), $theme_version );
 
     if ( is_front_page() && is_page_template( 'template-frontpage.php' ) ) {
         if ( get_theme_mod( 'coletivo_header_scroll_logo' ) ) {
