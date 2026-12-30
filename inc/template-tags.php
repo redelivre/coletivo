@@ -793,6 +793,98 @@ if ( ! function_exists( 'coletivo_icon_class' ) ) {
     }
 }
 
+if ( ! function_exists( 'coletivo_get_page_gallery_images' ) ) {
+    /**
+     * Get the images of all galleries of a page, from the block editor or from
+     * the classic [gallery] shortcode.
+     *
+     * @since 1.9.1
+     *
+     * @param int $page_id
+     * @return array List of arrays with id, url and alt.
+     */
+    function coletivo_get_page_gallery_images( $page_id ) {
+        $page = $page_id ? get_post( $page_id ) : null;
+        if ( ! $page ) {
+            return array();
+        }
+        return coletivo_get_block_gallery_images( parse_blocks( $page->post_content ), $page->ID );
+    }
+
+    /**
+     * Find gallery images in a list of blocks.
+     *
+     * @since 1.9.1
+     *
+     * @param array $blocks  Parsed blocks.
+     * @param int   $page_id Page of the blocks, used by [gallery] without ids.
+     * @param array $refs    Synced patterns already open, to avoid endless loops.
+     * @return array
+     */
+    function coletivo_get_block_gallery_images( $blocks, $page_id, $refs = array() ) {
+        $images = array();
+        foreach ( $blocks as $block ) {
+            $attrs = $block['attrs'];
+            if ( 'core/gallery' === $block['blockName'] ) {
+                $found = array();
+                foreach ( $block['innerBlocks'] as $inner ) {
+                    if ( 'core/image' === $inner['blockName'] ) {
+                        $found[] = coletivo_get_html_image( $inner['innerHTML'], isset( $inner['attrs']['id'] ) ? $inner['attrs']['id'] : 0 );
+                    }
+                }
+                // Galleries saved before WordPress 5.9 only keep a list of ids.
+                if ( ! $found && ! empty( $attrs['ids'] ) ) {
+                    foreach ( (array) $attrs['ids'] as $id ) {
+                        $found[] = array( 'id' => absint( $id ), 'url' => '', 'alt' => '' );
+                    }
+                }
+                $images = array_merge( $images, $found );
+            } elseif ( 'core/block' === $block['blockName'] && ! empty( $attrs['ref'] ) ) {
+                $ref     = absint( $attrs['ref'] );
+                $pattern = in_array( $ref, $refs, true ) ? null : get_post( $ref );
+                if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status ) {
+                    $images = array_merge( $images, coletivo_get_block_gallery_images( parse_blocks( $pattern->post_content ), $page_id, array_merge( $refs, array( $ref ) ) ) );
+                }
+            } elseif ( ! empty( $block['innerBlocks'] ) ) {
+                $images = array_merge( $images, coletivo_get_block_gallery_images( $block['innerBlocks'], $page_id, $refs ) );
+            } elseif ( has_shortcode( $block['innerHTML'], 'gallery' ) ) {
+                preg_match_all( '/' . get_shortcode_regex( array( 'gallery' ) ) . '/', $block['innerHTML'], $matches );
+                foreach ( $matches[3] as $match ) {
+                    $atts = shortcode_parse_atts( $match );
+                    if ( ! empty( $atts['ids'] ) ) {
+                        $ids = wp_parse_id_list( $atts['ids'] );
+                    } else {
+                        $ids = array_keys( get_attached_media( 'image', empty( $atts['id'] ) ? $page_id : absint( $atts['id'] ) ) );
+                    }
+                    foreach ( $ids as $id ) {
+                        $images[] = array( 'id' => $id, 'url' => '', 'alt' => '' );
+                    }
+                }
+            }
+        }
+        return $images;
+    }
+
+    /**
+     * Get the address and the alternative text of the first image of some HTML.
+     *
+     * @since 1.9.1
+     *
+     * @param string $html
+     * @param int    $id Attachment id.
+     * @return array
+     */
+    function coletivo_get_html_image( $html, $id ) {
+        $image = array( 'id' => absint( $id ), 'url' => '', 'alt' => '' );
+        $tags  = new WP_HTML_Tag_Processor( $html );
+        if ( $tags->next_tag( 'img' ) ) {
+            $image['url'] = (string) $tags->get_attribute( 'src' );
+            $image['alt'] = (string) $tags->get_attribute( 'alt' );
+        }
+        return $image;
+    }
+}
+
 if ( ! function_exists( 'coletivo_get_section_gallery_data' ) ) {
     /**
      * Get Gallery data
@@ -814,42 +906,34 @@ if ( ! function_exists( 'coletivo_get_section_gallery_data' ) ) {
 
         switch ( $source ) {
             default:
-                $page_id = get_theme_mod( 'coletivo_gallery_source_page' );
-                $images = '';
-                if ( $page_id ) {
-                    $gallery = get_post_gallery( $page_id , false );
-                    if ( $gallery ) {
-                        $images = $gallery['ids'];
-                    }
-                }
+                $page_id = absint( get_theme_mod( 'coletivo_gallery_source_page' ) );
+                $size    = apply_filters( 'coletivo_gallery_page_img_size', 'coletivo-medium' );
 
-                $image_thumb_size = apply_filters( 'coletivo_gallery_page_img_size', 'coletivo-medium' );
-
-                if ( ! empty( $images ) ) {
-                    $images = explode( ',', $images );
-                    foreach ( $images as $post_id ) {
-                        $post = get_post( $post_id );
-                        if ( $post ) {
-                            $img_thumb = wp_get_attachment_image_src($post_id, $image_thumb_size );
-                            if ($img_thumb) {
-                                $img_thumb = $img_thumb[0];
-                            }
-
-                            $img_full = wp_get_attachment_image_src( $post_id, 'full' );
-                            if ($img_full) {
-                                $img_full = $img_full[0];
-                            }
-
-                            if ( $img_thumb && $img_full ) {
-                                $data[ $post_id ] = array(
-                                    'id'        => $post_id,
-                                    'thumbnail' => $img_thumb,
-                                    'full'      => $img_full,
-                                    'title'     => $post->post_title,
-                                    'content'   => $post->post_content,
-                                );
-                            }
+                foreach ( coletivo_get_page_gallery_images( $page_id ) as $image ) {
+                    $post = $image['id'] ? get_post( $image['id'] ) : null;
+                    if ( $post ) {
+                        $thumb = wp_get_attachment_image_src( $post->ID, $size );
+                        $full  = wp_get_attachment_image_src( $post->ID, 'full' );
+                        if ( $thumb && $full ) {
+                            $data[ $post->ID ] = array(
+                                'id'        => $post->ID,
+                                'thumbnail' => $thumb[0],
+                                'full'      => $full[0],
+                                'title'     => $post->post_title,
+                                'content'   => $post->post_content,
+                            );
+                            continue;
                         }
+                    }
+                    // Images inserted by URL are not in the media library.
+                    if ( $image['url'] ) {
+                        $data[ $image['url'] ] = array(
+                            'id'        => 0,
+                            'thumbnail' => $image['url'],
+                            'full'      => $image['url'],
+                            'title'     => $image['alt'],
+                            'content'   => '',
+                        );
                     }
                 }
             break;

@@ -2,6 +2,10 @@
 CHANGELOG
 =========
 
+## 1.9.1
+* Gallery: show the galleries created in the block editor, including those inside groups, columns and synced patterns ([#41](https://github.com/redelivre/coletivo/issues/41))
+* Gallery: show all galleries of the page, not only the first one
+
 ## 1.9
 * Update Font Awesome to 6.7.2, keeping the icons already in use
 * New icons in the Customizer icon picker
