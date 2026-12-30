@@ -167,3 +167,18 @@ function coletivo_external_posts_rank_math( $entry, $type, $object ) {
 	return 'post' === $type && isset( $object->ID ) && coletivo_get_external_url( $object->ID ) ? false : $entry;
 }
 add_filter( 'rank_math/sitemap/entry', 'coletivo_external_posts_rank_math', 10, 3 );
+
+/**
+ * Leave the external posts out of the queries of Rank Math too, so an empty
+ * sitemap of posts is not listed.
+ *
+ * @param string       $where
+ * @param string|array $post_types
+ * @return string
+ */
+function coletivo_external_posts_rank_math_where( $where, $post_types ) {
+	$ids = in_array( 'post', (array) $post_types, true ) ? array_map( 'absint', coletivo_get_external_posts() ) : array();
+	return $ids ? $where . ' AND p.ID NOT IN (' . implode( ',', $ids ) . ')' : $where;
+}
+add_filter( 'rank_math/sitemap/post_count/where', 'coletivo_external_posts_rank_math_where', 10, 2 );
+add_filter( 'rank_math/sitemap/get_posts/where', 'coletivo_external_posts_rank_math_where', 10, 2 );
