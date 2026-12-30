@@ -228,6 +228,23 @@ html:has(.is-sticky-header) {
 	font: inherit;
 }
 
+.motion-toggle {
+	position: absolute;
+	z-index: 5;
+	right: 16px;
+	bottom: 16px;
+	display: grid;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: #1b1b1b;
+	color: #fff;
+	cursor: pointer;
+	place-items: center;
+}
+
 /* The default color of WooCommerce can not be read. */
 .woocommerce span.onsale {
 	background-color: var(--primary);

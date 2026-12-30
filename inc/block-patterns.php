@@ -34,8 +34,98 @@ function coletivo_register_block_resources() {
 		'label'        => esc_html__( 'Without markers', 'coletivo' ),
 		'inline_style' => '.wp-block-list.is-style-coletivo-plain{padding-left:0;margin-left:0;list-style:none}',
 	) );
+
+	// These styles are in modern-blocks.css.
+	if ( ! coletivo_is_modern_style() ) {
+		unregister_block_pattern( 'coletivo/hero-slides' );
+		return;
+	}
+	register_block_style( 'core/gallery', array(
+		'name'  => 'coletivo-slides',
+		'label' => esc_html__( 'Background slides', 'coletivo' ),
+	) );
+
+	// Only there the texts are always readable over the colors of the site.
+	if ( ! coletivo_is_block_mode() ) {
+		return;
+	}
+	foreach ( array(
+		'light'   => esc_html__( 'Light background', 'coletivo' ),
+		'dark'    => esc_html__( 'Dark background', 'coletivo' ),
+		'primary' => esc_html__( 'Primary color background', 'coletivo' ),
+	) as $name => $label ) {
+		register_block_style( 'core/group', array(
+			'name'  => 'coletivo-section-' . $name,
+			'label' => $label,
+		) );
+	}
 }
-add_action( 'init', 'coletivo_register_block_resources' );
+// After WordPress registers the patterns of the theme.
+add_action( 'init', 'coletivo_register_block_resources', 11 );
+
+/**
+ * Do not offer the products when there is no store.
+ */
+function coletivo_unregister_store_pattern() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		unregister_block_pattern( 'coletivo/store' );
+	}
+}
+add_action( 'init', 'coletivo_unregister_store_pattern', 11 );
+
+/**
+ * Load the script of what moves by itself, only in the pages that need it.
+ */
+function coletivo_enqueue_motion() {
+	if ( wp_script_is( 'coletivo-motion' ) ) {
+		return;
+	}
+	wp_enqueue_script( 'coletivo-motion', get_template_directory_uri() . '/assets/js/motion.js', array(), wp_get_theme( get_template() )->get( 'Version' ), array(
+		'strategy'  => 'defer',
+		'in_footer' => true,
+	) );
+	wp_localize_script( 'coletivo-motion', 'coletivoMotion', array(
+		'pause' => __( 'Pause the animations', 'coletivo' ),
+		'play'  => __( 'Play the animations', 'coletivo' ),
+		'speed' => max( 2000, absint( get_theme_mod( 'coletivo_hero_option_speed', 5000 ) ) ),
+	) );
+}
+
+/**
+ * Load the script when there is a gallery with the style "Background slides".
+ *
+ * @param string $content
+ * @param array  $block
+ * @return string
+ */
+function coletivo_gallery_slides( $content, $block ) {
+	if ( isset( $block['attrs']['className'] ) && false !== strpos( $block['attrs']['className'], 'is-style-coletivo-slides' ) ) {
+		coletivo_enqueue_motion();
+	}
+	return $content;
+}
+add_filter( 'render_block_core/gallery', 'coletivo_gallery_slides', 10, 2 );
+
+/**
+ * Words that change, in the texts with <span class="js-rotating">one|two</span>.
+ * The first one is printed, so it can be read without the script. In the PHP
+ * templates the script of the theme does it.
+ *
+ * @param string $content
+ * @return string
+ */
+function coletivo_rotating_words( $content ) {
+	if ( false === strpos( $content, 'js-rotating' ) || ! coletivo_is_block_template() ) {
+		return $content;
+	}
+	coletivo_enqueue_motion();
+	return preg_replace_callback( '#<span class="js-rotating">([^<]+)</span>#', function( $match ) {
+		$words = array_values( array_filter( array_map( 'trim', explode( '|', $match[1] ) ), 'strlen' ) );
+		return $words ? '<span class="rotating-words" data-words="' . esc_attr( implode( '|', $words ) ) . '">' . $words[0] . '</span>' : '';
+	}, $content );
+}
+add_filter( 'render_block_core/heading', 'coletivo_rotating_words' );
+add_filter( 'render_block_core/paragraph', 'coletivo_rotating_words' );
 
 /**
  * Get the pages that can be created from the patterns.

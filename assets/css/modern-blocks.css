@@ -272,3 +272,107 @@ p:is(.has-x-large-font-size, .has-xx-large-font-size) {
 	font-size: 1.25rem;
 	font-weight: 700;
 }
+
+/* Styles of the sections
+------------------------------*/
+.wp-block-group.is-style-coletivo-section-light {
+	background-color: var(--tint) !important;
+}
+
+.wp-block-group:is(.is-style-coletivo-section-dark, .is-style-coletivo-section-primary) {
+	--heading: #fff;
+	--text: #fff;
+	--primary-text: #fff;
+	--line: rgba(255, 255, 255, 0.3);
+	--tint: rgba(255, 255, 255, 0.1);
+	--surface: rgba(255, 255, 255, 0.08);
+	background-color: var(--wp--preset--color--secondary) !important;
+	color: #fff !important;
+}
+
+.wp-block-group.is-style-coletivo-section-primary {
+	--primary: #fff;
+	--on-primary: #10181b;
+	background-color: var(--wp--preset--color--primary) !important;
+}
+
+.wp-block-group:is(.is-style-coletivo-section-dark, .is-style-coletivo-section-primary) .is-style-coletivo-card:not(.has-background) {
+	background-color: var(--surface);
+}
+
+/* What has its own light background inside them keeps the dark texts. In the
+   dark mode these backgrounds are not light. */
+html:not(.is-dark) .wp-block-group:is(.is-style-coletivo-section-dark, .is-style-coletivo-section-primary) :is(.has-white-background-color, .has-light-background-color):not(.has-text-color) {
+	--heading: #10181b;
+	--text: #3b484d;
+	--primary: var(--wp--preset--color--secondary);
+	--on-primary: #fff;
+	--primary-text: #10181b;
+	--line: rgba(16, 24, 27, 0.2);
+	color: #3b484d;
+}
+
+:is(.is-style-coletivo-section-dark, .is-style-coletivo-section-primary) p a:not(.wp-element-button) {
+	text-decoration: underline;
+}
+
+.logos-grid .wp-block-image {
+	display: grid;
+	min-height: 80px;
+	margin: 0;
+	place-items: center start;
+}
+
+.logos-grid .wp-block-image img {
+	max-height: 72px;
+	border-radius: 0;
+	object-fit: contain;
+}
+
+/* Hero with several photos. In the editor the photos are shown side by side. */
+.hero-slides {
+	position: relative;
+	align-content: center;
+	isolation: isolate;
+}
+
+.is-style-coletivo-slides:not(.block-editor-block-list__block) {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	display: block;
+	width: auto;
+	max-width: none !important;
+	margin: 0 !important;
+}
+
+.is-style-coletivo-slides:not(.block-editor-block-list__block)::after {
+	position: absolute;
+	background: var(--wp--preset--color--secondary);
+	content: "";
+	inset: 0;
+	opacity: 0.7;
+}
+
+.is-style-coletivo-slides:not(.block-editor-block-list__block) > .wp-block-image.wp-block-image {
+	position: absolute;
+	width: 100% !important;
+	max-width: none;
+	height: 100%;
+	margin: 0;
+	inset: 0;
+	opacity: 0;
+	transition: opacity 1s;
+}
+
+.is-style-coletivo-slides:not(.block-editor-block-list__block, .is-playing) > .wp-block-image.wp-block-image:first-child,
+.is-style-coletivo-slides:not(.block-editor-block-list__block) > .wp-block-image.wp-block-image.is-current {
+	opacity: 1;
+}
+
+.is-style-coletivo-slides:not(.block-editor-block-list__block) > .wp-block-image.wp-block-image img {
+	width: 100%;
+	height: 100%;
+	border-radius: 0;
+	object-fit: cover;
+}
