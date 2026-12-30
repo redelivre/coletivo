@@ -30,7 +30,9 @@ function coletivo_protect_email_links( $html ) {
 	if ( ! is_string( $html ) || false === stripos( $html, 'mailto:' ) || ! coletivo_is_email_protected() || is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST && current_user_can( 'edit_posts' ) ) ) {
 		return $html;
 	}
-	return (string) preg_replace_callback( '#<a\b([^>]*?)\shref=(["\'])\s*mailto:(.*?)\2([^>]*)>(.*?)</a>#is', 'coletivo_protected_email_button', $html );
+	// The values between quotes are matched whole: they can have ">" and "href=".
+	$result = preg_replace_callback( '#(<a\s(?:[^>"\']|"[^"]*"|\'[^\']*\')*+>)(.*?)</a>#is', 'coletivo_protected_email_button', $html );
+	return is_string( $result ) ? $result : $html;
 }
 add_filter( 'render_block', 'coletivo_protect_email_links', 20 );
 add_filter( 'the_content', 'coletivo_protect_email_links', 20 );
@@ -39,11 +41,19 @@ add_filter( 'widget_text', 'coletivo_protect_email_links', 20 );
 /**
  * Get the button of an address.
  *
- * @param array $link Match with the attributes, the address and the text of the link.
- * @return string
+ * @param array $link Match with the whole link, its opening tag and its content.
+ * @return string The same link when it is not to an e-mail.
  */
 function coletivo_protected_email_button( $link ) {
-	$label = false === strpos( html_entity_decode( $link[5], ENT_QUOTES, 'UTF-8' ), '@' ) ? $link[5] : esc_html__( 'Show e-mail', 'coletivo' );
+	$tag = new WP_HTML_Tag_Processor( $link[1] );
+	if ( ! $tag->next_tag( 'a' ) ) {
+		return $link[0];
+	}
+	$href = trim( (string) $tag->get_attribute( 'href' ) );
+	if ( 0 !== stripos( $href, 'mailto:' ) ) {
+		return $link[0];
+	}
+	$label = false === strpos( html_entity_decode( $link[2], ENT_QUOTES, 'UTF-8' ), '@' ) ? $link[2] : esc_html__( 'Show e-mail', 'coletivo' );
 	// There are no scripts in the feeds.
 	if ( is_feed() ) {
 		return $label;
@@ -52,11 +62,20 @@ function coletivo_protected_email_button( $link ) {
 		'in_footer' => true,
 		'strategy'  => 'defer',
 	) );
-	$attributes = preg_replace( '/\s(?:target|rel|type)=(["\']).*?\1/i', '', $link[1] . $link[4] );
-	if ( ! preg_match( '/\sclass=/i', $attributes ) ) {
+	// The attributes are read and written one by one, never copied as text, so
+	// the quotes of a value can not open another attribute.
+	$attributes = '';
+	foreach ( (array) $tag->get_attribute_names_with_prefix( '' ) as $name ) {
+		if ( in_array( $name, array( 'href', 'target', 'rel', 'type', 'download', 'data-email' ), true ) ) {
+			continue;
+		}
+		$value       = $tag->get_attribute( $name );
+		$attributes .= ' ' . $name . ( true === $value ? '' : '="' . esc_attr( $value ) . '"' );
+	}
+	if ( null === $tag->get_attribute( 'class' ) ) {
 		$attributes .= ' class="email-link"';
 	}
-	$address = strrev( base64_encode( html_entity_decode( $link[3], ENT_QUOTES, 'UTF-8' ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- Only hides the address.
+	$address = strrev( base64_encode( substr( $href, strlen( 'mailto:' ) ) ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions -- Only hides the address.
 	return '<button type="button"' . $attributes . ' data-email="' . esc_attr( $address ) . '">' . $label . '</button>';
 }
 
