@@ -2,6 +2,13 @@
 CHANGELOG
 =========
 
+## 2.5
+* Dark mode for the Modern style: the owner of the site chooses if it opens light, dark or in automatic, following the device of the visitor. It works with page cache
+* Optional button in the header to change between light and dark, that remembers the choice of the visitor
+* Logo for the dark mode, in Customizer > Site Identity
+* The sections and blocks with their own background, and the pages made in page builders, keep their colors in the dark mode
+* Light animations when scrolling, without jQuery: appear, rise or grow. They also work in the Modern style and in the pages made of blocks, and respect the visitors who prefer less motion
+
 ## 2.4
 * Color palettes: eight ready combinations in Customizer > Theme Options > Global, for the Classic and Modern styles
 * Hero: text on the left, in the center or in a box, photo on the side and solid color without photo, in Customizer > Section: Hero > Hero Content Layout

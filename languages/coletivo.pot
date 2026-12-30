@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T18:52:01+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.4\n"
+"POT-Creation-Date: 2026-12-30T18:58:29+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -103,6 +103,7 @@ msgid "Secondary Color"
 msgstr ""
 
 #: functions.php:119
+#: inc/dark-mode.php:24
 msgid "Dark"
 msgstr ""
 
@@ -111,6 +112,7 @@ msgid "Gray"
 msgstr ""
 
 #: functions.php:129
+#: inc/dark-mode.php:23
 msgid "Light"
 msgstr ""
 
@@ -169,6 +171,31 @@ msgstr ""
 
 #: header.php:29
 msgid "Skip to content"
+msgstr ""
+
+#: inc/animations.php:23
+#: inc/variations.php:41
+msgid "Default of the style"
+msgstr ""
+
+#: inc/animations.php:24
+msgid "Appear"
+msgstr ""
+
+#: inc/animations.php:25
+msgid "Appear and rise"
+msgstr ""
+
+#: inc/animations.php:26
+msgid "Appear and grow"
+msgstr ""
+
+#: inc/animations.php:83
+msgid "Animation when scrolling"
+msgstr ""
+
+#: inc/animations.php:84
+msgid "Light animations, also in the pages with the Blocks template. They are not shown to visitors who prefer less motion."
 msgstr ""
 
 #: inc/block-patterns.php:20
@@ -583,7 +610,7 @@ msgid "Footer"
 msgstr ""
 
 #: inc/customizer/options.php:270
-#: inc/template-tags.php:1244
+#: inc/template-tags.php:1245
 msgid "Few Rights Reserved"
 msgstr ""
 
@@ -1641,6 +1668,38 @@ msgstr ""
 msgid "Hide site tagline"
 msgstr ""
 
+#: inc/dark-mode.php:25
+msgid "Automatic, same as the device of the visitor"
+msgstr ""
+
+#: inc/dark-mode.php:158
+msgid "Dark mode"
+msgstr ""
+
+#: inc/dark-mode.php:223
+msgid "The site opens in the mode"
+msgstr ""
+
+#: inc/dark-mode.php:224
+msgid "The sections and blocks with a background color chosen by you do not change."
+msgstr ""
+
+#: inc/dark-mode.php:231
+msgid "Let the visitor change between light and dark"
+msgstr ""
+
+#: inc/dark-mode.php:232
+msgid "Shows a button in the header. The choice of the visitor is remembered."
+msgstr ""
+
+#: inc/dark-mode.php:241
+msgid "Logo for the dark mode"
+msgstr ""
+
+#: inc/dark-mode.php:242
+msgid "Use it if your logo has dark letters."
+msgstr ""
+
 #: inc/dashboard.php:21
 #, php-format
 msgid "%1$s action required"
@@ -1856,86 +1915,86 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
-#: inc/template-tags.php:137
+#: inc/template-tags.php:138
 #, php-format
 msgid "Posted on %s"
 msgstr ""
 
-#: inc/template-tags.php:142
+#: inc/template-tags.php:143
 #, php-format
 msgid "by %s"
 msgstr ""
 
 #. translators: used between list items, there is a space after the comma
-#: inc/template-tags.php:161
-#: inc/template-tags.php:167
+#: inc/template-tags.php:162
+#: inc/template-tags.php:168
 msgid ", "
 msgstr ""
 
-#: inc/template-tags.php:163
+#: inc/template-tags.php:164
 #, php-format
 msgid "Posted in %1$s"
 msgstr ""
 
-#: inc/template-tags.php:169
+#: inc/template-tags.php:170
 #, php-format
 msgid "Tagged %1$s"
 msgstr ""
 
-#: inc/template-tags.php:175
+#: inc/template-tags.php:176
 msgid "Leave a comment"
 msgstr ""
 
-#: inc/template-tags.php:175
+#: inc/template-tags.php:176
 msgid "1 Comment"
 msgstr ""
 
-#: inc/template-tags.php:175
+#: inc/template-tags.php:176
 msgid "% Comments"
 msgstr ""
 
-#: inc/template-tags.php:246
+#: inc/template-tags.php:247
 msgid "Pingback:"
 msgstr ""
 
-#: inc/template-tags.php:246
+#: inc/template-tags.php:247
 msgid "(Edit)"
 msgstr ""
 
-#: inc/template-tags.php:265
+#: inc/template-tags.php:266
 msgid "Post author"
 msgstr ""
 
 #. translators: 1: date, 2: time
-#: inc/template-tags.php:271
+#: inc/template-tags.php:272
 #, php-format
 msgid "%1$s"
 msgstr ""
 
-#: inc/template-tags.php:273
+#: inc/template-tags.php:274
 msgid "Reply"
 msgstr ""
 
-#: inc/template-tags.php:274
+#: inc/template-tags.php:275
 msgid "Edit"
 msgstr ""
 
-#: inc/template-tags.php:279
+#: inc/template-tags.php:280
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
 #. translators: %s: logo or name of the developer
-#: inc/template-tags.php:1232
+#: inc/template-tags.php:1233
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: inc/template-tags.php:1250
+#: inc/template-tags.php:1251
 #, php-format
 msgid "%2$s %1$s"
 msgstr ""
 
-#: inc/template-tags.php:1252
+#: inc/template-tags.php:1253
 #, php-format
 msgid "Proudly Powered by %1$s"
 msgstr ""
@@ -1990,10 +2049,6 @@ msgstr ""
 
 #: inc/variations.php:30
 msgid "Graphite"
-msgstr ""
-
-#: inc/variations.php:41
-msgid "Default of the style"
 msgstr ""
 
 #: inc/variations.php:45

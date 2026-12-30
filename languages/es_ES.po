@@ -2330,3 +2330,42 @@ msgstr "Aspecto"
 msgid "The photo on the side works in the Layout 1."
 msgstr "La foto al lado funciona en el Diseño 1."
 
+msgid "Appear"
+msgstr "Aparecer"
+
+msgid "Appear and rise"
+msgstr "Aparecer y subir"
+
+msgid "Appear and grow"
+msgstr "Aparecer y crecer"
+
+msgid "Animation when scrolling"
+msgstr "Animación al desplazarse"
+
+msgid "Light animations, also in the pages with the Blocks template. They are not shown to visitors who prefer less motion."
+msgstr "Animaciones ligeras, también en las páginas con la plantilla Bloques. No se muestran a quienes prefieren menos movimiento."
+
+msgid "Automatic, same as the device of the visitor"
+msgstr "Automático, según el dispositivo del visitante"
+
+msgid "Dark mode"
+msgstr "Modo oscuro"
+
+msgid "The site opens in the mode"
+msgstr "El sitio se abre en el modo"
+
+msgid "The sections and blocks with a background color chosen by you do not change."
+msgstr "Las secciones y los bloques con un color de fondo elegido por ti no cambian."
+
+msgid "Let the visitor change between light and dark"
+msgstr "Permitir que el visitante cambie entre claro y oscuro"
+
+msgid "Shows a button in the header. The choice of the visitor is remembered."
+msgstr "Muestra un botón en la cabecera. La elección del visitante queda guardada."
+
+msgid "Logo for the dark mode"
+msgstr "Logotipo para el modo oscuro"
+
+msgid "Use it if your logo has dark letters."
+msgstr "Úsalo si tu logotipo tiene letras oscuras."
+

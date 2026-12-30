@@ -11,7 +11,7 @@ by Fame Themes.
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 2.4
+* Stable tag: 2.5
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ You can also change the section ID by going to Customizer -> Section: About ( fo
 ### How to change the look of the site?
 
 In Customizer > Theme Options > Global choose the style (Classic or Modern), a color palette and the look of the cards. The layout and the button of the header are in Theme Options > Header, and the look of the Hero in Section: Hero > Hero Content Layout.
+
+### How to use the dark mode?
+
+With the Modern style, choose in Customizer > Theme Options > Global how the site opens: light, dark or automatic. You can also let the visitors change it with a button in the header. If your logo has dark letters, add another one for the dark mode in Site Identity.
 
 ### How to build a page with blocks?
 

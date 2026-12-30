@@ -2437,6 +2437,45 @@ msgstr "Visual"
 msgid "The photo on the side works in the Layout 1."
 msgstr "A foto ao lado funciona no Layout 1."
 
+msgid "Appear"
+msgstr "Aparecer"
+
+msgid "Appear and rise"
+msgstr "Aparecer e subir"
+
+msgid "Appear and grow"
+msgstr "Aparecer e crescer"
+
+msgid "Animation when scrolling"
+msgstr "Animação ao rolar a página"
+
+msgid "Light animations, also in the pages with the Blocks template. They are not shown to visitors who prefer less motion."
+msgstr "Animações leves, também nas páginas com o modelo Blocos. Não aparecem para quem prefere menos movimento."
+
+msgid "Automatic, same as the device of the visitor"
+msgstr "Automático, conforme o aparelho do visitante"
+
+msgid "Dark mode"
+msgstr "Modo escuro"
+
+msgid "The site opens in the mode"
+msgstr "O site abre no modo"
+
+msgid "The sections and blocks with a background color chosen by you do not change."
+msgstr "As seções e os blocos com cor de fundo escolhida por você não mudam."
+
+msgid "Let the visitor change between light and dark"
+msgstr "Deixar o visitante trocar entre claro e escuro"
+
+msgid "Shows a button in the header. The choice of the visitor is remembered."
+msgstr "Mostra um botão no cabeçalho. A escolha do visitante fica guardada."
+
+msgid "Logo for the dark mode"
+msgstr "Logo para o modo escuro"
+
+msgid "Use it if your logo has dark letters."
+msgstr "Use se o seu logo tiver letras escuras."
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 
