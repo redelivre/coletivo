@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( array('list-article', 'clearfix') ); ?>>
 
+	<?php if ( coletivo_has_list_thumb() ) : ?>
 	<div class="list-article-thumb">
 		<a href="<?php echo esc_url( get_permalink() ); ?>" tabindex="-1" aria-hidden="true">
 			<?php
@@ -25,6 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			?>
 		</a>
 	</div>
+	<?php endif; ?>
 
 	<div class="list-article-content">
 		<div class="list-article-meta">

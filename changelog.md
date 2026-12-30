@@ -9,6 +9,7 @@ CHANGELOG
 * New style for the blocks of categories, tags and terms: Pills
 * New patterns: Blog with categories, and the Blog page, also in Appearance > Coletivo Theme
 * The cards of the lists of posts in blocks have the same height
+* In the Modern style, the lists of posts do not show the gray image when no post of the page has a featured image
 
 ## 3.0
 * Site Editor: the header, the footer and the templates can be changed with blocks. It is off until it is turned on in Appearance > Coletivo Theme, can be tried before without changing the site, and can be turned off at any time. The sites that do not turn it on do not change

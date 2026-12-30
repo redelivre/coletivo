@@ -351,3 +351,17 @@ function coletivo_logo_width_style() {
 	}
 }
 add_action( 'wp_head', 'coletivo_logo_width_style', 101 );
+
+/**
+ * Check if the lists of posts show the space of the image. In the Modern
+ * style it is left out when no post of the page has a featured image.
+ *
+ * @return bool
+ */
+function coletivo_has_list_thumb() {
+	global $wp_query;
+	if ( has_post_thumbnail() || ! coletivo_is_modern_style() || ! is_main_query() || ! in_the_loop() ) {
+		return true;
+	}
+	return (bool) array_filter( $wp_query->posts, 'has_post_thumbnail' );
+}
