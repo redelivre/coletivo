@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_service_id       = get_theme_mod( 'coletivo_services_id', esc_html__('services', 'coletivo') );
 $coletivo_service_disable  = get_theme_mod( 'coletivo_services_disable' ) == 1 ? true : false;
 $coletivo_service_title    = get_theme_mod( 'coletivo_services_title', esc_html__('Our Services', 'coletivo' ));
@@ -14,14 +18,14 @@ if ( ! empty( $page_ids ) ) {
     ?>
     <?php if (!$coletivo_service_disable) : ?>
         <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-        <section id="<?php if ($coletivo_service_id != '') echo $coletivo_service_id; ?>" <?php do_action('coletivo_section_atts', 'services'); ?>
+        <section id="<?php if ($coletivo_service_id != '') echo esc_attr( $coletivo_service_id ); ?>" <?php do_action('coletivo_section_atts', 'services'); ?>
                  class="<?php echo esc_attr(apply_filters('coletivo_section_class', 'section-services section-padding section-meta onepage-section', 'services')); ?>">
         <?php } ?>
             <?php do_action('coletivo_section_before_inner', 'services'); ?>
             <div class="container">
                 <?php if ( $coletivo_service_title ||  $coletivo_service_subtitle || $desc ){ ?>
                 <div class="section-title-area">
-                    <?php if ($coletivo_service_subtitle != '') echo '<h5 class="section-subtitle">' . esc_html($coletivo_service_subtitle) . '</h5>'; ?>
+                    <?php if ($coletivo_service_subtitle != '') echo '<h5 class="section-subtitle" role="presentation">' . esc_html($coletivo_service_subtitle) . '</h5>'; ?>
                     <?php if ($coletivo_service_title != '') echo '<h2 class="section-title">' . esc_html($coletivo_service_title) . '</h2>'; ?>
                     <?php if ( $desc ) {
                         echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';
@@ -65,11 +69,7 @@ if ( ! empty( $page_ids ) ) {
                                 }
                             } else if ( $settings['icon'] ) {
                                 $settings['icon'] = trim( $settings['icon'] );
-                                //Get Set social icons
-                                if ( $settings['icon'] != '' && strpos($settings['icon'], 'fa') !== 0) {
-                                     $settings['icon'] = 'fa-' . $settings['icon'];
-                                }
-                                $media = '<div class="service-image"><i class="fa '.esc_attr( $settings['icon'] ).' fa-5x"></i></div>';
+                                $media = '<div class="service-image"><i aria-hidden="true" class="'.esc_attr( coletivo_icon_class( $settings['icon'] ) ).' fa-5x"></i></div>';
                             }
 
                             $classes = 'col-sm-6 col-lg-'.$layout;
@@ -101,7 +101,7 @@ if ( ! empty( $page_ids ) ) {
                                         echo $media;
                                     } ?>
                                     <div class="service-content">
-                                        <h4 class="service-title"><?php the_title(); ?></h4>
+                                        <h4 class="service-title" aria-level="3"><?php the_title(); ?></h4>
                                         <?php the_excerpt(); ?>
                                     </div>
                                 </div>

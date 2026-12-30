@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $id       = get_theme_mod( 'coletivo_gallery_id', esc_html__('gallery', 'coletivo') );
 $disable  = get_theme_mod( 'coletivo_gallery_disable', 1 ) ==  1 ? true : false;
 $title    = get_theme_mod( 'coletivo_gallery_title', esc_html__('Gallery', 'coletivo' ));
@@ -20,7 +24,7 @@ $layout = get_theme_mod( 'coletivo_gallery_layout', 'default' );
     <div class="g-layout-<?php echo esc_attr( $layout ); ?> container">
         <?php if ( $title || $subtitle || $desc ){ ?>
             <div class="section-title-area">
-                <?php if ($subtitle != '') echo '<h5 class="section-subtitle">' . esc_html($subtitle) . '</h5>'; ?>
+                <?php if ($subtitle != '') echo '<h5 class="section-subtitle" role="presentation">' . esc_html($subtitle) . '</h5>'; ?>
                 <?php if ($title != '') echo '<h2 class="section-title">' . esc_html($title) . '</h2>'; ?>
                 <?php if ( $desc ) {
                     echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';
@@ -38,7 +42,7 @@ $layout = get_theme_mod( 'coletivo_gallery_layout', 'default' );
         if ( $readmore_link ) {
         ?>
         <div class="all-gallery">
-            <a class="btn btn-theme-primary btn-lg" href="<?php echo esc_attr( $readmore_link ); ?>"><?php echo esc_html( $readmore_text ); ?></a>
+            <a class="btn btn-theme-primary btn-lg" href="<?php echo esc_url( $readmore_link ); ?>"><?php echo esc_html( $readmore_text ); ?></a>
         </div>
         <?php } ?>
 

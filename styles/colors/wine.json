@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Wine",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "primary",
+					"name": "Primary",
+					"color": "#9b2c4e"
+				},
+				{
+					"slug": "secondary",
+					"name": "Secondary",
+					"color": "#2b1020"
+				},
+				{
+					"slug": "dark",
+					"name": "Dark",
+					"color": "#10181b"
+				},
+				{
+					"slug": "gray",
+					"name": "Gray",
+					"color": "#5b686d"
+				},
+				{
+					"slug": "light",
+					"name": "Light",
+					"color": "#f8f0f3"
+				},
+				{
+					"slug": "white",
+					"name": "White",
+					"color": "#ffffff"
+				}
+			]
+		}
+	}
+}

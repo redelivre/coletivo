@@ -1,0 +1,37 @@
+/* Modern style: text in the editors, after modern-blocks.css. */
+body {
+	color: var(--text);
+	font-family: var(--font-text);
+	font-size: 17px;
+	line-height: 1.65;
+}
+
+h1, h2, h3, h4, h5, h6, .editor-post-title__input {
+	color: var(--heading);
+	font-family: var(--font-title);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.15;
+	text-transform: none;
+}
+
+a {
+	color: var(--primary-text);
+}
+
+/* Quotes of the classic editor. */
+.mce-content-body blockquote {
+	margin: 20px 0;
+	padding: 30px;
+	border-left: 3px solid var(--primary);
+	background: #f8f9f9;
+	color: inherit;
+	font-size: inherit;
+	font-weight: 400;
+	line-height: inherit;
+}
+
+/* The sections touch each other, as in the Blocks template. */
+[data-align="full"] {
+	margin-block: 0;
+}

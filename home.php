@@ -10,17 +10,21 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $blog_style = get_theme_mod( 'coletivo_blog_page_style', 'grid' );
 $container_class = 'container';
 if ( 'list' === $blog_style ) {
-	$container_class = 'container right-sidebar';
+	$container_class = 'container ' . coletivo_get_sidebar_class();
 }
 get_header(); ?>
 
 	<div id="content" class="site-content">
-	<div class="page-header">
+	<div class="page-header" role="region" aria-labelledby="page-title">
 		<div class="container">
-			<h1 class="page-title"><?php single_post_title(); ?></h1>
+			<h1 id="page-title" class="page-title"><?php single_post_title(); ?></h1>
 		</div>
 	</div><!-- container -->
 	
@@ -34,11 +38,6 @@ get_header(); ?>
 
 				<?php if ( have_posts() ) : ?>
 
-					<?php if ( is_home() && ! is_front_page() ) : ?>
-						<header>
-							<h1 class="page-title screen-reader-text"><?php single_post_title(); ?></h1>
-						</header>
-					<?php endif; ?>
 
 					<?php
 					/* Start the Loop */

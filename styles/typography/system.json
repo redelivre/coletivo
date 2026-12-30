@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "System fonts",
+	"settings": {
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "title",
+					"name": "System",
+					"fontFamily": "system-ui, sans-serif"
+				},
+				{
+					"slug": "text",
+					"name": "System",
+					"fontFamily": "system-ui, sans-serif"
+				}
+			]
+		}
+	}
+}

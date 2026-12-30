@@ -12,6 +12,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 	
 	<?php if ( function_exists( 'coletivo_breadcrumb' ) ) : ?>
@@ -19,7 +23,7 @@ get_header(); ?>
 	<?php endif; ?>
 
 	<div id="content" class="site-content">
-		<div id="content-inside" class="container right-sidebar">
+		<div id="content-inside" class="container <?php echo esc_attr( coletivo_get_sidebar_class() ); ?>">
 			<div id="primary" class="content-area">
 				<main id="main" class="site-main" role="main">
 

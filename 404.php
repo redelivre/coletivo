@@ -7,13 +7,17 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
-	<div id="content" class="site-content">
+	<main id="content" class="site-content" role="main">
 		<div id="content-inside" class="container no-sidebar">
 				<h1 class="fullheader-title">404</h1>
 				<h2 class="page-title"><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'coletivo' ); ?></h2>
 			<div id="primary" class="content-area">
-				<main id="main" class="site-main" role="main">
+				<div id="main" class="site-main">
 
 					<section class="error-404 not-found">
 
@@ -46,10 +50,10 @@ get_header(); ?>
 						</div><!-- .page-content -->
 					</section><!-- .error-404 -->
 
-				</main><!-- #main -->
+				</div><!-- #main -->
 			</div><!-- #primary -->
 
 		</div><!--#content-inside -->
-	</div><!-- #content -->
+	</main><!-- #content -->
 	
 <?php get_footer(); ?>

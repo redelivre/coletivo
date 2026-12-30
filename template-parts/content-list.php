@@ -6,21 +6,27 @@
  *
  * @package coletivo
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 ?>
 
 <article id="post-<?php the_ID(); ?>" <?php post_class( array('list-article', 'clearfix') ); ?>>
 
+	<?php if ( coletivo_has_list_thumb() ) : ?>
 	<div class="list-article-thumb">
-		<a href="<?php echo esc_url( get_permalink() ); ?>">
+		<a href="<?php echo esc_url( get_permalink() ); ?>" tabindex="-1" aria-hidden="true">
 			<?php
 			if ( has_post_thumbnail( ) ) {
 				the_post_thumbnail( 'coletivo-blog-small' );
 			} else {
-				echo '<img alt="" src="'. get_template_directory_uri() . '/assets/images/placholder2.png' .'">';
+				echo '<img alt="" src="'. esc_url( get_template_directory_uri() . '/assets/images/placholder2.png' ) .'">';
 			}
 			?>
 		</a>
 	</div>
+	<?php endif; ?>
 
 	<div class="list-article-content">
 		<div class="list-article-meta">

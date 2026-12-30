@@ -6,18 +6,16 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 
 	<div id="content" class="site-content">
-		<div class="page-header">
-			<div class="container">
-				<header class="entry-header">
-					<?php the_title( '<h1 class="page-title">', '</h1>' ); ?>
-				</header><!-- .entry-header -->
-			</div>
-		</div>
+		<?php coletivo_page_title( 'h1', 'page-title', '<div class="page-header" role="region" aria-labelledby="page-title"><div class="container"><div class="entry-header">', '</div></div></div>' ); ?>
 		<?php echo coletivo_breadcrumb(); ?>
-		<div id="content-inside" class="container right-sidebar">
+		<div id="content-inside" class="container <?php echo esc_attr( coletivo_get_sidebar_class() ); ?>">
 			<div id="primary" class="content-area">
 				<main id="main" class="site-main" role="main">
 

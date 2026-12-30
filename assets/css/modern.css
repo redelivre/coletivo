@@ -1,0 +1,802 @@
+/*
+ * Modern style of the Coletivo theme, loaded after style.css and modern-blocks.css.
+ * The colors and fonts are printed as variables by inc/theme-style.php.
+ */
+/* Text
+------------------------------*/
+body.style-modern {
+	color: var(--text);
+	font-family: var(--font-text);
+	font-size: 1.0625rem;
+	line-height: 1.65;
+}
+
+.style-modern h1, .style-modern h2, .style-modern h3, .style-modern h4, .style-modern h5, .style-modern h6 {
+	color: var(--heading);
+	font-family: var(--font-title);
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.15;
+	text-transform: none;
+	text-wrap: balance;
+}
+
+/* Without specificity, so the colors of the menu and of the sections are kept. */
+:where(.style-modern) a {
+	color: var(--primary-text);
+	text-underline-offset: 0.2em;
+}
+
+.style-modern :focus-visible {
+	outline: 3px solid var(--primary);
+	outline-offset: 3px;
+}
+
+/* Buttons and fields
+------------------------------*/
+.style-modern .btn,
+.style-modern input[type="submit"], .style-modern input[type="reset"],
+.style-modern.woocommerce a.button, .style-modern .woocommerce a.button,
+.style-modern.woocommerce button.button, .style-modern .woocommerce button.button {
+	padding: 0.8em 1.5em;
+	border-radius: 999px;
+	box-shadow: none;
+	font-family: var(--font-text);
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-transform: none;
+	transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.style-modern .btn-theme-primary, .style-modern input[type="submit"],
+.style-modern.woocommerce a.button, .style-modern .woocommerce a.button,
+.style-modern.woocommerce button.button, .style-modern .woocommerce button.button {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.style-modern .btn-theme-primary:hover, .style-modern .btn-theme-primary:focus, .style-modern input[type="submit"]:hover,
+.style-modern.woocommerce a.button:hover, .style-modern .woocommerce a.button:hover,
+.style-modern.woocommerce button.button:hover, .style-modern .woocommerce button.button:hover {
+	background: var(--secondary);
+	color: var(--on-secondary);
+	filter: none;
+}
+
+.style-modern input[type="text"], .style-modern input[type="email"], .style-modern input[type="url"], .style-modern input[type="tel"],
+.style-modern input[type="password"], .style-modern input[type="search"], .style-modern input[type="number"], .style-modern textarea, .style-modern select {
+	padding: 0.75em 1em;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-small);
+	background-color: #fff;
+	color: var(--heading);
+	box-shadow: none;
+}
+
+.style-modern .wpcf7-form {
+	font-size: 1rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Header
+------------------------------*/
+.style-modern .site-branding .site-title, .style-modern .site-branding .site-text-logo {
+	font-family: var(--font-title);
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+
+.style-modern .site-header.header-fixed {
+	box-shadow: 0 1px 0 var(--line);
+}
+
+.style-modern .site-content {
+	border-top: 0;
+}
+
+.style-modern .coletivo-menu a {
+	font-family: var(--font-text);
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.style-modern .coletivo-menu ul {
+	overflow: visible;
+	padding: 8px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-small);
+	background: #fff;
+	box-shadow: 0 12px 32px color-mix(in srgb, var(--secondary) 14%, transparent);
+}
+
+.style-modern .coletivo-menu ul li a {
+	border-top: 0;
+	border-radius: 6px;
+	color: var(--text);
+	font-size: 0.9375rem;
+}
+
+.style-modern .coletivo-menu ul li a:hover {
+	background: var(--tint);
+	color: var(--primary-text);
+}
+
+@media screen and (max-width: 1140px) {
+	.style-modern .coletivo-menu.coletivo-menu-mobile ul {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.style-modern .coletivo-menu.coletivo-menu-mobile a {
+		color: var(--heading);
+		font-size: 1.0625rem;
+	}
+}
+
+/* Sections
+------------------------------*/
+.style-modern .section-padding {
+	padding: var(--section-space) 0;
+}
+
+.style-modern .section-meta {
+	background-color: var(--tint);
+}
+
+.style-modern .section-title-area {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	max-width: 46rem;
+	margin-bottom: clamp(2rem, 4vw, 3.5rem);
+	text-align: left;
+}
+
+.style-modern .section-title-area .section-title {
+	font-size: clamp(2rem, 4.2vw, 3.25rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	line-height: 1.05;
+	text-transform: none;
+}
+
+/* The subtitle is read after the title, as an introduction. */
+.style-modern .section-title-area .section-subtitle {
+	order: 1;
+	margin: 0;
+	color: var(--text);
+	font-family: var(--font-text);
+	font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.5;
+	text-transform: none;
+	text-wrap: pretty;
+}
+
+.style-modern .section-title-area .section-desc {
+	order: 2;
+	margin-top: 0;
+	font-size: 1.0625rem;
+}
+
+.style-modern .section-inverse .section-title, .style-modern .section-inverse .section-subtitle,
+.style-modern .has-section-color .section-title-area .section-title, .style-modern .has-section-color .section-title-area .section-subtitle,
+.style-modern .has-section-color :is(h1, h2, h3, h4, h5, h6), .style-modern .section-featuredpage :is(.section-title, .section-subtitle, .section-desc) {
+	color: inherit;
+}
+
+.style-modern .section-featuredpage {
+	color: #fff;
+}
+
+.style-modern :is(.all-news, .all-portfolio), .style-modern .section-store .all-products {
+	padding-top: 2.5rem;
+	margin-top: 0;
+	text-align: left;
+}
+
+/* Hero
+------------------------------*/
+.style-modern .hero-slideshow-normal .container {
+	padding: clamp(6rem, 15vw, 12rem) 0.75rem clamp(4rem, 8vw, 7rem);
+}
+
+/* Darker behind the text, so the photo stays visible on the other side. */
+.style-modern .hero-slideshow-wrapper::before {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	background: linear-gradient(80deg, color-mix(in srgb, var(--secondary) 88%, transparent) 15%, transparent 85%);
+	content: "";
+}
+
+.style-modern .hero__content {
+	text-shadow: none;
+	text-transform: none;
+}
+
+.style-modern .hero-content-style1 {
+	max-width: 50rem;
+	text-align: left;
+}
+
+.style-modern .hero__content :is(h1, h2, h3, h4, h5, h6) {
+	color: #fff;
+	text-transform: none;
+}
+
+.style-modern .hero-content-style1 h2, .style-modern .hero-content-style2 h1 {
+	margin: 0 0 1.5rem;
+	font-size: clamp(2.75rem, 7vw, 5.25rem);
+	font-weight: 700;
+	letter-spacing: -0.035em;
+	line-height: 1;
+	text-shadow: none;
+}
+
+.style-modern .hero-content-style1 p {
+	max-width: 36rem;
+	margin: 0 0 2rem;
+	color: rgba(255, 255, 255, 0.88);
+	font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+	font-style: normal;
+	font-weight: 400;
+	letter-spacing: 0;
+	line-height: 1.5;
+	text-align: left;
+	text-shadow: none;
+}
+
+.style-modern .hero-content-style1 p strong {
+	letter-spacing: 0;
+}
+
+.style-modern .hero__content a.btn {
+	margin: 0 0.5rem 0.75rem 0;
+	padding: 0.9em 1.7em;
+	font-size: 1.0625rem;
+}
+
+.style-modern .hero__content .btn-theme-primary:hover, .style-modern .hero__content .btn-theme-primary:focus {
+	background: #fff;
+	color: var(--heading);
+}
+
+/* Features
+------------------------------*/
+.style-modern .feature-item {
+	min-height: 0;
+	margin-bottom: 2rem;
+	text-align: left;
+}
+
+.style-modern .feature-media {
+	margin-bottom: 1.25rem;
+	text-align: left;
+}
+
+.style-modern .feature-media .fa-stack {
+	display: grid;
+	width: 60px;
+	height: 60px;
+	border-radius: var(--radius);
+	background: var(--primary);
+	font-size: 1.625rem;
+	line-height: 1;
+	place-items: center;
+}
+
+.style-modern .feature-media .fa-stack .icon-background-default {
+	display: none;
+}
+
+.style-modern .feature-media .feature-icon {
+	position: static;
+	width: auto;
+	color: var(--on-primary);
+	line-height: 1;
+}
+
+.style-modern .feature-item h4 {
+	margin-bottom: 0.5rem;
+	font-size: 1.375rem;
+}
+
+/* Services
+------------------------------*/
+.style-modern .section-services .service-item {
+	height: calc(100% - 24px);
+	margin-bottom: 24px;
+	padding: 2rem;
+	border-radius: var(--radius);
+	box-shadow: none;
+	transition: box-shadow 0.2s;
+}
+
+.style-modern .section-services .service-item:hover {
+	box-shadow: 0 0 0 2px var(--primary);
+}
+
+.style-modern .section-services .service-item .service-image i {
+	color: var(--primary);
+	font-size: 2.5rem;
+}
+
+.style-modern .section-services .service-item .service-title {
+	font-size: 1.375rem;
+}
+
+.style-modern .section-services .service-item .service-content p {
+	color: var(--text);
+	font-size: 1rem;
+}
+
+.style-modern .section-services .service-item img {
+	border-radius: var(--radius-small);
+}
+
+/* Counter
+------------------------------*/
+.style-modern .section-counter {
+	background-color: var(--secondary);
+	color: var(--on-secondary);
+}
+
+.style-modern .section-counter .section-title-area :is(.section-title, .section-subtitle) {
+	color: inherit;
+}
+
+.style-modern .counter-list {
+	justify-content: flex-start;
+	gap: 2.5rem;
+	text-align: left;
+}
+
+.style-modern .counter-number {
+	font-family: var(--font-title);
+	font-size: clamp(3rem, 6vw, 5rem);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.04em;
+	line-height: 1;
+}
+
+.style-modern .counter-title {
+	padding-top: 0.75rem;
+	border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	font-size: 1.0625rem;
+}
+
+/* Posts, portfolio and gallery
+------------------------------*/
+.style-modern .post-card-thumb {
+	display: block;
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+
+.style-modern .post-card-thumb img {
+	aspect-ratio: 4 / 3;
+	transition: transform 0.4s;
+}
+
+.style-modern .post-card:hover .post-card-thumb img {
+	transform: scale(1.03);
+}
+
+.style-modern .post-card-title {
+	margin: 1.25rem 0 0.5rem;
+	font-size: 1.375rem;
+}
+
+.style-modern .post-card-title a, .style-modern .entry-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.style-modern .post-card-title a:hover, .style-modern .entry-title a:hover {
+	text-decoration: underline;
+}
+
+.style-modern .posts-grid .post-card {
+	border-radius: var(--radius);
+}
+
+.style-modern .posts-grid .post-card-content {
+	padding: 5rem 1.5rem 1.25rem;
+	pointer-events: none;
+}
+
+.style-modern .posts-grid .post-card-title {
+	margin: 0;
+	color: #fff;
+}
+
+.style-modern .list-article-thumb img, .style-modern .section-gallery .g-item .inner-content {
+	border-radius: var(--radius-small);
+}
+
+.style-modern .section-gallery .g-item .inner-content {
+	display: block;
+	overflow: hidden;
+}
+
+.style-modern :is(.list-article-meta, .entry-meta, .entry-footer) {
+	font-size: 0.9375rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Store
+------------------------------*/
+.style-modern ul.products li.product a img {
+	border-radius: var(--radius);
+}
+
+.style-modern ul.products li.product .woocommerce-loop-product__title {
+	font-size: 1.125rem;
+}
+
+.style-modern div.product .price.price, .style-modern ul.products li.product .price {
+	color: var(--heading);
+	font-weight: 600;
+}
+
+.style-modern div.product > .onsale {
+	top: 12px;
+	left: 12px;
+}
+
+.style-modern ul.products li.product .onsale {
+	top: 12px;
+	right: 12px;
+	left: auto;
+}
+
+.style-modern div.product .onsale.onsale {
+	min-width: 0;
+	min-height: 0;
+	margin: 0;
+	padding: 0.3em 0.8em;
+	border-radius: 999px;
+	background: var(--secondary);
+	color: var(--on-secondary);
+	font-size: 0.875rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.style-modern #respond input#submit#submit {
+	padding: 0.8em 1.5em;
+	border-radius: 999px;
+	background: var(--primary);
+	color: var(--on-primary);
+	font-size: 1rem;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-transform: none;
+}
+
+.style-modern #respond input#submit#submit:hover {
+	background: var(--secondary);
+	color: var(--on-secondary);
+}
+
+.style-modern div.product .woocommerce-product-gallery img {
+	border-radius: var(--radius);
+}
+
+/* Team
+------------------------------*/
+.style-modern .team-members.row {
+	margin: 0 -12px;
+}
+
+.style-modern .section-team .team-member {
+	margin-bottom: 2rem;
+	padding: 0 12px;
+}
+
+.style-modern .team-member .member-thumb {
+	width: fit-content;
+	max-width: 100%;
+	margin-bottom: 1rem;
+	border-radius: var(--radius);
+}
+
+.style-modern .team-member .member-info {
+	text-align: left;
+}
+
+.style-modern .team-member .member-name {
+	margin-bottom: 0.25rem;
+	font-size: 1.25rem;
+	letter-spacing: -0.01em;
+}
+
+.style-modern .team-member .member-name::after {
+	display: none;
+}
+
+.style-modern .team-member .member-position {
+	font-size: 1rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Contact
+------------------------------*/
+.style-modern .section-contact .address-contact .address-content {
+	padding-left: 60px;
+	font-style: normal;
+}
+
+.style-modern .section-contact .address-contact {
+	min-height: 44px;
+	margin-bottom: 1.25rem;
+}
+
+.style-modern .section-contact .address-contact .fa-stack {
+	display: grid;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--radius-small);
+	background: var(--primary);
+	line-height: 1;
+	place-items: center;
+}
+
+.style-modern .section-contact .address-contact .fa-stack-2x {
+	display: none;
+}
+
+.style-modern .section-contact .address-contact .fa-inverse {
+	position: static;
+	color: var(--on-primary);
+}
+
+/* Page builders
+------------------------------*/
+.style-modern .coletivo-font-color :is(h1, h2, h3, h4, h5, h6, .widget-title) {
+	color: inherit;
+}
+
+/* Buttons without the options of the builder keep the shape of the theme. */
+.style-modern .elementor-button, .style-modern .fl-builder-content a.fl-button {
+	border-radius: 999px;
+}
+
+.style-modern .fl-builder-content a.fl-button {
+	border-color: var(--primary);
+	background: var(--primary);
+}
+
+.style-modern .fl-builder-content a.fl-button, .style-modern .fl-builder-content a.fl-button * {
+	color: var(--on-primary);
+}
+
+.style-modern .fl-builder-content a.fl-button:hover {
+	border-color: var(--secondary);
+	background: var(--secondary);
+}
+
+.style-modern .fl-builder-content a.fl-button:hover, .style-modern .fl-builder-content a.fl-button:hover * {
+	color: var(--on-secondary);
+}
+
+/* Page template: Blocks
+------------------------------*/
+.style-modern .blocks-page .wp-block-button .wp-block-button__link {
+	border-radius: 999px;
+}
+
+.style-modern .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background-color: var(--primary);
+}
+
+.style-modern .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-text-color) {
+	color: var(--on-primary);
+}
+
+.style-modern .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background-color: var(--secondary);
+	color: var(--on-secondary);
+}
+
+/* The hover color must differ from the dark sections. */
+.style-modern .has-secondary-background-color .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover,
+.style-modern .wp-block-cover .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background-color: #fff;
+	color: var(--heading);
+}
+
+/* Pages and sidebar
+------------------------------*/
+.style-modern .fullheader-title.fullheader-title {
+	font-size: clamp(2.25rem, 5vw, 3.75rem);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+	text-transform: none;
+}
+
+.style-modern .page-header {
+	border: 0;
+	background: var(--tint);
+}
+
+.style-modern .entry-content > * + :is(h2, h3, h4) {
+	margin-top: 2.5rem;
+}
+
+.style-modern .page-header .page-title {
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+
+.style-modern .widget-title.widget-title {
+	font-size: 1.125rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.style-modern #secondary .widget_nav_menu ul.menu li a {
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.style-modern :is(.entry-title, .page-title, .post-card-title) {
+	font-family: var(--font-title);
+}
+
+.style-modern .page-header .entry-title {
+	font-size: clamp(1.75rem, 3vw, 2.5rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	text-transform: none;
+}
+
+.style-modern .nav-links a {
+	padding: 0.6em 1.2em;
+	border-radius: 999px;
+	background: var(--secondary);
+	color: var(--on-secondary);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-transform: none;
+}
+
+.style-modern .nav-links a:hover {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+
+.style-modern #comments .comments-title, .style-modern #respond .comment-reply-title {
+	font-size: 1.5rem;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.style-modern #comments .comment .comment-wrapper {
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--tint);
+}
+
+.style-modern #comments .comment .comment-wrapper .comment-meta :is(.fn, .comment-time, .comment-reply-link, .comment-edit-link) {
+	font-size: 0.9375rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.style-modern #comments .comment .comment-wrapper .comment-meta :is(.comment-time, .comment-reply-link, .comment-edit-link) {
+	color: var(--text);
+}
+
+.style-modern #respond label {
+	font-size: 1rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.style-modern .sidebar .widget :is(h2, .widget-title) {
+	margin-bottom: 1rem;
+	font-size: 1.25rem;
+	letter-spacing: -0.01em;
+	text-transform: none;
+}
+
+.style-modern .sidebar .widget a {
+	color: var(--text);
+	font-size: 1rem;
+}
+
+.style-modern .sidebar .widget a:hover {
+	color: var(--primary-text);
+}
+
+.style-modern :is(h5, h6, table th, .related.products h2, #tab-description h2) {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+/* Footer
+------------------------------*/
+.style-modern .site-footer {
+	background: var(--secondary);
+	font-size: 1rem;
+}
+
+.style-modern .site-footer .footer-widgets, .style-modern .site-footer .site-info {
+	background: var(--secondary);
+	color: color-mix(in srgb, var(--on-secondary) 78%, transparent);
+}
+
+.style-modern .site-footer .footer-widgets {
+	padding: 4.5rem 0 2rem;
+}
+
+.style-modern .site-footer .footer-widgets + .site-info {
+	border-top: 1px solid color-mix(in srgb, var(--on-secondary) 16%, transparent);
+}
+
+.style-modern .site-footer .site-info {
+	font-weight: 400;
+	text-align: left;
+}
+
+.style-modern .site-footer .site-info .container .container {
+	padding: 0;
+}
+
+.style-modern .site-footer :is(a, .widget-title) {
+	color: var(--on-secondary);
+}
+
+.style-modern .site-footer .btt a {
+	top: -24px;
+	right: 24px;
+	left: auto;
+	display: grid;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: var(--primary);
+	color: var(--on-primary);
+	font-size: 1.375rem;
+	line-height: 1;
+	place-items: center;
+	transform: none;
+}
+
+.style-modern .site-footer .btt a:hover {
+	color: var(--on-primary);
+}
+
+.style-modern .site-footer .btt a i {
+	margin: 0;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.style-modern *, .style-modern *::before, .style-modern *::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}

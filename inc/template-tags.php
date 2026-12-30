@@ -7,6 +7,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Display header brand
  * @since 1.2.1
@@ -33,9 +37,9 @@ if ( ! function_exists( 'coletivo_site_logo' ) ) {
         if ( ! $hide_sitetile ) {
             $classes['title'] = 'has-title';
             if ( is_front_page() && !is_home() ) {
-                $html .= '<h1 class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . get_bloginfo('name') . '</a></h1>';
+                $html .= '<h1 class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . esc_html( get_bloginfo( 'name' ) ) . '</a></h1>';
             } else {
-                $html .= '<p class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . get_bloginfo('name') . '</a></p>';
+                $html .= '<p class="site-title"><a class="site-text-logo" href="' . esc_url(home_url('/')) . '" rel="home">' . esc_html( get_bloginfo( 'name' ) ) . '</a></p>';
             }
         }
 
@@ -43,7 +47,7 @@ if ( ! function_exists( 'coletivo_site_logo' ) ) {
             $description = get_bloginfo( 'description', 'display' );
             if ( $description || is_customize_preview() ) {
                 $classes['desc'] = 'has-desc';
-                $html .= '<p class="site-description">'.$description.'</p>';
+                $html .= '<p class="site-description">' . esc_html( $description ) . '</p>';
             }
         } else {
             $classes['desc'] = 'no-desc';
@@ -70,19 +74,44 @@ if ( ! function_exists( 'coletivo_site_header' ) ) {
                 <!-- .site-branding -->
 
                 <div class="header-right-wrapper">
-                    <a href="#0" id="nav-toggle"><?php _e('Menu', 'coletivo'); ?><span></span></a>
-                    <nav id="site-navigation" class="main-navigation" role="navigation">
+                    <a href="#0" id="nav-toggle" role="button" aria-controls="site-navigation" aria-expanded="false"><?php _e('Menu', 'coletivo'); ?><span></span></a>
+                    <nav id="site-navigation" class="main-navigation" role="navigation" aria-label="<?php esc_attr_e( 'Main menu', 'coletivo' ); ?>">
                         <ul class="coletivo-menu">
                             <?php wp_nav_menu(array('theme_location' => 'primary', 'container' => '', 'items_wrap' => '%3$s')); ?>
+                            <?php coletivo_header_button( true ); ?>
                         </ul>
                     </nav>
                     <!-- #site-navigation -->
+                    <?php coletivo_scheme_toggle(); ?>
+                    <?php coletivo_header_button(); ?>
                 </div>
             </div>
         </header><!-- #masthead -->
         <?php
     }
 }
+
+/**
+ * Point the section links of the primary menu (e.g. "#contact") to the front
+ * page when they are clicked from any other page.
+ *
+ * @since 1.9
+ *
+ * @param array    $atts
+ * @param WP_Post  $item
+ * @param stdClass $args
+ * @return array
+ */
+function coletivo_menu_section_links( $atts, $item, $args ) {
+    if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location || is_front_page() ) {
+        return $atts;
+    }
+    if ( ! empty( $atts['href'] ) && preg_match( '/^#./', $atts['href'] ) ) {
+        $atts['href'] = home_url( '/' . $atts['href'] );
+    }
+    return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'coletivo_menu_section_links', 10, 3 );
 
 
 if ( ! function_exists( 'coletivo_posted_on' ) ) {
@@ -265,6 +294,17 @@ function coletivo_comment( $comment, $args, $depth ) {
 }
 endif;
 
+/**
+ * Accept only well formed rgb()/rgba() colors.
+ *
+ * @param string $color
+ * @return string The color, or an empty string when it is not valid.
+ */
+function coletivo_sanitize_rgb_color( $color ) {
+    $color = trim( (string) $color );
+    return preg_match( '/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(\d*\.)?\d+\s*)?\)$/i', $color ) ? $color : '';
+}
+
 if ( ! function_exists( 'coletivo_hex_to_rgba' ) ) {
     /**
      * Convert hex color to rgba color
@@ -282,9 +322,10 @@ if ( ! function_exists( 'coletivo_hex_to_rgba' ) ) {
             return '';
         }
 
-        if ( strpos(trim($color), 'rgb') !== false ) {
-            return $color;
+        if ( strpos( trim( $color ), 'rgb' ) !== false ) {
+            return coletivo_sanitize_rgb_color( $color );
         }
+        $alpha = floatval( $alpha );
 
         // 3 or 6 hex digits, or the empty string.
         if (preg_match('|^#([A-Fa-f0-9]{3}){1,2}$|', '#' . $color)) {
@@ -344,7 +385,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 left: 0px;
                 width: 100%;
                 height: 100%;
-                background-color: <?php echo $hero_bg_color; ?>;
+                background-color: var(--section-overlay, <?php echo $hero_bg_color; ?>);
                 display: block;
                 content: "";
             }
@@ -376,7 +417,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             }
 
             .section-featuredpage:before {
-                background-color: <?php echo $featuredpage_bg_color; ?>;
+                background-color: var(--section-overlay, <?php echo $featuredpage_bg_color; ?>);
                 display: block;
             }
                     <?php
@@ -392,16 +433,18 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 .btn-theme-primary-outline, .sidebar .widget a:hover, .section-services .service-item .service-image i, .counter_item .counter__number,
                 .team-member .member-thumb .member-profile a:hover, .icon-background-default
                 {
-                    color: #<?php echo $primary; ?>;
+                    color: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
-                input[type="reset"], input[type="submit"], input[type="submit"], .nav-links a:hover, .btn-theme-primary, .btn-theme-primary-outline:hover, .card-theme-primary,
+                .section-content-home .wp-block-button:not(.is-style-outline) > .wp-block-button__link:not(.has-background),
+                .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background),
+                input[type="reset"], input[type="submit"], input[type="submit"], .nav-links a:hover, .btn-theme-primary, .btn-theme-primary:hover, .btn-theme-primary:focus, .btn-theme-primary:active, .btn-theme-primary-outline:hover, .card-theme-primary,
 				.woocommerce #respond input#submit, .woocommerce a.button, .woocommerce button.button, .woocommerce input.button, .woocommerce button.button.alt
                 {
-                    background: #<?php echo $primary; ?>;
+                    background: #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
                 .btn-theme-primary-outline, .btn-theme-primary-outline:hover, .pricing__item:hover, .card-theme-primary, .entry-content blockquote
                 {
-                    border-color : #<?php echo $primary; ?>;
+                    border-color : #<?php echo sanitize_hex_color_no_hash( ltrim( $primary, '#' ) ); ?>;
                 }
             <?php
             } // End $primary
@@ -413,7 +456,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $header_bg_color ) {
                 ?>
                 .site-header {
-                    background: #<?php echo $header_bg_color; ?>;
+                    background: #<?php echo sanitize_hex_color_no_hash( ltrim( $header_bg_color, '#' ) ); ?>;
                     border-bottom: 0px none;
                 }
                 <?php
@@ -426,7 +469,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $menu_color ) {
                 ?>
                 .coletivo-menu > li > a {
-                    color: #<?php echo $menu_color; ?>;
+                    color: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_color, '#' ) ); ?>;
                 }
                 <?php
             } // END $menu_color
@@ -439,7 +482,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 ?>
                 .coletivo-menu > li > a:hover,
                 .coletivo-menu > li.coletivo-current-item > a{
-                    color: #<?php echo $menu_hover_color; ?>;
+                    color: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_hover_color, '#' ) ); ?>;
 					-webkit-transition: all 0.5s ease-in-out;
 					-moz-transition: all 0.5s ease-in-out;
 					-o-transition: all 0.5s ease-in-out;
@@ -461,7 +504,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
 	                .coletivo-menu > li > a:hover,
 	                .coletivo-menu > li.coletivo-current-item > a
 	                {
-	                    background: #<?php echo $menu_hover_bg; ?>;
+	                    background: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_hover_bg, '#' ) ); ?>;
 						-webkit-transition: all 0.5s ease-in-out;
 						-moz-transition: all 0.5s ease-in-out;
 						-o-transition: all 0.5s ease-in-out;
@@ -479,7 +522,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 ?>
 				#nav-toggle span, #nav-toggle span::before, #nav-toggle span::after,
 				#nav-toggle.nav-is-visible span::before, #nav-toggle.nav-is-visible span::after {
-					background: #<?php echo $menu_button_color; ?>;
+					background: #<?php echo sanitize_hex_color_no_hash( ltrim( $menu_button_color, '#' ) ); ?>;
 				}
             <?php
             }
@@ -491,7 +534,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $coletivo_logo_text_color ) {
                 ?>
 				.site-branding .site-title, .site-branding .site-text-logo {
-					color: #<?php echo $coletivo_logo_text_color; ?>;
+					color: #<?php echo sanitize_hex_color_no_hash( ltrim( $coletivo_logo_text_color, '#' ) ); ?>;
 				}
             <?php
             }
@@ -500,7 +543,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $coletivo_footer_bg ) {
                 ?>
                 .section-social {
-                    background-color: #<?php echo $coletivo_footer_bg; ?>;
+                    background-color: #<?php echo sanitize_hex_color_no_hash( ltrim( $coletivo_footer_bg, '#' ) ); ?>;
                 }
                 .section-social .footer-connect .follow-heading {
                     color: rgba(255, 255, 255, 0.9);
@@ -512,7 +555,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             if ( $coletivo_footer_info_bg ) {
                 ?>
                 .site-footer .site-info, .site-footer .btt a{
-                    background-color: #<?php echo $coletivo_footer_info_bg; ?>;
+                    background-color: #<?php echo sanitize_hex_color_no_hash( ltrim( $coletivo_footer_info_bg, '#' ) ); ?>;
                 }
                 .site-footer .site-info {
                     color: rgba(255, 255, 255, 0.7);
@@ -560,7 +603,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             $css
         );
 
-        $custom = get_option( 'coletivo_custom_css' );
+        $custom = wp_strip_all_tags( (string) get_option( 'coletivo_custom_css' ) );
         if ( $custom ){
             $css.= "\n/* --- Begin custom CSS --- */\n". $custom."\n/* --- End custom CSS --- */\n";
         }
@@ -695,28 +738,13 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
                     'link' => '',
                 ));
 
-                //Get/Set social icons
-                // If icon isset
-                $icons = array();
-                $array[$k]['icon'] = trim($array[$k]['icon']);
-                if ($array[$k]['icon'] != '' && strpos($array[$k]['icon'], 'fa') !== 0) {
-                    $icons[$array[$k]['icon']] = 'fa-' . $array[$k]['icon'];
-                } else {
-                    $icons[$array[$k]['icon']] = $array[$k]['icon'];
-                }
-                $network = ($array[$k]['network']) ? sanitize_title($array[$k]['network']) : false;
-                if ( $network && ! $array[$k]['icon'] ) {   
-                    $icons['fa-' . $network] = 'fa-' . $network;
-                }
-
-                $array[$k]['icon'] = join(' ', $icons);
-
+                $array[$k]['icon'] = coletivo_get_social_icon( $array[$k] );
             }
         }
 
         foreach ( (array) $array as $s) {
             if ($s['icon'] != '') {
-                $html .= '<a target="_blank" href="' . $s['link'] . '" title="' . esc_attr($s['network']) . '"><i class="fa ' . esc_attr($s['icon']) . '"></i></a>';
+                $html .= '<a target="_blank" rel="noopener noreferrer" href="' . esc_url( $s['link'] ) . '" title="' . esc_attr($s['network']) . '" aria-label="' . esc_attr($s['network']) . '"><i aria-hidden="true" class="' . esc_attr( coletivo_icon_class( $s['icon'] ) ) . '"></i></a>';
             }
         }
 
@@ -724,6 +752,350 @@ if ( ! function_exists( 'coletivo_get_social_profiles' ) ) {
     }
 }
 
+
+if ( ! function_exists( 'coletivo_get_social_icon' ) ) {
+    /**
+     * Get the icon of a social network: the chosen one or the one of its name.
+     *
+     * @since 3.1
+     *
+     * @param array $profile With "network" and "icon".
+     * @return string Empty when there is no icon and no name.
+     */
+    function coletivo_get_social_icon( $profile ) {
+        $icon = trim( $profile['icon'] );
+        if ( '' !== $icon ) {
+            return 0 === strpos( $icon, 'fa' ) ? $icon : 'fa-' . $icon;
+        }
+        $network = sanitize_title( $profile['network'] );
+        if ( ! $network ) {
+            return '';
+        }
+        // Networks newer than Font Awesome 4 need the brands style.
+        $brands = array( 'x' => 'x-twitter', 'twitter' => 'x-twitter', 'signal' => 'signal-messenger' );
+        foreach ( array( 'x-twitter', 'tiktok', 'threads', 'bluesky', 'mastodon', 'discord', 'signal-messenger' ) as $brand ) {
+            $brands[ $brand ] = $brand;
+        }
+        return isset( $brands[ $network ] ) ? 'fa-brands fa-' . $brands[ $network ] : 'fa-' . $network;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_contact_profiles' ) ) {
+    /**
+     * Get the social networks of the Contact section.
+     *
+     * @since 3.1
+     *
+     * @return array Items with "network", "icon", "link" and "text".
+     */
+    function coletivo_get_contact_profiles() {
+        $items = get_theme_mod( 'coletivo_contact_profiles', (array) coletivo_get_old_contact_profiles() );
+        if ( is_string( $items ) ) {
+            $items = json_decode( $items, true );
+        }
+        $profiles = array();
+        foreach ( is_array( $items ) ? array_filter( $items, 'is_array' ) : array() as $item ) {
+            $item = array_map( 'trim', array_map( 'strval', wp_parse_args( $item, array( 'network' => '', 'icon' => '', 'link' => '', 'text' => '' ) ) ) );
+            if ( '' === $item['text'] ) {
+                $item['text'] = '' === $item['network'] ? $item['link'] : $item['network'];
+            }
+            // Without a valid address there is nothing to open.
+            if ( '' !== esc_url( $item['link'] ) ) {
+                $item['icon'] = coletivo_get_social_icon( $item ) ?: 'fa-solid fa-link';
+                $profiles[]   = $item;
+            }
+        }
+        return $profiles;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_old_contact_profiles' ) ) {
+    /**
+     * Get the social networks filled in the separate fields of the Contact
+     * section, used until version 3.0.
+     *
+     * @since 3.1
+     *
+     * @param string $suffix Copy or page, see inc/section-copies.php.
+     * @return array|null Null when none of the fields was saved.
+     */
+    function coletivo_get_old_contact_profiles( $suffix = '' ) {
+        $networks = array(
+            'fb'        => array( 'Facebook', 'fa fa-facebook', 'https://www.facebook.com/' ),
+            'instagram' => array( 'Instagram', 'fa fa-instagram', 'https://www.instagram.com/' ),
+            'twitter'   => array( 'X', 'fa-brands fa-x-twitter', 'https://x.com/' ),
+        );
+        $profiles = array();
+        $found    = false;
+        foreach ( $networks as $name => $network ) {
+            $user  = get_theme_mod( 'coletivo_contact_' . $name . $suffix, null );
+            $found = $found || null !== $user;
+            if ( null === $user ) {
+                // The copies follow the original in the fields never changed.
+                $user = get_theme_mod( 'coletivo_contact_' . $name );
+            }
+            $user = trim( wp_strip_all_tags( (string) $user ) );
+            if ( '' !== $user ) {
+                $profiles[] = array(
+                    'network' => $network[0],
+                    'icon'    => $network[1],
+                    'link'    => $network[2] . $user,
+                    'text'    => $user,
+                );
+            }
+        }
+        return $found ? $profiles : null;
+    }
+}
+
+if ( ! function_exists( 'coletivo_icon_class' ) ) {
+    /**
+     * Get the CSS classes of a Font Awesome icon.
+     *
+     * Icons saved before Font Awesome 6 (e.g. "fa fa-money" or "money") keep the
+     * "fa" prefix and are handled by the v4 compatibility styles.
+     *
+     * @since 1.9
+     *
+     * @param string $icon
+     * @return string
+     */
+    function coletivo_icon_class( $icon ) {
+        $icon = trim( (string) $icon );
+        if ( '' === $icon || preg_match( '/(^|\s)fa-(solid|regular|brands)(\s|$)/', $icon ) ) {
+            return $icon;
+        }
+        $icon = preg_replace( '/^fa\s+/', '', $icon );
+        if ( 0 !== strpos( $icon, 'fa-' ) ) {
+            $icon = 'fa-' . $icon;
+        }
+        return 'fa ' . $icon;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_sidebar_class' ) ) {
+    /**
+     * Get the class that places the sidebar.
+     *
+     * @since 2.0
+     *
+     * @return string
+     */
+    function coletivo_get_sidebar_class() {
+        $layout = get_theme_mod( 'coletivo_sidebar_layout', 'right' );
+        return ( in_array( $layout, array( 'left', 'no' ), true ) ? $layout : 'right' ) . '-sidebar';
+    }
+}
+
+if ( ! function_exists( 'coletivo_footer_widgets' ) ) {
+    /**
+     * Print the widget areas of the footer that have widgets.
+     *
+     * @since 2.0
+     */
+    function coletivo_footer_widgets() {
+        $areas = array_filter( array( 'footer-1', 'footer-2', 'footer-3', 'footer-4' ), 'is_active_sidebar' );
+        if ( ! $areas ) {
+            return;
+        }
+        echo '<div class="footer-widgets"><div class="container"><div class="row">';
+        foreach ( $areas as $area ) {
+            echo '<div class="' . ( 1 === count( $areas ) ? 'col-sm-12' : 'col-sm-6 col-lg-' . ( 12 / count( $areas ) ) ) . '">';
+            dynamic_sidebar( $area );
+            echo '</div>';
+        }
+        echo '</div></div></div>';
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_repeatable_items' ) ) {
+    /**
+     * Get the items of a repeatable field of the Customizer.
+     *
+     * @since 2.0
+     *
+     * @param string $name
+     * @return array
+     */
+    function coletivo_get_repeatable_items( $name ) {
+        $items = get_theme_mod( $name );
+        if ( is_string( $items ) ) {
+            $items = json_decode( $items, true );
+        }
+        return is_array( $items ) ? array_filter( $items, 'is_array' ) : array();
+    }
+}
+
+if ( ! function_exists( 'coletivo_the_section_posts' ) ) {
+    /**
+     * Print the posts of the News and Portfolio sections.
+     *
+     * @since 2.0
+     *
+     * @param WP_Query $query
+     * @param string   $layout  "list", "cards" or "grid".
+     * @param int      $columns Items per row of cards and grid.
+     */
+    function coletivo_the_section_posts( $query, $layout, $columns ) {
+        $is_list = ! in_array( $layout, array( 'cards', 'grid' ), true );
+        if ( ! $is_list ) {
+            echo '<div class="posts-columns posts-' . esc_attr( $layout ) . '" style="--columns:' . absint( min( 6, max( 1, absint( $columns ) ) ) ) . '">';
+        }
+        while ( $query->have_posts() ) {
+            $query->the_post();
+            get_template_part( 'template-parts/content', $is_list ? 'list' : 'card' );
+        }
+        if ( ! $is_list ) {
+            echo '</div>';
+        }
+        wp_reset_postdata();
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_section_store_items' ) ) {
+    /**
+     * Get the products or the product categories of the Store section.
+     *
+     * @since 1.9.8
+     *
+     * @return string HTML created by the WooCommerce shortcodes. Empty without items.
+     */
+    function coletivo_get_section_store_items() {
+        if ( ! class_exists( 'WooCommerce' ) ) {
+            return '';
+        }
+        $orderby = sanitize_key( get_theme_mod( 'coletivo_store_orderby', 'date' ) );
+        $atts    = array(
+            'limit'   => min( 48, max( 1, absint( get_theme_mod( 'coletivo_store_number', 4 ) ) ) ),
+            'columns' => min( 6, max( 1, absint( get_theme_mod( 'coletivo_store_columns', 4 ) ) ) ),
+            'orderby' => $orderby,
+            'order'   => 'ASC' === get_theme_mod( 'coletivo_store_order', 'DESC' ) ? 'ASC' : 'DESC',
+        );
+        if ( 'categories' === get_theme_mod( 'coletivo_store_source', 'products' ) ) {
+            $atts['orderby'] = 'menu_order' === $orderby ? 'menu_order' : 'name';
+            $html = WC_Shortcodes::product_categories( $atts );
+            return false === strpos( $html, '<li' ) ? '' : $html;
+        }
+        $atts['on_sale'] = get_theme_mod( 'coletivo_store_on_sale' ) == 1 ? 'true' : 'false';
+        $html = WC_Shortcodes::products( $atts );
+        return false === strpos( $html, '<li' ) ? '' : $html;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_content_section_page' ) ) {
+    /**
+     * Get the page printed by the Content section.
+     *
+     * @since 1.9.4
+     *
+     * @return WP_Post|null Nothing when there is no content that the visitor can read.
+     */
+    function coletivo_get_content_section_page() {
+        $page_id = absint( get_theme_mod( 'coletivo_content_page', 0 ) );
+        $page_id = $page_id ? apply_filters( 'wpml_object_id', $page_id, 'page', true ) : get_queried_object_id();
+        $page    = $page_id ? get_post( $page_id ) : null;
+        if ( ! $page || 'page' !== $page->post_type || '' === trim( $page->post_content ) ) {
+            return null;
+        }
+        // Another page must be public, the displayed one was checked by WordPress.
+        if ( get_queried_object_id() !== $page->ID && 'publish' !== $page->post_status ) {
+            return null;
+        }
+        return $page;
+    }
+}
+
+if ( ! function_exists( 'coletivo_get_page_gallery_images' ) ) {
+    /**
+     * Get the images of all galleries of a page, from the block editor or from
+     * the classic [gallery] shortcode.
+     *
+     * @since 1.9.1
+     *
+     * @param int $page_id
+     * @return array List of arrays with id, url and alt.
+     */
+    function coletivo_get_page_gallery_images( $page_id ) {
+        $page = $page_id ? get_post( $page_id ) : null;
+        if ( ! $page ) {
+            return array();
+        }
+        return coletivo_get_block_gallery_images( parse_blocks( $page->post_content ), $page->ID );
+    }
+
+    /**
+     * Find gallery images in a list of blocks.
+     *
+     * @since 1.9.1
+     *
+     * @param array $blocks  Parsed blocks.
+     * @param int   $page_id Page of the blocks, used by [gallery] without ids.
+     * @param array $refs    Synced patterns already open, to avoid endless loops.
+     * @return array
+     */
+    function coletivo_get_block_gallery_images( $blocks, $page_id, $refs = array() ) {
+        $images = array();
+        foreach ( $blocks as $block ) {
+            $attrs = $block['attrs'];
+            if ( 'core/gallery' === $block['blockName'] ) {
+                $found = array();
+                foreach ( $block['innerBlocks'] as $inner ) {
+                    if ( 'core/image' === $inner['blockName'] ) {
+                        $found[] = coletivo_get_html_image( $inner['innerHTML'], isset( $inner['attrs']['id'] ) ? $inner['attrs']['id'] : 0 );
+                    }
+                }
+                // Galleries saved before WordPress 5.9 only keep a list of ids.
+                if ( ! $found && ! empty( $attrs['ids'] ) ) {
+                    foreach ( (array) $attrs['ids'] as $id ) {
+                        $found[] = array( 'id' => absint( $id ), 'url' => '', 'alt' => '' );
+                    }
+                }
+                $images = array_merge( $images, $found );
+            } elseif ( 'core/block' === $block['blockName'] && ! empty( $attrs['ref'] ) ) {
+                $ref     = absint( $attrs['ref'] );
+                $pattern = in_array( $ref, $refs, true ) ? null : get_post( $ref );
+                if ( $pattern && 'wp_block' === $pattern->post_type && 'publish' === $pattern->post_status ) {
+                    $images = array_merge( $images, coletivo_get_block_gallery_images( parse_blocks( $pattern->post_content ), $page_id, array_merge( $refs, array( $ref ) ) ) );
+                }
+            } elseif ( ! empty( $block['innerBlocks'] ) ) {
+                $images = array_merge( $images, coletivo_get_block_gallery_images( $block['innerBlocks'], $page_id, $refs ) );
+            } elseif ( has_shortcode( $block['innerHTML'], 'gallery' ) ) {
+                preg_match_all( '/' . get_shortcode_regex( array( 'gallery' ) ) . '/', $block['innerHTML'], $matches );
+                foreach ( $matches[3] as $match ) {
+                    $atts = shortcode_parse_atts( $match );
+                    if ( ! empty( $atts['ids'] ) ) {
+                        $ids = wp_parse_id_list( $atts['ids'] );
+                    } else {
+                        $ids = array_keys( get_attached_media( 'image', empty( $atts['id'] ) ? $page_id : absint( $atts['id'] ) ) );
+                    }
+                    foreach ( $ids as $id ) {
+                        $images[] = array( 'id' => $id, 'url' => '', 'alt' => '' );
+                    }
+                }
+            }
+        }
+        return $images;
+    }
+
+    /**
+     * Get the address and the alternative text of the first image of some HTML.
+     *
+     * @since 1.9.1
+     *
+     * @param string $html
+     * @param int    $id Attachment id.
+     * @return array
+     */
+    function coletivo_get_html_image( $html, $id ) {
+        $image = array( 'id' => absint( $id ), 'url' => '', 'alt' => '' );
+        $tags  = new WP_HTML_Tag_Processor( $html );
+        if ( $tags->next_tag( 'img' ) ) {
+            $image['url'] = (string) $tags->get_attribute( 'src' );
+            $image['alt'] = (string) $tags->get_attribute( 'alt' );
+        }
+        return $image;
+    }
+}
 
 if ( ! function_exists( 'coletivo_get_section_gallery_data' ) ) {
     /**
@@ -746,42 +1118,34 @@ if ( ! function_exists( 'coletivo_get_section_gallery_data' ) ) {
 
         switch ( $source ) {
             default:
-                $page_id = get_theme_mod( 'coletivo_gallery_source_page' );
-                $images = '';
-                if ( $page_id ) {
-                    $gallery = get_post_gallery( $page_id , false );
-                    if ( $gallery ) {
-                        $images = $gallery['ids'];
-                    }
-                }
+                $page_id = absint( get_theme_mod( 'coletivo_gallery_source_page' ) );
+                $size    = apply_filters( 'coletivo_gallery_page_img_size', 'coletivo-medium' );
 
-                $image_thumb_size = apply_filters( 'coletivo_gallery_page_img_size', 'coletivo-medium' );
-
-                if ( ! empty( $images ) ) {
-                    $images = explode( ',', $images );
-                    foreach ( $images as $post_id ) {
-                        $post = get_post( $post_id );
-                        if ( $post ) {
-                            $img_thumb = wp_get_attachment_image_src($post_id, $image_thumb_size );
-                            if ($img_thumb) {
-                                $img_thumb = $img_thumb[0];
-                            }
-
-                            $img_full = wp_get_attachment_image_src( $post_id, 'full' );
-                            if ($img_full) {
-                                $img_full = $img_full[0];
-                            }
-
-                            if ( $img_thumb && $img_full ) {
-                                $data[ $post_id ] = array(
-                                    'id'        => $post_id,
-                                    'thumbnail' => $img_thumb,
-                                    'full'      => $img_full,
-                                    'title'     => $post->post_title,
-                                    'content'   => $post->post_content,
-                                );
-                            }
+                foreach ( coletivo_get_page_gallery_images( $page_id ) as $image ) {
+                    $post = $image['id'] ? get_post( $image['id'] ) : null;
+                    if ( $post ) {
+                        $thumb = wp_get_attachment_image_src( $post->ID, $size );
+                        $full  = wp_get_attachment_image_src( $post->ID, 'full' );
+                        if ( $thumb && $full ) {
+                            $data[ $post->ID ] = array(
+                                'id'        => $post->ID,
+                                'thumbnail' => $thumb[0],
+                                'full'      => $full[0],
+                                'title'     => $post->post_title,
+                                'content'   => $post->post_content,
+                            );
+                            continue;
                         }
+                    }
+                    // Images inserted by URL are not in the media library.
+                    if ( $image['url'] ) {
+                        $data[ $image['url'] ] = array(
+                            'id'        => 0,
+                            'thumbnail' => $image['url'],
+                            'full'      => $image['url'],
+                            'title'     => $image['alt'],
+                            'content'   => '',
+                        );
                     }
                 }
             break;
@@ -821,7 +1185,14 @@ function coletivo_gallery_html( $data, $inner = true, $size = 'thumbnail' ) {
             $thumb = $photo['thumbnail'];
         }
 
-        $html .= '<a href="'.esc_attr( $photo['full'] ).'" class="g-item" title="'.esc_attr( wp_strip_all_tags( $photo['title'] ) ).'">';
+        // The lightbox prints data-sub-html as HTML after the browser decodes the
+        // attribute, so the title is escaped once as text and again (double
+        // encoding) as attribute. See CVE-2025-5092.
+        $title   = html_entity_decode( wp_strip_all_tags( $photo['title'] ), ENT_QUOTES, 'UTF-8' );
+        $caption = '<span>' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '</span>';
+
+        $name  = '' !== trim( $title ) ? $title : sprintf( /* translators: %d: number of the photo. */ __( 'Photo %d', 'coletivo' ), $i );
+        $html .= '<a href="' . esc_url( $photo['full'] ) . '" class="g-item" aria-label="' . esc_attr( $name ) . '" title="' . htmlspecialchars( $title, ENT_QUOTES, 'UTF-8' ) . '" data-sub-html="' . htmlspecialchars( $caption, ENT_QUOTES, 'UTF-8' ) . '">';
         if ( $inner ) {
             $html .= '<span class="inner">';
                 $html .= '<span class="inner-content">';
@@ -917,6 +1288,28 @@ function coletivo_gallery_generate( $echo = true ){
 }
 
 
+if ( ! function_exists( 'coletivo_footer_developer' ) ) {
+    /**
+     * Print the logo or the name of who developed the site.
+     *
+     * @since 1.9.3
+     */
+    function coletivo_footer_developer() {
+        $logo = get_theme_mod( 'coletivo_footer_dev_logo' );
+        $name = get_theme_mod( 'coletivo_footer_dev_name' );
+        $link = get_theme_mod( 'coletivo_footer_dev_link' );
+        if ( ! get_theme_mod( 'coletivo_footer_dev_show' ) || ( ! $logo && ! $name ) ) {
+            return;
+        }
+        $html = $logo ? '<img src="' . esc_url( $logo ) . '" alt="' . esc_attr( $name ) . '">' : esc_html( $name );
+        if ( $link ) {
+            $html = '<a href="' . esc_url( $link ) . '" target="_blank" rel="noopener noreferrer">' . $html . '</a>';
+        }
+        /* translators: %s: logo or name of the developer */
+        echo ' <span class="sep"> &ndash; </span> <span class="site-developer">' . sprintf( esc_html__( 'Developed by %s', 'coletivo' ), $html ) . '</span>';
+    }
+}
+
 if ( ! function_exists( 'coletivo_footer_site_info' ) ) {
     /**
      * Add Copyright and Credit text to footer
@@ -927,13 +1320,14 @@ if ( ! function_exists( 'coletivo_footer_site_info' ) ) {
         ?>
         <?php $coletivo_footer_text = get_theme_mod( 'coletivo_footer_text', esc_html__('Few Rights Reserved', 'coletivo') );?>
         <?php $coletivo_footer_text_link = get_theme_mod( 'coletivo_footer_text_link' );?>
-        <?php if ( $coletivo_footer_text_link != '' ) echo '<a href="' . esc_html( $coletivo_footer_text_link) . '" alt="" target="_blank">'; ?>
+        <?php if ( $coletivo_footer_text_link != '' ) echo '<a href="' . esc_url( $coletivo_footer_text_link ) . '" target="_blank" rel="noopener noreferrer">'; ?>
         <?php if ( $coletivo_footer_text != '' ) echo '<div class="container">' . esc_html( $coletivo_footer_text) . '</div>'; ?>
         <?php if ( $coletivo_footer_text_link != '' ) echo '</a>'; ?>
 
         <?php printf(esc_html__('%2$s %1$s', 'coletivo'), esc_attr(date('Y')), esc_attr(get_bloginfo())); ?>
         <span class="sep"> &ndash; </span>
         <?php printf(esc_html__('Proudly Powered by %1$s', 'coletivo'), '<a href="' . esc_url('https://br.wordpress.org', 'coletivo') . '">WordPress</a>'); ?>
+        <?php coletivo_footer_developer(); ?>
         <?php
     }
 }
@@ -946,11 +1340,11 @@ add_action( 'coletivo_footer_site_info', 'coletivo_footer_site_info' );
 function coletivo_breadcrumb() {
 	if ( function_exists('bcn_display') ) {
         ?>
-        <div class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/">
+        <nav class="breadcrumbs" typeof="BreadcrumbList" vocab="http://schema.org/" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'coletivo' ); ?>">
             <div class="container">
                 <?php bcn_display(); ?>
             </div>
-        </div>
+        </nav>
         <?php
 	}
 }

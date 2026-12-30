@@ -7,21 +7,25 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 
 <div id="content" class="site-content">
 
 	<?php if ( has_post_thumbnail() && $img = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full', true ) ) : ?>
 		<div class="page-fullheader">
-			<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php the_title(); ?>">
+			<img src="<?php echo esc_url( $img[0] ); ?>" alt="<?php echo esc_attr( coletivo_get_header_image_alt() ); ?>">
 		</div><!-- .page-fullheader -->
 	<?php endif; ?>
 	
-	<div class="page-header">
+	<div class="page-header" role="region" aria-labelledby="page-title">
 		<div class="container">
-			<header class="entry-header">
+			<div class="entry-header row">
 				<div class="col-sm-9">
-					<?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+					<?php the_title( '<h1 id="page-title" class="entry-title">', '</h1>' ); ?>
 					<div class="entry-meta">
 						<?php coletivo_posted_on(); ?>
 					</div><!-- .entry-meta -->	
@@ -34,11 +38,11 @@ get_header(); ?>
 						<?php next_post_link( '%link', __( 'Next <i class="fa fa-caret-right" aria-hidden="true"></i>', 'coletivo' ) ); ?>
 					</div>
 				</div>
-			</header><!-- .entry-header -->
+			</div><!-- .entry-header -->
 		</div><!-- .container -->
 	</div><!-- .page-header -->
 
-	<div id="content-inside" class="container right-sidebar">
+	<div id="content-inside" class="container <?php echo esc_attr( coletivo_get_sidebar_class() ); ?>">
 
 		<div id="primary" class="content-area">
 			<main id="main" class="site-main" role="main">

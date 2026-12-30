@@ -7,6 +7,10 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Adds custom classes to the array of body classes.
  *
@@ -101,7 +105,7 @@ function coletivo_get_actions_required( ) {
         $actions['page_template'] = 'active';
 
     } else {
-        if ( get_post_meta( $front_page, '_wp_page_template', true ) == 'template-frontpage.php' ) {
+        if ( in_array( get_post_meta( $front_page, '_wp_page_template', true ), array( 'template-frontpage.php', 'template-blocks.php' ), true ) ) {
             $actions['page_template'] = 'dismiss';
         } else {
             $actions['page_template'] = 'active';
@@ -142,7 +146,13 @@ function coletivo_initial_config() {
     if ( $coletivo_initial_config == false ) {
         $page_title = 'Home Coletivo';
         $page_template = 'template-frontpage.php';
-        $page_check = get_page_by_title( $page_title );
+        $page_check = get_posts( array(
+            'post_type'   => 'page',
+            'title'       => $page_title,
+            'post_status' => 'any',
+            'numberposts' => 1,
+        ) );
+        $page_check = $page_check ? $page_check[0] : null;
         $page = array(
             'post_type'     => 'page',
             'post_title'    => $page_title,

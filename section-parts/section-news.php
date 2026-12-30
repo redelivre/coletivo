@@ -1,4 +1,8 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 $coletivo_news_id        = get_theme_mod( 'coletivo_news_id', esc_html__('news', 'coletivo') );
 $coletivo_news_disable   = get_theme_mod( 'coletivo_news_disable' ) == 1 ? true : false;
 $coletivo_news_title     = get_theme_mod( 'coletivo_news_title', esc_html__('Latest News', 'coletivo' ));
@@ -15,13 +19,13 @@ if ( coletivo_is_selective_refresh() ) {
 $desc = get_theme_mod( 'coletivo_news_desc' );
 ?>
 <?php if ( ! coletivo_is_selective_refresh() ){ ?>
-<section id="<?php if ( $coletivo_news_id != '' ) echo $coletivo_news_id; ?>" <?php do_action( 'coletivo_section_atts', 'news' ); ?> class="<?php echo esc_attr( apply_filters( 'coletivo_section_class', 'section-news section-padding onepage-section', 'news' ) ); ?>">
+<section id="<?php if ( $coletivo_news_id != '' ) echo esc_attr( $coletivo_news_id ); ?>" <?php do_action( 'coletivo_section_atts', 'news' ); ?> class="<?php echo esc_attr( apply_filters( 'coletivo_section_class', 'section-news section-padding onepage-section', 'news' ) ); ?>">
 <?php } ?>
     <?php do_action( 'coletivo_section_before_inner', 'news' ); ?>
 	<div class="container">
 		<?php if ( $coletivo_news_title ||  $coletivo_news_subtitle ||  $desc ) { ?>
 		<div class="section-title-area">
-			<?php if ( $coletivo_news_subtitle != '' ) echo '<h5 class="section-subtitle">' . esc_html( $coletivo_news_subtitle ) . '</h5>'; ?>
+			<?php if ( $coletivo_news_subtitle != '' ) echo '<h5 class="section-subtitle" role="presentation">' . esc_html( $coletivo_news_subtitle ) . '</h5>'; ?>
 			<?php if ( $coletivo_news_title != '' ) echo '<h2 class="section-title">' . esc_html( $coletivo_news_title ) . '</h2>'; ?>
             <?php if ( $desc ) {
                 echo '<div class="section-desc">' . apply_filters( 'the_content', wp_kses_post( $desc ) ) . '</div>';
@@ -37,23 +41,15 @@ $desc = get_theme_mod( 'coletivo_news_desc' );
 							array(
 								'posts_per_page' => $coletivo_news_number,
 								'suppress_filters' => 0,
+								'cat'              => absint( get_theme_mod( 'coletivo_news_category', 0 ) ),
+								'orderby'          => sanitize_key( get_theme_mod( 'coletivo_news_orderby', 'date' ) ),
+								'order'            => 'ASC' === get_theme_mod( 'coletivo_news_order', 'DESC' ) ? 'ASC' : 'DESC',
 							)
 						);
 						?>
 						<?php if ( $query->have_posts() ) : ?>
 
-							<?php /* Start the Loop */ ?>
-							<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-								<?php
-									/*
-									 * Include the Post-Format-specific template for the content.
-									 * If you want to override this in a child theme, then include a file
-									 * called content-___.php (where ___ is the Post Format name) and that will be used instead.
-									 */
-									get_template_part( 'template-parts/content', 'list' );
-								?>
-
-							<?php endwhile; ?>
+							<?php coletivo_the_section_posts( $query, get_theme_mod( 'coletivo_news_layout', 'list' ), get_theme_mod( 'coletivo_news_columns', 3 ) ); ?>
 						<?php else : ?>
 							<?php get_template_part( 'template-parts/content', 'none' ); ?>
 						<?php endif; ?>
@@ -75,5 +71,4 @@ $desc = get_theme_mod( 'coletivo_news_desc' );
 </section>
 <?php } ?>
 <?php endif;
-wp_reset_query();
 

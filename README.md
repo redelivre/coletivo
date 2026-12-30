@@ -7,10 +7,12 @@ for business, portfolio, digital agency, product showcase, freelancers and
 everyone else who appreciate good design. Is a fork of the OnePress theme,
 by Fame Themes.
 
-* Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces
-* Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
-* Tested up to: 5.2
-* Stable tag: 1.7
+* Contributors: redelivre, brasadesign, famethemes, congthien, kientrong, diegorojas, matheusgimenez, 2aces, viniciusdsales
+* Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, full-site-editing, block-patterns, block-styles, wide-blocks, blue, light
+* Tested up to: WordPress 7.2
+* Minimum PHP: 8.3
+* Tested with PHP: 8.3, 8.4, 8.5 and 8.6
+* Stable tag: 3.1
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,7 +36,7 @@ First create a page and give it a name ( Note this page will also be the URL of 
 
 ### How to set up the one page menu like the demo? 
 
-There are a lot of sections available in these theme: Hero, Features, Your Slider, Featured Page, Services, Portfolio, Video Lightbox, Gallery, Team, News, Contact.
+There are a lot of sections available in these theme: Hero, Features, Your Slider, Featured Page, Content, Services, Counter, Portfolio, Store, Video Lightbox, Gallery, Team, Partners, Widgets, News, Contact.
 For each section, you will need to create a text link menu with anchor point to the ID of the section, like:
 	http://yourdomain.com/#features
 	http://yourdomain.com/#yourslider
@@ -47,6 +49,54 @@ For each section, you will need to create a text link menu with anchor point to 
 	http://yourdomain.com/#news
 	http://yourdomain.com/#contact
 You can also change the section ID by going to Customizer -> Section: About ( for example. ) -> Section Settings -> Section ID.
+
+### How to change the look of the site?
+
+In Customizer > Theme Options > Global choose the style (Classic or Modern), a color palette and the look of the cards. The layout and the button of the header are in Theme Options > Header, and the look of the Hero in Section: Hero > Hero Content Layout.
+
+### How to use the dark mode?
+
+With the Modern style, choose in Customizer > Theme Options > Global how the site opens: light, dark or automatic. You can also let the visitors change it with a button in the header. If your logo has dark letters, add another one for the dark mode in Site Identity.
+
+### Is the theme accessible?
+
+The theme follows the requirements of ABNT NBR 17225, the Brazilian standard for web accessibility, and WCAG 2.2 AA in what depends on it: keyboard, focus, headings, regions, names of links and buttons, animations and screens from 320 pixels. Turn on "Accessible colors and links" in Customizer > Theme Options > Global to also have the colors, the links and the length of the lines. It is already on in new sites.
+
+The content is up to who writes it: alternative text for the photos, captions and Libras for the videos, clear links, headings in order and the colors chosen in the sections and blocks. Plugins need to be checked too.
+
+### Is the theme ready for AI agents?
+
+The structure used by screen readers also helps the agents: headings, regions and names of links and buttons. The theme also prints structured data (schema.org) when there is no SEO plugin doing it. In Customizer > Theme Options > Search and AI agents you can say if the site belongs to an organization or a person and create the llms.txt file, that needs friendly permalinks. Pages with a password or hidden from search engines are not listed, and the e-mail is never included.
+
+### How to list texts published in another site?
+
+Create a post with the title and a summary in the excerpt, and fill in the address in the box "Published in another site". In the lists, the title opens the original text and the name of the site is shown beside the date. These posts are not listed in the sitemaps of WordPress, Yoast SEO and Rank Math.
+
+### How to show my e-mail without receiving spam?
+
+Turn on "Hide the e-mails from robots" in Customizer > Theme Options > Global. The links to e-mails become buttons, and the address is only written in the page after a click. Visitors need JavaScript to see it.
+
+### How to use the Site Editor?
+
+In Appearance > Coletivo Theme, in the Site Editor box, click "See how it looks" to try it (only you see it) and "Turn on" to use it. The header, the footer and the templates are then changed with blocks in Appearance > Editor, where there are also ready combinations of colors and fonts. The colors, the logo, the menu and the widgets of the site are the starting point, and the pages with the Frontpage template keep the sections of the Customizer. "Go back to the Customizer" undoes it at any time. It is off until you turn it on, and needs WordPress 6.6 or later.
+
+The transparent header and the layout of the blog chosen in the Customizer are not used in this mode.
+
+### How to change the sections of the Customizer to blocks?
+
+In Appearance > Coletivo Theme, in the box "Convert the sections to blocks", choose the page. The theme creates a draft with everything you filled in and tells you, in the editor, what could not be copied. The original page is not changed: compare the two, publish the new one and choose it as the homepage in Settings > Reading.
+
+### How to build a page with blocks?
+
+Create a page, choose the Blocks template and open the Patterns tab of the inserter: the sections of the theme are in the Coletivo category. There are also complete pages: Home, About, Services, Projects, Event, Blog and Contact. To start from one of them, use the buttons in Appearance > Coletivo Theme. The options of the Customizer sections are not changed.
+
+### Can I use Elementor, Beaver Builder or another page builder?
+
+Yes. Choose the Blocks template in the page and open it in the builder: the header and the footer of the theme stay, and the content uses the full width. With Elementor, use the button in Appearance > Coletivo Theme to apply the colors and fonts of the theme. Sites that use the Customizer sections in the home page keep them until a content made in the builder is published in that page.
+
+### How to try the theme without installing it?
+
+Open the [demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/viniciusdsales/tema-coletivo/update-boostrap/blueprint.json). It runs in the browser and nothing is saved.
 
 ## Credits
  - OnePress Contributors: famethemes, congthien, kientrong
@@ -81,18 +131,14 @@ normalize.css http://necolas.github.io/normalize.css/, (C) 2012-2015 Nicolas Gal
     Source: http://mynameismatthieu.com/WOW/
     License: https://github.com/matthieua/WOW/blob/master/LICENSE-MIT
 
- - Tether
-    Source: https://github.com/HubSpot/tether
-    License: https://github.com/HubSpot/tether#license MIT LICENSE
-
- - bootstrap
+ - Bootstrap 5.3.9
     Source: https://github.com/twbs/bootstrap
-    License: https://github.com/twbs/bootstrap/blob/master/LICENSE MIT LICENSE
+    License: https://github.com/twbs/bootstrap/blob/main/LICENSE MIT LICENSE
 
  - jQuery Parallax
     Source: http://www.ianlunn.co.uk/plugins/jquery-parallax/
     License: Dual licensed under the MIT and GPL licenses: https://github.com/IanLunn/jQuery-Parallax#jquery-parallax
 
- - FontAwesome
-    Source: https://fortawesome.github.io/Font-Awesome/
-    License: GPL - https://fortawesome.github.io/Font-Awesome/license/
+ - Font Awesome Free 6.7.2
+    Source: https://fontawesome.com
+    License: https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT)

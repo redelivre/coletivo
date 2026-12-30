@@ -1,4 +1,3 @@
-
 function preload_images( images, complete_callback ) {
     var id = '_img_loading_'+( new Date().getTime() );
     jQuery( 'body').append( '<div id="'+id+'"></div>' );
@@ -181,6 +180,7 @@ jQuery( document ).ready( function( $ ) {
 * Smooth scroll for navigation and other elements
 */
 ( function( $ ) {
+    var reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
     var mobile_max_width =  1140; // Media max width for mobile
     var main_navigation = jQuery('.main-navigation .coletivo-menu');
     var stite_header =  $( '.site-header' );
@@ -190,6 +190,7 @@ jQuery( document ).ready( function( $ ) {
         event.preventDefault();
         jQuery('#nav-toggle').toggleClass('nav-is-visible');
         main_navigation.toggleClass("coletivo-menu-mobile");
+        jQuery( this ).attr( 'aria-expanded', main_navigation.hasClass( 'coletivo-menu-mobile' ) ? 'true' : 'false' );
         jQuery('.header-widget').toggleClass("header-widget-mobile");
         if ( main_navigation.hasClass( 'coletivo-menu-mobile' ) && $( window).width() <= mobile_max_width ) {
             var h = $( window).height( ) - stite_header.height();
@@ -215,32 +216,79 @@ jQuery( document ).ready( function( $ ) {
     } );
 
     jQuery('.coletivo-menu li.menu-item-has-children, .coletivo-menu li.page_item_has_children').each( function() {
-        jQuery(this).prepend('<div class="nav-toggle-subarrow"><i class="fa fa-angle-down"></i></div>');
+        var arrow = jQuery( '<div class="nav-toggle-subarrow" role="button" tabindex="0" aria-expanded="false"><i class="fa fa-angle-down" aria-hidden="true"></i></div>' );
+        arrow.attr( 'aria-label', jQuery( this ).children( 'a' ).text() );
+        jQuery( this ).prepend( arrow );
     });
 
-    jQuery('.nav-toggle-subarrow, .nav-toggle-subarrow .nav-toggle-subarrow').click(
-        function () {
-            jQuery(this).parent().toggleClass("nav-toggle-dropdown");
-        }
-    );
+    jQuery( '.nav-toggle-subarrow' ).on( 'click', function () {
+        var item = jQuery( this ).parent().toggleClass( 'nav-toggle-dropdown' );
+        jQuery( this ).attr( 'aria-expanded', item.hasClass( 'nav-toggle-dropdown' ) ? 'true' : 'false' );
+    } );
 
-    // Get the header height and wpadminbar height if enable.
-    var h;
+    // Let the keyboard use the menu toggles as buttons.
+    jQuery( '#nav-toggle, .nav-toggle-subarrow' ).on( 'keydown', function ( event ) {
+        if ( ' ' === event.key || ( 'Enter' === event.key && ! this.href ) ) {
+            event.preventDefault();
+            jQuery( this ).trigger( 'click' );
+        }
+    } );
+
+    // Open the submenu to the left when it does not fit in the window.
+    jQuery( '.coletivo-menu li' ).on( 'mouseenter focusin', function () {
+        var submenu = jQuery( this ).children( 'ul' ).removeClass( 'submenu-left' );
+        if ( submenu.length && ! main_navigation.hasClass( 'coletivo-menu-mobile' ) &&
+            submenu[0].getBoundingClientRect().right > document.documentElement.clientWidth ) {
+            submenu.addClass( 'submenu-left' );
+        }
+    } );
+
+    // Height covered by the admin bar and the sticky header, when present.
+    // jQuery 3 returns undefined for missing elements, so always fall back to 0.
+    function headerOffset() {
+        var offset = $( '#wpadminbar' ).height() || 0;
+        if ( coletivo_js_settings.coletivo_disable_sticky_header != '1' ) {
+            offset += $( '.site-header' ).height() || 0;
+        }
+        return offset;
+    }
+
+    var h = headerOffset();
     window.current_nav_item = false;
-    if ( coletivo_js_settings.coletivo_disable_sticky_header != '1' ) {
-        h = jQuery('#wpadminbar').height() + jQuery('.site-header').height();
-    } else {
-        h = jQuery('#wpadminbar').height();
+
+    // Get the element a link points to, only when it lives in the current page.
+    function samePageTarget( link ) {
+        var id, element;
+        if ( ! link.hash || link.hash.length < 2 || link.host !== window.location.host ) {
+            return null;
+        }
+        if ( link.pathname.replace( /\/+$/, '' ) !== window.location.pathname.replace( /\/+$/, '' ) ) {
+            return null;
+        }
+        try {
+            id = decodeURIComponent( link.hash.substring( 1 ) );
+        } catch ( e ) {
+            return null;
+        }
+        element = document.getElementById( id );
+        if ( ! element && 'home' === id ) {
+            element = document.getElementById( 'page' );
+        }
+        return element ? $( element ) : null;
     }
 
     // Navigation click to section.
-    jQuery('.home #site-navigation li a[href*="#"]').on('click', function(event){
+    jQuery('#site-navigation li a[href*="#"]').on('click', function(event){
+        var target = samePageTarget( this );
+        if ( ! target ) {
+            return;
+        }
         event.preventDefault();
         // if in mobile mod
         if (  jQuery( '.coletivo-menu' ).hasClass( 'coletivo-menu-mobile' ) ) {
             jQuery( '#nav-toggle' ).trigger( 'click' );
         }
-        smoothScroll( jQuery( this.hash ) );
+        smoothScroll( target );
     });
 
     function setNavActive( currentNode ){
@@ -301,11 +349,7 @@ jQuery( document ).ready( function( $ ) {
         if ( ! window.current_nav_item ) {
             var current_top = jQuery( window ).scrollTop();
 
-            if ( coletivo_js_settings.coletivo_disable_sticky_header != '1' ) {
-                h = jQuery('#wpadminbar').height() + jQuery('.site-header').height();
-            } else {
-                h = jQuery('#wpadminbar').height();
-            }
+            h = headerOffset();
 
             if( _scroll_top < current_top )
             {
@@ -341,17 +385,21 @@ jQuery( document ).ready( function( $ ) {
     });
 
     // Move to the right section on page load.
-    jQuery(window).load(function(){
-        var urlCurrent = location.hash;
-        if ( jQuery( urlCurrent ).length > 0 ) {
-            smoothScroll( urlCurrent );
+    jQuery( window ).on( 'load', function(){
+        var target = samePageTarget( window.location );
+        if ( target ) {
+            smoothScroll( target );
         }
     });
 
     // Other scroll to elements
     jQuery('.hero-slideshow-wrapper a[href*="#"]:not([href="#"]), .parallax-content a[href*="#"]:not([href="#"]), .back-top-top').on('click', function(event){
+        var target = samePageTarget( this );
+        if ( ! target ) {
+            return;
+        }
         event.preventDefault();
-        smoothScroll( jQuery( this.hash ) );
+        smoothScroll( target );
     });
 
     // Smooth scroll animation
@@ -359,10 +407,16 @@ jQuery( document ).ready( function( $ ) {
         if ( element.length <= 0 ) {
             return false;
         }
+        h = headerOffset();
+        // The keyboard and the screen readers continue from the section.
+        if ( ! element.is( 'a[href], button, input, select, textarea, [tabindex]' ) ) {
+            element.attr( 'tabindex', '-1' );
+        }
+        element[0].focus( { preventScroll: true } );
         jQuery("html, body").animate({
             scrollTop: ( jQuery( element ).offset().top - h) + "px"
         }, {
-            duration: 800,
+            duration: reducedMotion ? 0 : 800,
             easing: "swing",
             complete: function(){
                 window.current_nav_item = false;
@@ -377,7 +431,7 @@ jQuery( document ).ready( function( $ ) {
             jQuery("html, body").animate({
                 scrollTop: "0px"
             }, {
-                duration: 300,
+                duration: reducedMotion ? 0 : 300,
                 easing: "swing"
             });
         } );
@@ -408,42 +462,6 @@ jQuery(document).ready(function ( $ ) {
         );
         wow.init();
     }
-
-    /**
-     * Text rotator
-     */
-    jQuery(".js-rotating").Morphext({
-        // The [in] animation type. Refer to Animate.css for a list of available animations.
-        animation: coletivo_js_settings.hero_animation,
-        // An array of phrases to rotate are created based on this separator. Change it if you wish to separate the phrases differently (e.g. So Simple | Very Doge | Much Wow | Such Cool).
-        separator: "|",
-        // The delay between the changing of each phrase in milliseconds.
-        speed: parseInt( coletivo_js_settings.hero_speed ),
-        complete: function () {
-            // Called after the entrance animation is executed.
-        }
-    });
-
-    /**
-     * Responsive Videos
-     */
-    jQuery('.site-content').fitVids();
-
-
-    /**
-     * Video lightbox
-     */
-
-    if ($.fn.lightGallery ) {
-
-        $(".videolightbox-popup").lightGallery({});
-    }
-
-    // Counter Up
-    $('.counter').counterUp({
-        delay: 10,
-        time: 1000
-    });
 
     /**
      * Center vertical align for navigation.
@@ -487,7 +505,7 @@ jQuery(document).ready(function ( $ ) {
             }
             var images = hero.data('images') || false;
             if (typeof images == 'string') {
-                images = jQuery.parseJSON(images);
+                images = JSON.parse(images);
             }
 
             if (images) {
@@ -548,25 +566,6 @@ jQuery(document).ready(function ( $ ) {
             hero.find('.hero-slideshow-wrapper').find('.slider-spinner').remove();
         });
     });
-
-    $('.section-parallax').each(function () {
-        var s = $(this);
-        $('.parallax-bg', s).imagesLoaded({background: true}, function () {
-
-            s.stellar({
-                scrollProperty: 'scroll',
-                positionProperty: 'position',
-                horizontalScrolling: false,
-            });
-
-        }).fail(function (instance) {
-
-        });
-    });
-
-
-
-
 
     /**
      * Gallery
@@ -706,19 +705,66 @@ jQuery(document).ready(function ( $ ) {
             $('.enable-lightbox', $context).lightGallery({
                 mode: 'lg-fade',
                 selector: 'a',
+                getCaptionFromTitleOrAlt: false
                 //cssEasing : 'cubic-bezier(0.25, 0, 0.25, 1)'
             });
 
         }
     }
 
-    coletivo_gallery_init( $( '.gallery-content' ) );
+    /**
+     * Start the scripts of the sections inside an element.
+     */
+    function coletivo_sections_init( $context ) {
+        // Text rotator
+        $( '.js-rotating', $context ).Morphext({
+            // The [in] animation type. Refer to Animate.css for a list of available animations.
+            animation: coletivo_js_settings.hero_animation,
+            // An array of phrases to rotate are created based on this separator.
+            separator: "|",
+            // The delay between the changing of each phrase in milliseconds.
+            speed: parseInt( coletivo_js_settings.hero_speed )
+        });
+
+        // Responsive videos
+        $context.fitVids();
+
+        // Video lightbox
+        if ( $.fn.lightGallery ) {
+            // Captions only come from data-sub-html, escaped on the server: title and
+            // alt are plain text and would be parsed as HTML. See CVE-2025-5092.
+            $( '.videolightbox-popup', $context ).lightGallery({
+                getCaptionFromTitleOrAlt: false
+            });
+        }
+
+        // Counter Up
+        $( '.counter', $context ).counterUp({
+            delay: 10,
+            time: 1000
+        });
+
+        // Parallax
+        $( '.section-parallax', $context ).each( function() {
+            var section = $( this );
+            $( '.parallax-bg', section ).imagesLoaded( { background: true }, function() {
+                section.stellar({
+                    scrollProperty: 'scroll',
+                    positionProperty: 'position',
+                    horizontalScrolling: false
+                });
+            } );
+        } );
+
+        coletivo_gallery_init( $( '.gallery-content', $context ) );
+    }
+
+    coletivo_sections_init( $( '.site-content' ) );
 
     if ( 'undefined' !== typeof wp && wp.customize && wp.customize.selectiveRefresh ) {
         wp.customize.selectiveRefresh.bind( 'partial-content-rendered', function( placement ) {
-            if ( placement.partial.id == 'section-gallery' ) {
-                coletivo_gallery_init( placement.container.find( '.gallery-content' ) );
-
+            if ( 0 === placement.partial.id.indexOf( 'section-' ) ) {
+                coletivo_sections_init( placement.container );
                 // Trigger resize to make other sections work.
                 $( window ).resize();
             }

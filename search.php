@@ -7,18 +7,22 @@
  * @package coletivo
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 get_header(); ?>
 
 	<div id="content" class="site-content">
 
-		<div class="page-header">
+		<div class="page-header" role="region" aria-labelledby="page-title">
 			<div class="container">
-				<h1 class="page-title"><?php printf( esc_html__( 'Search Results for: %s', 'coletivo' ), '<span>' . get_search_query() . '</span>' ); ?></h1>
+				<h1 id="page-title" class="page-title"><?php printf( esc_html__( 'Search Results for: %s', 'coletivo' ), '<span>' . get_search_query() . '</span>' ); ?></h1>
 			</div>
 		</div>
 
 
-		<div id="content-inside" class="container right-sidebar">
+		<div id="content-inside" class="container <?php echo esc_attr( coletivo_get_sidebar_class() ); ?>">
 			<section id="primary" class="content-area">
 				<main id="main" class="site-main" role="main">
 
