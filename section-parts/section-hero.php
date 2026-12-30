@@ -41,7 +41,9 @@ if ( empty( $images ) ){
 	$images = array( get_template_directory_uri().'/assets/images/coletivo1.jpg' );
 }
 
-$is_parallax =  get_theme_mod( 'coletivo_hero_parallax' ) == 1 && ! empty( $images ) ;
+$variation   = coletivo_get_variation( 'hero' );
+// The photo only moves when it is behind the whole section.
+$is_parallax = get_theme_mod( 'coletivo_hero_parallax' ) == 1 && ! empty( $images ) && ! in_array( $variation, array( 'split', 'color' ), true );
 
 if ( $is_parallax ) {
     echo '<div id="parallax-hero" class="parallax-hero parallax-window" data-over-scroll-fix="true" data-z-index="1" data-speed="0.3" data-image-src="'.esc_url( $images[0] ).'" data-parallax="scroll" data-position="center" data-bleed="0">';
@@ -53,6 +55,9 @@ if ( $is_parallax ) {
 		echo 'hero-slideshow-fullscreen';
 	} else {
 		echo 'hero-slideshow-normal';
+	}
+	if ( 'default' !== $variation ) {
+		echo ' hero-variation-' . esc_attr( $variation );
 	} ?>">
 		<?php
 		$layout = get_theme_mod( 'coletivo_hero_layout', 1 );
@@ -96,7 +101,7 @@ if ( $is_parallax ) {
 				<?php
 		}
 
-		if ( ! empty ( $images) && ! $is_parallax ) {
+		if ( ! empty ( $images) && ! $is_parallax && 'color' !== $variation ) {
 			?>
 			<script>
 				jQuery(document).ready(function () {

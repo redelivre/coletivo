@@ -485,6 +485,7 @@ require get_template_directory() . '/inc/section-copies.php';
 require get_template_directory() . '/inc/theme-style.php';
 require get_template_directory() . '/inc/block-patterns.php';
 require get_template_directory() . '/inc/page-builders.php';
+require get_template_directory() . '/inc/variations.php';
 require get_template_directory() . '/inc/recommended-plugins.php';
 require get_template_directory() . '/inc/section-styles.php';
 

@@ -55,6 +55,7 @@ if ( !$disable && !empty( $data ) ) {
 
                 ?>
                 <div class="feature-item col-lg-<?php echo esc_attr( $layout ); ?> col-sm-6 wow slideInUp">
+                    <?php coletivo_card_box(); ?>
                     <div class="feature-media">
                         <?php if ( $f['link'] ) { ?><a href="<?php echo esc_url( $f['link']  ); ?>"><?php } ?>
                         <?php echo $media; ?>
@@ -62,6 +63,7 @@ if ( !$disable && !empty( $data ) ) {
                     </div>
                     <h4><?php if ( $f['link'] ) { ?><a href="<?php echo esc_url( $f['link']  ); ?>"><?php } ?><?php echo esc_html( $f['title'] ); ?><?php if ( $f['link'] )  { ?></a><?php } ?></h4>
                     <div><?php echo wp_kses_post( $f['desc'] ); ?></div>
+                    <?php coletivo_card_box( false ); ?>
                 </div>
             <?php
             }// end loop featues

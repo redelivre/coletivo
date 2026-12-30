@@ -78,9 +78,11 @@ if ( ! function_exists( 'coletivo_site_header' ) ) {
                     <nav id="site-navigation" class="main-navigation" role="navigation">
                         <ul class="coletivo-menu">
                             <?php wp_nav_menu(array('theme_location' => 'primary', 'container' => '', 'items_wrap' => '%3$s')); ?>
+                            <?php coletivo_header_button( true ); ?>
                         </ul>
                     </nav>
                     <!-- #site-navigation -->
+                    <?php coletivo_header_button(); ?>
                 </div>
             </div>
         </header><!-- #masthead -->

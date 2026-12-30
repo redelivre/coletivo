@@ -530,3 +530,40 @@ body .wp-full-overlay{
     background: transparent;
     border-style: dashed;
 }
+
+/* Color palettes */
+.coletivo-palettes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+.coletivo-palette {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #fff;
+    color: #1d2327;
+    text-align: left;
+    cursor: pointer;
+}
+.coletivo-palette:hover {
+    border-color: #1d2327;
+}
+.coletivo-palette:focus-visible, .coletivo-palette[aria-pressed="true"] {
+    border-color: #2271b1;
+    outline: 1px solid #2271b1;
+}
+.coletivo-palette-colors {
+    display: flex;
+    flex: none;
+    overflow: hidden;
+    border-radius: 3px;
+}
+.coletivo-palette-colors span {
+    width: 16px;
+    height: 24px;
+}

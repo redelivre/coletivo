@@ -56,6 +56,7 @@ if ( ! empty( $user_ids ) ) {
                                 $n ++ ;
                                 ?>
                                 <div class="team-member wow slideInUp">
+                                    <?php coletivo_card_box(); ?>
                                     <div class="member-thumb">
                                         <?php if ( $link ) { ?>
                                             <a href="<?php echo esc_url( $link ); ?>">
@@ -70,6 +71,7 @@ if ( ! empty( $user_ids ) ) {
                                         <h5 class="member-name"><?php if ( $link ) { ?><a href="<?php echo esc_url( $link ); ?>"><?php } ?><?php echo esc_html( $data->post_title ); ?><?php if ( $link ) { ?></a><?php } ?></h5>
                                         <span class="member-position"><?php echo esc_html( $data->post_content ); ?></span>
                                     </div>
+                                    <?php coletivo_card_box( false ); ?>
                                 </div>
                                 <?php
                             }
