@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T19:09:55+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.6\n"
+"POT-Creation-Date: 2026-12-30T19:14:36+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -203,6 +203,81 @@ msgstr ""
 msgid "Follows ABNT NBR 17225 and WCAG 2.2 AA: darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines."
 msgstr ""
 
+#: inc/ai-agents.php:267
+msgid "Pages"
+msgstr ""
+
+#: inc/ai-agents.php:268
+msgid "Portfolio"
+msgstr ""
+
+#: inc/ai-agents.php:269
+#: inc/customizer/section-store.php:28
+msgid "Products"
+msgstr ""
+
+#: inc/ai-agents.php:270
+msgid "Posts"
+msgstr ""
+
+#: inc/ai-agents.php:296
+#: inc/block-patterns.php:52
+#: patterns/contact.php:18
+msgid "Contact"
+msgstr ""
+
+#: inc/ai-agents.php:392
+msgid "Search and AI agents"
+msgstr ""
+
+#: inc/ai-agents.php:393
+msgid "Helps search engines and AI assistants to understand the site."
+msgstr ""
+
+#: inc/ai-agents.php:398
+msgid "The site belongs to"
+msgstr ""
+
+#: inc/ai-agents.php:399
+msgid "Used in the structured data (schema.org), with the logo, the social networks and the contact shown in the site."
+msgstr ""
+
+#: inc/ai-agents.php:401
+msgid "An organization, company or collective"
+msgstr ""
+
+#: inc/ai-agents.php:402
+msgid "A person"
+msgstr ""
+
+#: inc/ai-agents.php:407
+msgid "Disable the structured data"
+msgstr ""
+
+#: inc/ai-agents.php:409
+msgid "Your SEO plugin already creates it, so the theme does not."
+msgstr ""
+
+#: inc/ai-agents.php:410
+msgid "It is turned off by itself when a SEO plugin is active."
+msgstr ""
+
+#: inc/ai-agents.php:414
+msgid "Create the llms.txt file"
+msgstr ""
+
+#: inc/ai-agents.php:415
+msgid "A summary of the public pages, posts and products for AI assistants, in the address /llms.txt. It needs friendly permalinks."
+msgstr ""
+
+#: inc/ai-agents.php:419
+msgid "Introduction of the llms.txt file"
+msgstr ""
+
+#: inc/ai-agents.php:420
+msgid "What the site is, who it is for and what is important to know."
+msgstr ""
+
 #: inc/animations.php:23
 #: inc/variations.php:41
 msgid "Default of the style"
@@ -266,11 +341,6 @@ msgstr ""
 
 #: inc/block-patterns.php:51
 msgid "Event"
-msgstr ""
-
-#: inc/block-patterns.php:52
-#: patterns/contact.php:18
-msgid "Contact"
 msgstr ""
 
 #: inc/block-patterns.php:88
@@ -1549,10 +1619,6 @@ msgstr ""
 
 #: inc/customizer/section-store.php:18
 msgid "Section: Store"
-msgstr ""
-
-#: inc/customizer/section-store.php:28
-msgid "Products"
 msgstr ""
 
 #: inc/customizer/section-store.php:29

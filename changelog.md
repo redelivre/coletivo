@@ -2,6 +2,11 @@
 CHANGELOG
 =========
 
+## 2.7
+* Structured data (schema.org) of the site, the pages and the posts, with the logo, the social networks, the phone and the address shown in the site. It is not printed when a SEO plugin already does it, and can be disabled
+* Optional llms.txt file, a summary of the public pages, posts and products for AI assistants, with an introduction written by the owner of the site. With WooCommerce, it is added to the file of the store
+* New section in Customizer > Theme Options > Search and AI agents
+
 ## 2.6
 * Accessibility based on ABNT NBR 17225, the Brazilian standard for the web, and WCAG 2.2 AA, in the Classic, Modern and dark styles
 * New option in Customizer > Theme Options > Global: accessible colors and links. It darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines. It is on in new sites and off in the sites that already use the theme

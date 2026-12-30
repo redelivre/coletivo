@@ -2402,3 +2402,51 @@ msgstr "Ver el vídeo"
 msgid "Photo %d"
 msgstr "Foto %d"
 
+msgid "Search and AI agents"
+msgstr "Búsqueda y agentes de IA"
+
+msgid "Helps search engines and AI assistants to understand the site."
+msgstr "Ayuda a los buscadores y asistentes de IA a entender el sitio."
+
+msgid "The site belongs to"
+msgstr "El sitio es de"
+
+msgid "Used in the structured data (schema.org), with the logo, the social networks and the contact shown in the site."
+msgstr "Se usa en los datos estructurados (schema.org), con el logotipo, las redes sociales y el contacto que muestra el sitio."
+
+msgid "An organization, company or collective"
+msgstr "Una organización, empresa o colectivo"
+
+msgid "A person"
+msgstr "Una persona"
+
+msgid "Disable the structured data"
+msgstr "Desactivar los datos estructurados"
+
+msgid "Your SEO plugin already creates it, so the theme does not."
+msgstr "Tu plugin de SEO ya los crea, por eso el tema no lo hace."
+
+msgid "It is turned off by itself when a SEO plugin is active."
+msgstr "Se desactiva solo cuando hay un plugin de SEO activo."
+
+msgid "Create the llms.txt file"
+msgstr "Crear el archivo llms.txt"
+
+msgid "A summary of the public pages, posts and products for AI assistants, in the address /llms.txt. It needs friendly permalinks."
+msgstr "Un resumen de las páginas, entradas y productos públicos para asistentes de IA, en la dirección /llms.txt. Necesita los enlaces permanentes amigables."
+
+msgid "Introduction of the llms.txt file"
+msgstr "Presentación del archivo llms.txt"
+
+msgid "What the site is, who it is for and what is important to know."
+msgstr "Qué es el sitio, para quién es y qué es importante saber."
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Portfolio"
+msgstr "Portafolio"
+
+msgid "Posts"
+msgstr "Entradas"
+

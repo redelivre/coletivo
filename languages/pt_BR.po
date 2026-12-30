@@ -2509,6 +2509,54 @@ msgstr "Assistir ao vídeo"
 msgid "Photo %d"
 msgstr "Foto %d"
 
+msgid "Search and AI agents"
+msgstr "Busca e agentes de IA"
+
+msgid "Helps search engines and AI assistants to understand the site."
+msgstr "Ajuda buscadores e assistentes de IA a entender o site."
+
+msgid "The site belongs to"
+msgstr "O site é de"
+
+msgid "Used in the structured data (schema.org), with the logo, the social networks and the contact shown in the site."
+msgstr "Usado nos dados estruturados (schema.org), com o logo, as redes sociais e o contato mostrados no site."
+
+msgid "An organization, company or collective"
+msgstr "Uma organização, empresa ou coletivo"
+
+msgid "A person"
+msgstr "Uma pessoa"
+
+msgid "Disable the structured data"
+msgstr "Desativar os dados estruturados"
+
+msgid "Your SEO plugin already creates it, so the theme does not."
+msgstr "Seu plugin de SEO já cria esses dados, então o tema não cria."
+
+msgid "It is turned off by itself when a SEO plugin is active."
+msgstr "Desliga sozinho quando há um plugin de SEO ativo."
+
+msgid "Create the llms.txt file"
+msgstr "Criar o arquivo llms.txt"
+
+msgid "A summary of the public pages, posts and products for AI assistants, in the address /llms.txt. It needs friendly permalinks."
+msgstr "Um resumo das páginas, posts e produtos públicos para assistentes de IA, no endereço /llms.txt. Precisa dos links permanentes amigáveis."
+
+msgid "Introduction of the llms.txt file"
+msgstr "Apresentação do arquivo llms.txt"
+
+msgid "What the site is, who it is for and what is important to know."
+msgstr "O que é o site, para quem é e o que é importante saber."
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Portfolio"
+msgstr "Portfólio"
+
+msgid "Posts"
+msgstr "Posts"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 
@@ -2718,9 +2766,6 @@ msgstr "Foto %d"
 
 #~ msgid "Site Colors"
 #~ msgstr "Cores do Site"
-
-#~ msgid "Portfolio"
-#~ msgstr "Portfolio"
 
 #~ msgid "Join our Newsletter"
 #~ msgstr "Assine nossa Newsletter"
