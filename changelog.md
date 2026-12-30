@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+## 1.9.2
+* Pages: option to hide the page title ([#7](https://github.com/redelivre/coletivo/issues/7))
+
 ## 1.9.1
 * Gallery: show the galleries created in the block editor, including those inside groups, columns and synced patterns ([#41](https://github.com/redelivre/coletivo/issues/41))
 * Gallery: show all galleries of the page, not only the first one

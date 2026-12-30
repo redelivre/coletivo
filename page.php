@@ -28,7 +28,7 @@ get_header(); ?>
 	
 	<div id="content-inside" class="container no-sidebar">
 	
-		<?php the_title( '<h2 class="fullheader-title">', '</h2>' ); ?>
+		<?php coletivo_page_title( 'h2', 'fullheader-title' ); ?>
 
 		<div id="primary" class="content-area">
 			<main id="main" class="site-main" role="main">

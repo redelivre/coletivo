@@ -13,13 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header(); ?>
 
 	<div id="content" class="site-content">
-		<div class="page-header">
-			<div class="container">
-				<header class="entry-header">
-					<?php the_title( '<h1 class="page-title">', '</h1>' ); ?>
-				</header><!-- .entry-header -->
-			</div>
-		</div>
+		<?php coletivo_page_title( 'h1', 'page-title', '<div class="page-header"><div class="container"><header class="entry-header">', '</header></div></div>' ); ?>
 		<?php echo coletivo_breadcrumb(); ?>
 		<div id="content-inside" class="container right-sidebar">
 			<div id="primary" class="content-area">

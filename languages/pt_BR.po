@@ -1367,6 +1367,12 @@ msgstr ""
 "Me parece que você não conseguiu encontrar o que queria. Talvez uma busca "
 "possa auxiliar."
 
+msgid "Page Options"
+msgstr "Opções da página"
+
+msgid "Hide Page Title"
+msgstr "Esconder título da página"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

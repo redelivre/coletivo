@@ -20,7 +20,7 @@ get_header(); ?>
 <?php endif; ?>
 
 <div id="content" class="container">
-	<?php the_title( '<h2 class="fullheader-title">', '</h2>' ); ?>
+	<?php coletivo_page_title( 'h2', 'fullheader-title' ); ?>
 		<div id="fullwidth" class="content-area">
 				
 			<?php
