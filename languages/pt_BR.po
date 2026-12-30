@@ -1878,6 +1878,42 @@ msgid "With Sidebar"
 msgstr "Com barra lateral"
 
 #, php-format
+msgid "Style"
+msgstr "Estilo"
+
+msgid "The Modern style changes fonts, spacing, buttons and cards. The content is the same."
+msgstr "O estilo Moderno muda fontes, espaçamentos, botões e cards. O conteúdo é o mesmo."
+
+msgid "Classic"
+msgstr "Clássico"
+
+msgid "Modern"
+msgstr "Moderno"
+
+msgid "Secondary Color"
+msgstr "Cor secundária"
+
+msgid "Footer, Counter section and Hero of the Modern style."
+msgstr "Rodapé, seção Contador e Hero do estilo Moderno."
+
+msgid "Fonts"
+msgstr "Fontes"
+
+msgid "Fonts of the device"
+msgstr "Fontes do dispositivo"
+
+msgid "Small"
+msgstr "Pequeno"
+
+msgid "Medium"
+msgstr "Médio"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Extra large"
+msgstr "Extra grande"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 

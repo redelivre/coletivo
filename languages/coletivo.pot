@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T18:04:56+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.0\n"
+"POT-Creation-Date: 2026-12-30T18:24:56+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -82,80 +82,80 @@ msgstr ""
 msgid "Back To Top"
 msgstr ""
 
-#: functions.php:63
+#: functions.php:80
 msgid "Primary Menu"
 msgstr ""
 
-#: functions.php:64
+#: functions.php:81
 msgid "Page Menu"
 msgstr ""
 
-#: functions.php:92
-#: inc/customizer/options.php:40
+#: functions.php:109
+#: inc/customizer/options.php:73
 msgid "Primary Color"
 msgstr ""
 
-#: functions.php:97
+#: functions.php:114
 msgid "Dark"
 msgstr ""
 
-#: functions.php:102
+#: functions.php:119
 msgid "Gray"
 msgstr ""
 
-#: functions.php:107
+#: functions.php:124
 msgid "Light"
 msgstr ""
 
-#: functions.php:112
+#: functions.php:129
 msgid "White"
 msgstr ""
 
-#: functions.php:178
-#: inc/customizer/options.php:85
+#: functions.php:195
+#: inc/customizer/options.php:118
 msgid "Sidebar"
 msgstr ""
 
-#: functions.php:180
+#: functions.php:197
 msgid "Default sidebar for blog template"
 msgstr ""
 
-#: functions.php:189
+#: functions.php:206
 msgid "Page"
 msgstr ""
 
-#: functions.php:191
+#: functions.php:208
 msgid "Sidebar for template With Sidebar"
 msgstr ""
 
 #. translators: %d: column number
-#: functions.php:202
+#: functions.php:219
 #, php-format
 msgid "Footer: column %d"
 msgstr ""
 
-#: functions.php:204
+#: functions.php:221
 msgid "Only the columns with widgets are shown."
 msgstr ""
 
 #. translators: %d: column number
-#: functions.php:218
+#: functions.php:235
 #, php-format
 msgid "Widgets Section: column %d"
 msgstr ""
 
-#: functions.php:220
+#: functions.php:237
 msgid "Shown in the Widgets section of the front page."
 msgstr ""
 
 #. Translators: If there are characters in your language that are not supported by Open Sans, translate this to 'off'. Do not translate into your own language.
-#: functions.php:333
+#: functions.php:350
 msgctxt "Open Sans font: on or off"
 msgid "on"
 msgstr ""
 
 #. Translators: If there are characters in your language that are not supported by Raleway, translate this to 'off'. Do not translate into your own language.
-#: functions.php:339
+#: functions.php:356
 msgctxt "Raleway font: on or off"
 msgid "on"
 msgstr ""
@@ -358,7 +358,7 @@ msgid "Layout"
 msgstr ""
 
 #: inc/customizer/helpers.php:108
-#: inc/customizer/options.php:379
+#: inc/customizer/options.php:412
 msgid "List"
 msgstr ""
 
@@ -392,169 +392,202 @@ msgstr ""
 msgid "Global"
 msgstr ""
 
-#: inc/customizer/options.php:58
-msgid "Disable animation effect?"
+#: inc/customizer/options.php:38
+msgid "Style"
+msgstr ""
+
+#: inc/customizer/options.php:39
+msgid "The Modern style changes fonts, spacing, buttons and cards. The content is the same."
+msgstr ""
+
+#: inc/customizer/options.php:42
+msgid "Classic"
+msgstr ""
+
+#: inc/customizer/options.php:43
+msgid "Modern"
+msgstr ""
+
+#: inc/customizer/options.php:52
+#: incheme-style.php:209
+msgid "Secondary Color"
+msgstr ""
+
+#: inc/customizer/options.php:53
+msgid "Footer, Counter section and Hero of the Modern style."
 msgstr ""
 
 #: inc/customizer/options.php:60
+msgid "Fonts"
+msgstr ""
+
+#: inc/customizer/options.php:65
+msgid "Fonts of the device"
+msgstr ""
+
+#: inc/customizer/options.php:91
+msgid "Disable animation effect?"
+msgstr ""
+
+#: inc/customizer/options.php:93
 msgid "Check this box to disable all element animation when scroll."
 msgstr ""
 
-#: inc/customizer/options.php:75
+#: inc/customizer/options.php:108
 msgid "Header Transparent"
 msgstr ""
 
-#: inc/customizer/options.php:77
+#: inc/customizer/options.php:110
 msgid "Apply for front page template only."
 msgstr ""
 
-#: inc/customizer/options.php:86
+#: inc/customizer/options.php:119
 msgid "For the blog, search and pages with sidebar."
 msgstr ""
 
-#: inc/customizer/options.php:88
+#: inc/customizer/options.php:121
 msgid "On the right"
 msgstr ""
 
-#: inc/customizer/options.php:89
+#: inc/customizer/options.php:122
 msgid "On the left"
 msgstr ""
 
-#: inc/customizer/options.php:90
+#: inc/customizer/options.php:123
 msgid "Without sidebar"
 msgstr ""
 
-#: inc/customizer/options.php:95
+#: inc/customizer/options.php:128
 msgid "Disable Google Fonts?"
 msgstr ""
 
-#: inc/customizer/options.php:96
+#: inc/customizer/options.php:129
 msgid "The site uses the fonts of the device and does not connect to Google."
 msgstr ""
 
-#: inc/customizer/options.php:101
+#: inc/customizer/options.php:134
 msgid "Header"
 msgstr ""
 
-#: inc/customizer/options.php:115
+#: inc/customizer/options.php:148
 msgid "Background Color"
 msgstr ""
 
-#: inc/customizer/options.php:129
+#: inc/customizer/options.php:162
 msgid "Site Title Color"
 msgstr ""
 
-#: inc/customizer/options.php:131
+#: inc/customizer/options.php:164
 msgid "Only set if you don't use an image logo."
 msgstr ""
 
-#: inc/customizer/options.php:143
+#: inc/customizer/options.php:176
 msgid "Menu Link Color"
 msgstr ""
 
-#: inc/customizer/options.php:157
+#: inc/customizer/options.php:190
 msgid "Menu Link Hover/Active Color"
 msgstr ""
 
-#: inc/customizer/options.php:171
+#: inc/customizer/options.php:204
 msgid "Menu Link Hover/Active BG Color"
 msgstr ""
 
-#: inc/customizer/options.php:185
+#: inc/customizer/options.php:218
 msgid "Responsive Menu Button Color"
 msgstr ""
 
-#: inc/customizer/options.php:200
+#: inc/customizer/options.php:233
 msgid "Center vertical align for menu"
 msgstr ""
 
-#: inc/customizer/options.php:202
+#: inc/customizer/options.php:235
 msgid "If you use logo and your logo is too tall, check this box to auto vertical align menu."
 msgstr ""
 
-#: inc/customizer/options.php:216
+#: inc/customizer/options.php:249
 msgid "Disable Sticky Header?"
 msgstr ""
 
-#: inc/customizer/options.php:218
+#: inc/customizer/options.php:251
 msgid "Check this box to disable sticky header when scroll."
 msgstr ""
 
-#: inc/customizer/options.php:227
+#: inc/customizer/options.php:260
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer/options.php:237
+#: inc/customizer/options.php:270
 #: incemplate-tags.php:1241
 msgid "Few Rights Reserved"
 msgstr ""
 
-#: inc/customizer/options.php:244
+#: inc/customizer/options.php:277
 msgid "Footer Text"
 msgstr ""
 
-#: inc/customizer/options.php:260
+#: inc/customizer/options.php:293
 msgid "Footer Link"
 msgstr ""
 
-#: inc/customizer/options.php:276
+#: inc/customizer/options.php:309
 msgid "Show who developed the site?"
 msgstr ""
 
-#: inc/customizer/options.php:288
+#: inc/customizer/options.php:321
 msgid "Developer Logo"
 msgstr ""
 
-#: inc/customizer/options.php:301
+#: inc/customizer/options.php:334
 msgid "Developer Name"
 msgstr ""
 
-#: inc/customizer/options.php:302
+#: inc/customizer/options.php:335
 msgid "Shown when there is no logo and read by screen readers."
 msgstr ""
 
-#: inc/customizer/options.php:316
+#: inc/customizer/options.php:349
 msgid "Developer Link"
 msgstr ""
 
-#: inc/customizer/options.php:331
+#: inc/customizer/options.php:364
 msgid "Footer Info Background"
 msgstr ""
 
-#: inc/customizer/options.php:348
+#: inc/customizer/options.php:381
 msgid "Hide footer back to top?"
 msgstr ""
 
-#: inc/customizer/options.php:350
+#: inc/customizer/options.php:383
 msgid "Check this box to hide footer back to top button."
 msgstr ""
 
-#: inc/customizer/options.php:359
+#: inc/customizer/options.php:392
 msgid "Blog Settings"
 msgstr ""
 
-#: inc/customizer/options.php:372
+#: inc/customizer/options.php:405
 msgid "Blog style"
 msgstr ""
 
-#: inc/customizer/options.php:378
+#: inc/customizer/options.php:411
 #: inc/customizer/section-gallery.php:163
 msgid "Grid"
 msgstr ""
 
-#: inc/customizer/options.php:389
+#: inc/customizer/options.php:422
 msgid "Hero Options"
 msgstr ""
 
-#: inc/customizer/options.php:416
+#: inc/customizer/options.php:449
 msgid "Text animation"
 msgstr ""
 
-#: inc/customizer/options.php:432
+#: inc/customizer/options.php:465
 msgid "Speed"
 msgstr ""
 
-#: inc/customizer/options.php:433
+#: inc/customizer/options.php:466
 msgid "The delay between the changing of each phrase in milliseconds."
 msgstr ""
 
@@ -1809,6 +1842,22 @@ msgstr ""
 #: incemplate-tags.php:1249
 #, php-format
 msgid "Proudly Powered by %1$s"
+msgstr ""
+
+#: incheme-style.php:217
+msgid "Small"
+msgstr ""
+
+#: incheme-style.php:222
+msgid "Medium"
+msgstr ""
+
+#: incheme-style.php:227
+msgid "Large"
+msgstr ""
+
+#: incheme-style.php:232
+msgid "Extra large"
 msgstr ""
 
 #: search.php:20

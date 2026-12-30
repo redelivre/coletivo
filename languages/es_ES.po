@@ -1770,3 +1770,39 @@ msgstr "Parece que no encontramos lo que buscas. Quizá una búsqueda pueda ayud
 #: emplate-withsidebar.php:4
 msgid "With Sidebar"
 msgstr "Con barra lateral"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "The Modern style changes fonts, spacing, buttons and cards. The content is the same."
+msgstr "El estilo Moderno cambia fuentes, espacios, botones y tarjetas. El contenido es el mismo."
+
+msgid "Classic"
+msgstr "Clásico"
+
+msgid "Modern"
+msgstr "Moderno"
+
+msgid "Secondary Color"
+msgstr "Color secundario"
+
+msgid "Footer, Counter section and Hero of the Modern style."
+msgstr "Pie de página, sección Contador y Hero del estilo Moderno."
+
+msgid "Fonts"
+msgstr "Fuentes"
+
+msgid "Fonts of the device"
+msgstr "Fuentes del dispositivo"
+
+msgid "Small"
+msgstr "Pequeño"
+
+msgid "Medium"
+msgstr "Mediano"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Extra large"
+msgstr "Extragrande"

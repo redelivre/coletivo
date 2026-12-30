@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+## 2.1
+* New style: Modern, with new typography, spacing, buttons, cards, forms, header and footer. Choose it in Customizer > Theme Options > Global
+* Sites that already use the theme keep the Classic style, without changes; new sites start with the Modern one
+* Modern style: secondary color and fonts in the Customizer. The fonts are served by the theme, without Google Fonts
+* Modern style: the primary color is darkened in the links when it is too light to be read
+* Modern style: block editor with the same look as the site, secondary color in the palette, font sizes, spacing, borders and line height
+* Modern style: respect the reduced motion preference of the visitor
+* New filter for developers: `coletivo_js_settings`
+
 ## 2.0
 * Sections can be repeated: duplicate and remove them in the list of the Customizer. The copy follows the original until its options are changed ([#20](https://github.com/redelivre/coletivo/issues/20))
 * Pages with the Frontpage template can have their own sections, order and options: check "Use its own sections" in the page editor ([#23](https://github.com/redelivre/coletivo/issues/23), [#37](https://github.com/redelivre/coletivo/issues/37))
