@@ -2476,6 +2476,39 @@ msgstr "Logo para o modo escuro"
 msgid "Use it if your logo has dark letters."
 msgstr "Use se o seu logo tiver letras escuras."
 
+msgid "Accessible colors and links"
+msgstr "Cores e links acessíveis"
+
+msgid "Follows ABNT NBR 17225 and WCAG 2.2 AA: darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines."
+msgstr "Segue a ABNT NBR 17225 e a WCAG 2.2 AA: escurece as cores difíceis de ler, sublinha os links dos textos e limita o comprimento das linhas."
+
+msgid "opens in a new tab"
+msgstr "abre em nova aba"
+
+msgid "Pause the animations"
+msgstr "Pausar as animações"
+
+msgid "Play the animations"
+msgstr "Continuar as animações"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Próximo"
+
+msgid "Main menu"
+msgstr "Menu principal"
+
+msgid "Breadcrumbs"
+msgstr "Você está em"
+
+msgid "Play video"
+msgstr "Assistir ao vídeo"
+
+msgid "Photo %d"
+msgstr "Foto %d"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 

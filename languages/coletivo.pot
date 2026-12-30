@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T18:58:29+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.5\n"
+"POT-Creation-Date: 2026-12-30T19:09:55+00:00\n"
+"Project-Id-Version: Tema Coletivo 2.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -122,6 +122,8 @@ msgstr ""
 
 #: functions.php:200
 #: inc/customizer/options.php:118
+#: sidebar-page.php:18
+#: sidebar.php:18
 msgid "Sidebar"
 msgstr ""
 
@@ -171,6 +173,34 @@ msgstr ""
 
 #: header.php:29
 msgid "Skip to content"
+msgstr ""
+
+#: inc/accessibility.php:35
+msgid "opens in a new tab"
+msgstr ""
+
+#: inc/accessibility.php:36
+msgid "Pause the animations"
+msgstr ""
+
+#: inc/accessibility.php:37
+msgid "Play the animations"
+msgstr ""
+
+#: inc/accessibility.php:38
+msgid "Previous"
+msgstr ""
+
+#: inc/accessibility.php:39
+msgid "Next"
+msgstr ""
+
+#: inc/accessibility.php:152
+msgid "Accessible colors and links"
+msgstr ""
+
+#: inc/accessibility.php:153
+msgid "Follows ABNT NBR 17225 and WCAG 2.2 AA: darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines."
 msgstr ""
 
 #: inc/animations.php:23
@@ -610,7 +640,7 @@ msgid "Footer"
 msgstr ""
 
 #: inc/customizer/options.php:270
-#: inc/template-tags.php:1245
+#: inc/template-tags.php:1246
 msgid "Few Rights Reserved"
 msgstr ""
 
@@ -1915,6 +1945,10 @@ msgstr ""
 msgid "Menu"
 msgstr ""
 
+#: inc/template-tags.php:78
+msgid "Main menu"
+msgstr ""
+
 #: inc/template-tags.php:138
 #, php-format
 msgid "Posted on %s"
@@ -1983,20 +2017,30 @@ msgstr ""
 msgid "Your comment is awaiting moderation."
 msgstr ""
 
+#. translators: %d: number of the photo.
+#: inc/template-tags.php:1119
+#, php-format
+msgid "Photo %d"
+msgstr ""
+
 #. translators: %s: logo or name of the developer
-#: inc/template-tags.php:1233
+#: inc/template-tags.php:1234
 #, php-format
 msgid "Developed by %s"
 msgstr ""
 
-#: inc/template-tags.php:1251
+#: inc/template-tags.php:1252
 #, php-format
 msgid "%2$s %1$s"
 msgstr ""
 
-#: inc/template-tags.php:1253
+#: inc/template-tags.php:1254
 #, php-format
 msgid "Proudly Powered by %1$s"
+msgstr ""
+
+#: inc/template-tags.php:1268
+msgid "Breadcrumbs"
 msgstr ""
 
 #: inc/theme-style.php:248
@@ -2643,6 +2687,10 @@ msgstr ""
 
 #: section-parts/section-social.php:6
 msgid "social"
+msgstr ""
+
+#: section-parts/section-videolightbox.php:31
+msgid "Play video"
 msgstr ""
 
 #: single-jetpack-portfolio.php:30

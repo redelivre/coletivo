@@ -2369,3 +2369,36 @@ msgstr "Logotipo para el modo oscuro"
 msgid "Use it if your logo has dark letters."
 msgstr "Úsalo si tu logotipo tiene letras oscuras."
 
+msgid "Accessible colors and links"
+msgstr "Colores y enlaces accesibles"
+
+msgid "Follows ABNT NBR 17225 and WCAG 2.2 AA: darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines."
+msgstr "Sigue la ABNT NBR 17225 y las WCAG 2.2 AA: oscurece los colores difíciles de leer, subraya los enlaces de los textos y limita la longitud de las líneas."
+
+msgid "opens in a new tab"
+msgstr "se abre en una pestaña nueva"
+
+msgid "Pause the animations"
+msgstr "Pausar las animaciones"
+
+msgid "Play the animations"
+msgstr "Reanudar las animaciones"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Main menu"
+msgstr "Menú principal"
+
+msgid "Breadcrumbs"
+msgstr "Estás en"
+
+msgid "Play video"
+msgstr "Ver el vídeo"
+
+msgid "Photo %d"
+msgstr "Foto %d"
+

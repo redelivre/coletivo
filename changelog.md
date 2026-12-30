@@ -2,6 +2,15 @@
 CHANGELOG
 =========
 
+## 2.6
+* Accessibility based on ABNT NBR 17225, the Brazilian standard for the web, and WCAG 2.2 AA, in the Classic, Modern and dark styles
+* New option in Customizer > Theme Options > Global: accessible colors and links. It darkens the colors that are hard to read, underlines the links in the texts and limits the length of the lines. It is on in new sites and off in the sites that already use the theme
+* Visible focus for the keyboard on any color, Esc closes the menus, and the links of the menu move the focus to the section
+* Button to pause the Hero slideshow, the rotating text and the gallery sliders. Visitors who prefer less motion see them stopped
+* Headings, main region, sidebar, menus, icons, photos and videos have the right structure and name for screen readers
+* Links that open in a new tab say it to screen readers
+* Fix the fields of the checkout in the dark mode
+
 ## 2.5
 * Dark mode for the Modern style: the owner of the site chooses if it opens light, dark or in automatic, following the device of the visitor. It works with page cache
 * Optional button in the header to change between light and dark, that remembers the choice of the visitor

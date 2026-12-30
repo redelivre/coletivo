@@ -11,7 +11,7 @@ by Fame Themes.
 * Tags: one-column, two-columns, left-sidebar, right-sidebar, fluid-layout, responsive-layout, custom-menu, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, blue, light
 * Tested up to: WordPress 7.2
 * Tested with PHP: 8.4
-* Stable tag: 2.5
+* Stable tag: 2.6
 * License: GPLv2 or later
 * License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,12 @@ In Customizer > Theme Options > Global choose the style (Classic or Modern), a c
 ### How to use the dark mode?
 
 With the Modern style, choose in Customizer > Theme Options > Global how the site opens: light, dark or automatic. You can also let the visitors change it with a button in the header. If your logo has dark letters, add another one for the dark mode in Site Identity.
+
+### Is the theme accessible?
+
+The theme follows the requirements of ABNT NBR 17225, the Brazilian standard for web accessibility, and WCAG 2.2 AA in what depends on it: keyboard, focus, headings, regions, names of links and buttons, animations and screens from 320 pixels. Turn on "Accessible colors and links" in Customizer > Theme Options > Global to also have the colors, the links and the length of the lines. It is already on in new sites.
+
+The content is up to who writes it: alternative text for the photos, captions and Libras for the videos, clear links, headings in order and the colors chosen in the sections and blocks. Plugins need to be checked too.
 
 ### How to build a page with blocks?
 
