@@ -788,3 +788,13 @@ img.wp-smiley {
 .bypostauthor {
     margin: 0;
 }
+
+/* Block patterns */
+.has-xx-large-font-size {
+	font-size: clamp(2.75rem, 6vw, 4.5rem);
+	line-height: 1.1;
+}
+
+.has-secondary-background-color.has-text-color :is(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}

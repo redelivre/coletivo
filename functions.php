@@ -111,6 +111,11 @@ if ( ! function_exists( 'coletivo_setup' ) ) :
                                 'color' => maybe_hash_hex_color( get_theme_mod( 'coletivo_primary_color' ) ?: '#03c4eb' ),
                         ),
                         array(
+                                'name'  => esc_html__( 'Secondary Color', 'coletivo' ),
+                                'slug'  => 'secondary',
+                                'color' => coletivo_get_secondary_color(),
+                        ),
+                        array(
                                 'name'  => esc_html__( 'Dark', 'coletivo' ),
                                 'slug'  => 'dark',
                                 'color' => '#333333',
@@ -123,7 +128,7 @@ if ( ! function_exists( 'coletivo_setup' ) ) :
                         array(
                                 'name'  => esc_html__( 'Light', 'coletivo' ),
                                 'slug'  => 'light',
-                                'color' => '#f8f9f9',
+                                'color' => coletivo_get_light_color(),
                         ),
                         array(
                                 'name'  => esc_html__( 'White', 'coletivo' ),
@@ -478,6 +483,7 @@ require get_template_directory() . '/inc/extras.php';
 require get_template_directory() . '/inc/sections.php';
 require get_template_directory() . '/inc/section-copies.php';
 require get_template_directory() . '/inc/theme-style.php';
+require get_template_directory() . '/inc/block-patterns.php';
 require get_template_directory() . '/inc/recommended-plugins.php';
 require get_template_directory() . '/inc/section-styles.php';
 

@@ -71,13 +71,54 @@ function coletivo_get_color_mod( $name, $default ) {
 }
 
 /**
+ * Get the secondary color.
+ *
+ * @since 2.2
+ *
+ * @return string
+ */
+function coletivo_get_secondary_color() {
+	return coletivo_is_modern_style() ? coletivo_get_color_mod( 'coletivo_secondary_color', '#10272e' ) : '#222222';
+}
+
+/**
+ * Get the color of the text used over the secondary color, from the palette.
+ *
+ * @since 2.2
+ *
+ * @return string
+ */
+function coletivo_get_secondary_text_slug() {
+	return coletivo_get_luminance( coletivo_get_secondary_color() ) > 0.3 ? 'dark' : 'white';
+}
+
+/**
+ * Get the light color of the palette. In the Modern style it is a tint of the
+ * primary color, the same of the sections.
+ *
+ * @since 2.2
+ *
+ * @return string
+ */
+function coletivo_get_light_color() {
+	if ( ! coletivo_is_modern_style() ) {
+		return '#f8f9f9';
+	}
+	$light = '#';
+	foreach ( str_split( ltrim( coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' ), '#' ), 2 ) as $channel ) {
+		$light .= sprintf( '%02x', (int) round( hexdec( $channel ) * 0.07 + 255 * 0.93 ) );
+	}
+	return $light;
+}
+
+/**
  * Get the CSS variables of the Modern style.
  *
  * @return string
  */
 function coletivo_get_modern_variables() {
 	$primary   = coletivo_get_color_mod( 'coletivo_primary_color', '#0b7285' );
-	$secondary = coletivo_get_color_mod( 'coletivo_secondary_color', '#10272e' );
+	$secondary = coletivo_get_secondary_color();
 	$is_light  = function( $color ) {
 		return coletivo_get_luminance( $color ) > 0.3;
 	};
@@ -202,16 +243,6 @@ function coletivo_modern_editor_style() {
 	add_theme_support( 'appearance-tools' );
 	add_theme_support( 'custom-units' );
 
-	$palette = get_theme_support( 'editor-color-palette' );
-	$palette = is_array( $palette ) ? $palette[0] : array();
-	array_splice( $palette, 1, 0, array(
-		array(
-			'name'  => esc_html__( 'Secondary Color', 'coletivo' ),
-			'slug'  => 'secondary',
-			'color' => coletivo_get_color_mod( 'coletivo_secondary_color', '#10272e' ),
-		),
-	) );
-	add_theme_support( 'editor-color-palette', $palette );
 	add_theme_support( 'editor-font-sizes', array(
 		array(
 			'name' => esc_html__( 'Small', 'coletivo' ),
@@ -231,7 +262,12 @@ function coletivo_modern_editor_style() {
 		array(
 			'name' => esc_html__( 'Extra large', 'coletivo' ),
 			'slug' => 'x-large',
-			'size' => 'clamp(2.25rem, 5vw, 3.5rem)',
+			'size' => 'clamp(2rem, 4.2vw, 3.25rem)',
+		),
+		array(
+			'name' => esc_html__( 'Huge', 'coletivo' ),
+			'slug' => 'xx-large',
+			'size' => 'clamp(2.75rem, 6vw, 4.5rem)',
 		),
 	) );
 }

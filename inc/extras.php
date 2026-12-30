@@ -105,7 +105,7 @@ function coletivo_get_actions_required( ) {
         $actions['page_template'] = 'active';
 
     } else {
-        if ( get_post_meta( $front_page, '_wp_page_template', true ) == 'template-frontpage.php' ) {
+        if ( in_array( get_post_meta( $front_page, '_wp_page_template', true ), array( 'template-frontpage.php', 'template-blocks.php' ), true ) ) {
             $actions['page_template'] = 'dismiss';
         } else {
             $actions['page_template'] = 'active';

@@ -81,7 +81,7 @@
 }
 
 /* :where() keeps the radius chosen in the block. */
-:where(.wp-block-image:not(.alignfull, .is-style-rounded) img, .wp-block-gallery .wp-block-image img, .wp-block-video video, .wp-block-media-text:not(.alignfull) .wp-block-media-text__media img, .wp-block-cover:not(.alignfull), .wp-block-post-featured-image img) {
+:where(.wp-block-image:not(.alignfull, .is-style-rounded) img, .wp-block-gallery .wp-block-image img, .wp-block-video video, .wp-block-media-text:not(.alignfull) .wp-block-media-text__media img, .wp-block-cover:not(.alignfull, [data-align="full"] > *), .wp-block-post-featured-image img) {
 	border-radius: var(--radius);
 }
 
@@ -101,7 +101,8 @@
 
 /* Containers
 ------------------------------*/
-.wp-block-group.has-background:not(.alignfull) {
+/* In the editor the alignment is in the parent of the block. */
+.wp-block-group.has-background:not(.alignfull, [data-align="full"] > *) {
 	border-radius: var(--radius);
 }
 
@@ -177,6 +178,15 @@
 	background: none;
 }
 
+/* Large numbers and phrases. */
+p:is(.has-x-large-font-size, .has-xx-large-font-size) {
+	margin-bottom: 0.25rem;
+	font-family: var(--font-title);
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.05;
+}
+
 .wp-block-table.wp-block-table table {
 	border: 0;
 	border-collapse: collapse;
@@ -247,6 +257,14 @@
 
 :is(.wp-block-latest-posts, .wp-block-post-title) a:hover {
 	text-decoration: underline;
+}
+
+.wp-block-post-featured-image {
+	margin-bottom: 1rem;
+}
+
+.wp-block-post-title {
+	margin-block: 0 0.5rem;
 }
 
 .wp-block-latest-posts__post-title {

@@ -565,6 +565,32 @@ body.style-modern {
 	color: var(--on-primary);
 }
 
+/* Page template: Blocks
+------------------------------*/
+.style-modern .blocks-page .wp-block-button .wp-block-button__link {
+	border-radius: 999px;
+}
+
+.style-modern .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background-color: var(--primary);
+}
+
+.style-modern .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-text-color) {
+	color: var(--on-primary);
+}
+
+.style-modern .blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background-color: var(--secondary);
+	color: var(--on-secondary);
+}
+
+/* The hover color must differ from the dark sections. */
+.style-modern .has-secondary-background-color .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover,
+.style-modern .wp-block-cover .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background):hover {
+	background-color: #fff;
+	color: var(--heading);
+}
+
 /* Pages and sidebar
 ------------------------------*/
 .style-modern .fullheader-title.fullheader-title {

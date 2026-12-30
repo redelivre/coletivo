@@ -18,3 +18,8 @@ h1, h2, h3, h4, h5, h6, .editor-post-title__input {
 a {
 	color: var(--primary-text);
 }
+
+/* The sections touch each other, as in the Blocks template. */
+[data-align="full"] {
+	margin-block: 0;
+}

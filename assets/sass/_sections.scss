@@ -1437,3 +1437,60 @@ div.wpcf7-response-output {
 	overflow-x: clip;
 }
 
+
+/* Page template: Blocks
+------------------------------*/
+.blocks-page .entry-content {
+	margin-bottom: 0;
+}
+
+.blocks-page .entry-content > * {
+	max-width: min(1110px, 100% - 30px);
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.blocks-page .entry-content > .alignwide {
+	max-width: min(1320px, 100% - 30px);
+}
+
+.blocks-page .entry-content > .alignfull {
+	max-width: none;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.blocks-page .wp-block-cover__image-background {
+	height: 100%;
+}
+
+
+.has-xx-large-font-size {
+	font-size: clamp(2.75rem, 6vw, 4.5rem);
+	line-height: 1.1;
+}
+
+.has-secondary-background-color.has-text-color :is(h1, h2, h3, h4, h5, h6):not(.has-text-color) {
+	color: inherit;
+}
+
+.blocks-page :is(h1, h2, h3, .wp-block-image, .wp-block-post-featured-image) {
+	margin-bottom: 1rem;
+}
+
+.blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-background) {
+	background-color: #03c4eb;
+}
+
+.blocks-page .wp-block-button:not(.is-style-outline) .wp-block-button__link:not(.has-text-color) {
+	color: #fff;
+}
+
+.blocks-page .wp-block-button__link {
+	border-radius: 2px;
+}
+
+.blocks-page .wp-block-details {
+	padding: 1rem 0;
+	border-bottom: 1px solid #e9e9e9;
+}
