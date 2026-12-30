@@ -30,11 +30,27 @@ function coletivo_get_default_sections_order() {
  * Sections created after the order was saved are placed after the section that
  * comes before them in the default order.
  *
+ * @param int|null $page Page with its own sections, 0 for the shared sections or
+ *                       null for the page being displayed.
  * @return array
  */
-function coletivo_get_sections_order() {
+function coletivo_get_sections_order( $page = null ) {
+	$page  = null === $page ? coletivo_get_sections_page() : $page;
+	$order = $page ? get_theme_mod( 'coletivo_sections_order__p' . $page, '' ) : '';
+	$order = $order ? $order : get_theme_mod( 'coletivo_sections_order', '' );
+	return coletivo_complete_sections_order( coletivo_parse_sections_order( $order ) );
+}
+
+/**
+ * Add the sections that are missing in an order.
+ *
+ * @since 2.0
+ *
+ * @param array $order
+ * @return array
+ */
+function coletivo_complete_sections_order( $order ) {
 	$default = coletivo_get_default_sections_order();
-	$order   = coletivo_parse_sections_order( get_theme_mod( 'coletivo_sections_order', '' ) );
 	if ( ! $order ) {
 		return $default;
 	}
@@ -106,7 +122,8 @@ function coletivo_get_section_title_setting( $section ) {
  * Print the sections of the front page.
  */
 function coletivo_render_sections() {
-	$sections = apply_filters( 'coletivo_frontpage_sections_order', coletivo_get_sections_order() );
+	$page     = coletivo_get_sections_page();
+	$sections = apply_filters( 'coletivo_frontpage_sections_order', coletivo_get_sections_order( $page ) );
 	foreach ( $sections as $section ) {
 		/**
 		 * Hook before section
@@ -114,16 +131,13 @@ function coletivo_render_sections() {
 		do_action( 'coletivo_before_section_' . $section );
 		do_action( 'coletivo_before_section_part', $section );
 
-		/**
-		 * Load section template part
-		 */
 		if ( is_customize_preview() ) {
 			// Hidden sections also need a place to be shown without reloading.
-			echo '<div data-coletivo-section="' . esc_attr( $section ) . '">';
-			get_template_part( 'section-parts/section', $section );
+			echo '<div data-coletivo-section="' . esc_attr( coletivo_get_section_key( $section, $page ) ) . '">';
+			coletivo_render_section( $section, $page );
 			echo '</div>';
 		} else {
-			get_template_part( 'section-parts/section', $section );
+			coletivo_render_section( $section, $page );
 		}
 
 		/**

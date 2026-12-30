@@ -115,11 +115,15 @@ add_action( 'customize_register', 'coletivo_customizer_partials', 50 );
  */
 function coletivo_get_sections_partials( $wp_customize ) {
     // These also change styles or wrappers outside of the section.
-    $full_refresh = array( 'coletivo_hero_parallax', 'coletivo_hero_overlay_color', 'coletivo_featuredpage_overlay_color', 'coletivo_footer_bg' );
+    $full_refresh = array( 'coletivo_hero_parallax', 'coletivo_footer_bg' );
 
     $panels = array();
-    foreach ( coletivo_get_sections_order() as $section ) {
-        $panels[ coletivo_get_section_panel_id( $section ) ] = $section;
+    foreach ( array_merge( array( 0 ), coletivo_get_pages_with_sections() ) as $page ) {
+        foreach ( coletivo_customize_get_order( $wp_customize, $page ) as $section ) {
+            list( $type, $copy ) = coletivo_parse_section( $section );
+            $suffix = coletivo_get_section_suffix( $copy, $page );
+            $panels[ coletivo_get_section_panel_id( $type ) . $suffix ] = $type . $suffix;
+        }
     }
 
     $partials = array();
@@ -130,7 +134,7 @@ function coletivo_get_sections_partials( $wp_customize ) {
         }
         $section = $panels[ $group->panel ];
         foreach ( $control->settings as $setting ) {
-            if ( in_array( $setting->id, $full_refresh, true ) ) {
+            if ( in_array( preg_replace( '/__p?\d+(_\d+)?$/', '', $setting->id ), $full_refresh, true ) ) {
                 $setting->transport = 'refresh';
                 continue;
             }
@@ -155,5 +159,8 @@ function coletivo_get_sections_partials( $wp_customize ) {
  * @param WP_Customize_Partial $partial
  */
 function coletivo_render_section_partial( $partial ) {
-    get_template_part( 'section-parts/section', preg_replace( '/^section-/', '', $partial->id ) );
+    if ( preg_match( '/^section-(.+?)(?:__p(\d+))?(?:__?(\d+))?$/', $partial->id, $match ) ) {
+        $match += array( 2 => 0, 3 => 0 );
+        coletivo_render_section( $match[1] . ( $match[3] ? '__' . $match[3] : '' ), (int) $match[2] );
+    }
 }

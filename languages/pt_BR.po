@@ -1508,6 +1508,27 @@ msgstr "O botão abre a página da loja. Deixe vazio para esconder."
 msgid "Browse our store"
 msgstr "Conheça nossa loja"
 
+msgid "Use its own sections"
+msgstr "Usar seções próprias"
+
+msgid "For pages with the Frontpage template. The sections start as a copy of the shared ones and are edited in the Customizer, while the page is displayed."
+msgstr "Para páginas com o modelo Frontpage. As seções começam iguais às compartilhadas e são editadas no Personalizador, com a página aberta."
+
+msgid "Sections of the page %s"
+msgstr "Seções da página %s"
+
+msgid "Drag to change the order. Use the icons to show or hide, edit and duplicate a section."
+msgstr "Arraste para mudar a ordem. Use os ícones para mostrar ou esconder, editar e duplicar uma seção."
+
+msgid "Publish to edit the new sections. The Customizer will be reloaded."
+msgstr "Publique para editar as seções novas. O Personalizador será recarregado."
+
+msgid "Duplicate section"
+msgstr "Duplicar seção"
+
+msgid "Remove copy"
+msgstr "Remover cópia"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

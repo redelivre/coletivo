@@ -42,6 +42,37 @@
 			.find( '.screen-reader-text' ).text( label ).end();
 	}
 
+	/**
+	 * Get a number not used by the copies of any list, published or not.
+	 */
+	function nextCopy( type ) {
+		var last = 1;
+		api.each( function( setting ) {
+			if ( 0 !== setting.id.indexOf( 'coletivo_sections_order' ) ) {
+				return;
+			}
+			_.each( String( setting.get() ).split( ',' ), function( name ) {
+				var parts = name.split( '__' );
+				if ( parts[0] === type && parts[1] ) {
+					last = Math.max( last, parseInt( parts[1], 10 ) );
+				}
+			} );
+		} );
+		return last + 1;
+	}
+
+	// The fields of the new copies are created by the server.
+	var hasNewCopies = false;
+	api.bind( 'saved', function( response ) {
+		if ( ! hasNewCopies || ( response && 'publish' !== response.changeset_status ) ) {
+			return;
+		}
+		window.location.href = window.location.pathname + '?' + $.param( {
+			url: api.previewer.previewUrl.get(),
+			'autofocus[section]': 'coletivo_sections_options'
+		} );
+	} );
+
 	api.controlConstructor.coletivo_sections = api.Control.extend( {
 
 		ready: function() {
@@ -66,9 +97,11 @@
 				row = $( '<li></li>' ).attr( 'data-id', section.id ),
 				move = $( '<button type="button" class="button-link coletivo-section-name"></button>' ).attr( 'title', l10n.move ).text( section.label ),
 				toggle = iconButton( 'dashicons-visibility', l10n.hide ),
-				edit = iconButton( 'dashicons-edit', l10n.edit );
+				edit = iconButton( 'dashicons-edit', l10n.edit ),
+				duplicate = iconButton( 'dashicons-admin-page', l10n.duplicate ),
+				remove = iconButton( 'dashicons-trash', l10n.remove );
 
-			row.append( move, toggle, edit );
+			row.append( move, toggle, edit, section.copy ? remove : duplicate );
 
 			move.on( 'keydown', function( event ) {
 				var other = 38 === event.which ? row.prevAll( ':visible' ).first() : ( 40 === event.which ? row.nextAll( ':visible' ).first() : $() );
@@ -82,6 +115,33 @@
 					control.save();
 				}
 			} );
+
+			duplicate.on( 'click', function() {
+				var copy = nextCopy( section.type ),
+					added = control.createRow( {
+						id: section.type + '__' + copy,
+						type: section.type,
+						copy: copy,
+						label: move.text() + ' (' + copy + ')'
+					} );
+				added.insertAfter( row );
+				hasNewCopies = true;
+				control.container.find( '.coletivo-sections-notice' ).prop( 'hidden', false );
+				control.save();
+				added.find( '.coletivo-section-name' ).trigger( 'focus' );
+			} );
+			remove.on( 'click', function() {
+				var next = row.prev();
+				row.remove();
+				control.save( section.id );
+				next.find( '.coletivo-section-name' ).trigger( 'focus' );
+			} );
+
+			// New copy, without fields until the Customizer is reloaded.
+			if ( ! section.panel ) {
+				toggle.add( edit ).remove();
+				return row;
+			}
 
 			edit.on( 'click', function() {
 				api.panel( section.panel ).focus();
@@ -101,7 +161,7 @@
 
 			watch( section.title, function( value ) {
 				var title = $.trim( $( '<div>' ).html( $.parseHTML( String( value || '' ) ) ).text() ),
-					name = title ? l10n.before_section_title + title : section.label;
+					name = title ? l10n.before_section_title + title + ( section.copy ? ' (' + section.copy + ')' : '' ) : section.label;
 				move.text( name );
 				api.panel( section.panel, function( panel ) {
 					panel.deferred.embedded.done( function() {
@@ -128,13 +188,15 @@
 
 		/**
 		 * Save the order, keeping the position of names that are not in the list.
+		 *
+		 * @param {string} removed Name of the section removed from the list.
 		 */
-		save: function() {
+		save: function( removed ) {
 			var names = this.list.children( 'li' ).map( function() {
 					return $( this ).attr( 'data-id' );
 				} ).get(),
 				listed = names.slice(),
-				order = _.compact( String( this.setting.get() ).split( ',' ) );
+				order = _.without( _.compact( String( this.setting.get() ).split( ',' ) ), removed );
 			order = _.map( _.union( order, listed ), function( name ) {
 				return _.contains( listed, name ) ? names.shift() : name;
 			} );

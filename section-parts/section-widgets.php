@@ -11,7 +11,7 @@ $coletivo_widgets_columns  = min( 4, max( 1, absint( get_theme_mod( 'coletivo_wi
 $coletivo_widgets_areas    = array();
 
 for ( $i = 1; $i <= $coletivo_widgets_columns; $i++ ) {
-	$coletivo_widgets_areas[] = 'section-widgets-' . $i;
+	$coletivo_widgets_areas[] = 'section-widgets-' . $i . coletivo_get_current_section_suffix();
 }
 if ( coletivo_is_selective_refresh() ) {
 	$coletivo_widgets_disable = false;

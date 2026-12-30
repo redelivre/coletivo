@@ -162,18 +162,20 @@ function coletivo_widgets_init() {
                 ) );
 
         // Columns of the Widgets section.
-        for ( $i = 1; $i <= 4; $i++ ) {
+        foreach ( coletivo_get_widgets_suffixes() as $suffix => $name ) {
+            for ( $i = 1; $i <= 4; $i++ ) {
                 register_sidebar(
                         array(
                         /* translators: %d: column number */
-                        'name'          => sprintf( esc_html__( 'Widgets Section: column %d', 'coletivo' ), $i ),
-                        'id'            => 'section-widgets-' . $i,
+                        'name'          => trim( sprintf( esc_html__( 'Widgets Section: column %d', 'coletivo' ), $i ) . ' ' . $name ),
+                        'id'            => 'section-widgets-' . $i . $suffix,
                         'description'   => esc_html__( 'Shown in the Widgets section of the front page.', 'coletivo' ),
                         'before_widget' => '<div id="%1$s" class="widget %2$s">',
                         'after_widget'  => '</div>',
                         'before_title'  => '<h3 class="widget-title">',
                         'after_title'   => '</h3>',
                         ) );
+            }
         }
 
 }
@@ -211,11 +213,17 @@ function coletivo_scripts() {
                 'hero_speed'                                     => intval( get_theme_mod( 'coletivo_hero_option_speed', 5000 ) ),
         );
           // Load gallery scripts
-    $galley_disable  = get_theme_mod( 'coletivo_gallery_disable', 1 ) ==  1 ? true : false;
-    if ( ! $galley_disable || is_customize_preview() ) {
+    $sections_page = coletivo_get_sections_page();
+    $displays      = array();
+    foreach ( coletivo_get_sections_of_type( 'gallery', $sections_page ) as $section ) {
+        if ( 1 != coletivo_get_section_mod( 'coletivo_gallery_disable', $section, $sections_page, 1 ) ) {
+            $displays[] = coletivo_get_section_mod( 'coletivo_gallery_display', $section, $sections_page, 'grid' );
+        }
+    }
+    if ( $displays || is_customize_preview() ) {
         $coletivo_js_settings['gallery_enable'] = 1;
-        $display = get_theme_mod( 'coletivo_gallery_display', 'grid' );
         if ( ! is_customize_preview() ) {
+          foreach ( array_unique( $displays ) as $display ) {
             switch ( $display ) {
                 case 'masonry':
                     wp_enqueue_script('coletivo-gallery-masonry', get_template_directory_uri() . '/assets/js/isotope.pkgd.min.js', array( 'jquery' ), $theme_version );
@@ -230,6 +238,7 @@ function coletivo_scripts() {
                 default:
                     break;
             }
+          }
         } else {
             wp_enqueue_script('coletivo-gallery-masonry', get_template_directory_uri() . '/assets/js/isotope.pkgd.min.js', array( 'jquery' ), $theme_version );
             wp_enqueue_script('coletivo-gallery-justified', get_template_directory_uri() . '/assets/js/jquery.justifiedGallery.min.js', array( 'jquery' ), $theme_version );
@@ -391,6 +400,7 @@ require get_template_directory() . '/inc/extras.php';
  * Sections of the front page.
  */
 require get_template_directory() . '/inc/sections.php';
+require get_template_directory() . '/inc/section-copies.php';
 require get_template_directory() . '/inc/section-styles.php';
 
 /**

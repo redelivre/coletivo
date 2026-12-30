@@ -64,6 +64,12 @@ function coletivo_get_section_css( $section ) {
 		$url  = str_replace( array( '"', "'", '(', ')', '\\' ), array( '%22', '%27', '%28', '%29', '%5C' ), $style['bg_image'] );
 		$css .= 'background-image:url("' . $url . '");';
 	}
+	if ( 'hero' === $section || 'featuredpage' === $section ) {
+		$overlay = coletivo_hex_to_rgba( get_theme_mod( 'coletivo_' . $section . '_overlay_color', '#000000' ), get_theme_mod( 'coletivo_' . $section . '_overlay_opacity', .3 ) );
+		if ( $overlay ) {
+			$css .= '--section-overlay:' . $overlay . ';';
+		}
+	}
 	if ( isset( $style['text_color'] ) ) {
 		$css .= 'color:' . $style['text_color'] . ';';
 	}

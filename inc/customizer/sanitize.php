@@ -26,7 +26,7 @@ function coletivo_sanitize_file_url( $file_url ) {
  * @return bool
  */
 function coletivo_hero_fullscreen_callback ( $control ) {
-	if ( $control->manager->get_setting('coletivo_hero_fullscreen')->value() == '' ) {
+	if ( $control->manager->get_setting( 'coletivo_hero_fullscreen' . strstr( $control->id, '__' ) )->value() == '' ) {
         return true;
     } else {
         return false;

@@ -382,7 +382,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
                 left: 0px;
                 width: 100%;
                 height: 100%;
-                background-color: <?php echo $hero_bg_color; ?>;
+                background-color: var(--section-overlay, <?php echo $hero_bg_color; ?>);
                 display: block;
                 content: "";
             }
@@ -414,7 +414,7 @@ if ( ! function_exists( 'coletivo_custom_inline_style' ) ) {
             }
 
             .section-featuredpage:before {
-                background-color: <?php echo $featuredpage_bg_color; ?>;
+                background-color: var(--section-overlay, <?php echo $featuredpage_bg_color; ?>);
                 display: block;
             }
                     <?php

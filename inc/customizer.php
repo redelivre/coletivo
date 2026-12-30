@@ -83,6 +83,7 @@ add_action( 'customize_register', 'coletivo_customize_register' );
  */
 require get_template_directory() . '/inc/customizer/sanitize.php';
 require get_template_directory() . '/inc/customizer/helpers.php';
+require get_template_directory() . '/inc/customizer/section-copies.php';
 
 /**
  * Update the preview without reloading the page.
@@ -190,10 +191,14 @@ function coletivo_get_customizer_priority ( $panel ) {
  */
 function coletivo_customize_register_sections_list( $wp_customize ) {
 	require_once get_template_directory() . '/inc/customizer/sections-control.php';
-	$wp_customize->add_control( new Coletivo_Sections_Control( $wp_customize, 'coletivo_sections_order', array(
-		'label'       => esc_html__( 'Sections', 'coletivo' ),
-		'description' => esc_html__( 'Drag to change the order. Use the eye to show or hide a section and the pencil to edit it.', 'coletivo' ),
-		'section'     => 'coletivo_sections_options',
-	) ) );
+	foreach ( array_merge( array( 0 ), coletivo_get_pages_with_sections() ) as $page ) {
+		$wp_customize->add_control( new Coletivo_Sections_Control( $wp_customize, 'coletivo_sections_order' . coletivo_get_section_suffix( 0, $page ), array(
+			'page'        => $page,
+			/* translators: %s: page title */
+			'label'       => $page ? sprintf( esc_html__( 'Sections of the page %s', 'coletivo' ), get_the_title( $page ) ) : esc_html__( 'Sections', 'coletivo' ),
+			'description' => esc_html__( 'Drag to change the order. Use the icons to show or hide, edit and duplicate a section.', 'coletivo' ),
+			'section'     => 'coletivo_sections_options',
+		) ) );
+	}
 }
 add_action( 'customize_register', 'coletivo_customize_register_sections_list', 40 );

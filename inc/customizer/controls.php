@@ -742,6 +742,8 @@ function onepres_customizer_control_scripts(){
         'show'                 => __( 'Show section', 'coletivo' ),
         'hide'                 => __( 'Hide section', 'coletivo' ),
         'edit'                 => __( 'Edit section', 'coletivo' ),
+        'duplicate'            => __( 'Duplicate section', 'coletivo' ),
+        'remove'               => __( 'Remove copy', 'coletivo' ),
         'move'                 => __( 'Move section: drag or use the up and down arrow keys', 'coletivo' ),
     ) );
 }

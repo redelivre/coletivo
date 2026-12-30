@@ -49,7 +49,7 @@ if ( $is_parallax ) {
 
 ?>
 <?php if ( ! $coletivo_hero_disable && ! empty ( $images ) ) : ?>
-	<section id="<?php if ($coletivo_hero_id != '') echo esc_attr( $coletivo_hero_id ); ?>" class="hero-slideshow-wrapper <?php if ($coletivo_hero_fullscreen == 1) {
+	<section id="<?php if ($coletivo_hero_id != '') echo esc_attr( $coletivo_hero_id ); ?>" <?php do_action( 'coletivo_section_atts', 'hero' ); ?> class="hero-slideshow-wrapper <?php if ($coletivo_hero_fullscreen == 1) {
 		echo 'hero-slideshow-fullscreen';
 	} else {
 		echo 'hero-slideshow-normal';
@@ -100,7 +100,7 @@ if ( $is_parallax ) {
 			?>
 			<script>
 				jQuery(document).ready(function () {
-					jQuery('.hero-slideshow-wrapper').backstretch(<?php echo wp_json_encode( array_map( 'esc_url_raw', $images ) ) ?>, {
+					jQuery(document.getElementById(<?php echo wp_json_encode( $coletivo_hero_id ); ?>) || '.hero-slideshow-wrapper').backstretch(<?php echo wp_json_encode( array_map( 'esc_url_raw', $images ) ) ?>, {
 						fade: 750,
 						duration: 5000
 					});
