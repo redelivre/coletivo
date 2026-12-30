@@ -2734,3 +2734,50 @@ msgctxt "Template part name"
 msgid "Sidebar of the pages"
 msgstr "Barra lateral de las páginas"
 
+msgid "Pills"
+msgstr "Etiquetas redondeadas"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Logo width, in pixels"
+msgstr "Ancho del logo, en píxeles"
+
+msgid "Leave empty to use the size of the image. Send an image with twice this width to be sharp on all screens."
+msgstr "Déjalo vacío para usar el tamaño de la imagen. Sube una imagen con el doble de este ancho para que se vea nítida en todas las pantallas."
+
+msgid "Published in another site"
+msgstr "Publicado en otro sitio"
+
+msgid "Address of the original text"
+msgstr "Dirección del texto original"
+
+msgid "The links of this post go straight to this address. Write a summary in the excerpt."
+msgstr "Los enlaces de esta entrada van directo a esta dirección. Escribe un resumen en el extracto."
+
+msgid "Show e-mail"
+msgstr "Mostrar correo electrónico"
+
+msgid "Hide the e-mails from robots"
+msgstr "Ocultar los correos electrónicos a los robots"
+
+msgid "The links to e-mails become buttons that show the address after a click. It reduces spam without the need of a form."
+msgstr "Los enlaces de correo se convierten en botones que muestran la dirección después de un clic. Reduce el spam sin necesidad de un formulario."
+
+msgctxt "Pattern title"
+msgid "Blog with categories"
+msgstr "Blog con categorías"
+
+msgctxt "title of a page"
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Say in one sentence what you write about."
+msgstr "Di en una frase sobre qué escribes."
+
+msgid "The first texts are on the way."
+msgstr "Los primeros textos están en camino."
+
+msgctxt "Pattern title"
+msgid "Blog page"
+msgstr "Página de blog"

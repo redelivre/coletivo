@@ -3081,3 +3081,51 @@ msgstr "Barra lateral das páginas"
 
 #~ msgid "http://brasa.art.br"
 #~ msgstr "Brasa Design"
+
+msgid "Pills"
+msgstr "Etiquetas arredondadas"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Logo width, in pixels"
+msgstr "Largura do logo, em pixels"
+
+msgid "Leave empty to use the size of the image. Send an image with twice this width to be sharp on all screens."
+msgstr "Deixe vazio para usar o tamanho da imagem. Envie uma imagem com o dobro dessa largura para ficar nítida em todas as telas."
+
+msgid "Published in another site"
+msgstr "Publicado em outro site"
+
+msgid "Address of the original text"
+msgstr "Endereço do texto original"
+
+msgid "The links of this post go straight to this address. Write a summary in the excerpt."
+msgstr "Os links deste post vão direto para este endereço. Escreva um resumo no campo Resumo."
+
+msgid "Show e-mail"
+msgstr "Mostrar e-mail"
+
+msgid "Hide the e-mails from robots"
+msgstr "Esconder os e-mails dos robôs"
+
+msgid "The links to e-mails become buttons that show the address after a click. It reduces spam without the need of a form."
+msgstr "Os links de e-mail viram botões que mostram o endereço depois de um clique. Diminui o spam sem precisar de formulário."
+
+msgctxt "Pattern title"
+msgid "Blog with categories"
+msgstr "Blog com categorias"
+
+msgctxt "title of a page"
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Say in one sentence what you write about."
+msgstr "Diga em uma frase sobre o que você escreve."
+
+msgid "The first texts are on the way."
+msgstr "Os primeiros textos estão a caminho."
+
+msgctxt "Pattern title"
+msgid "Blog page"
+msgstr "Página de blog"

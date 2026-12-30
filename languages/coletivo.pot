@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T19:56:41+00:00\n"
-"Project-Id-Version: Tema Coletivo 2.7\n"
+"POT-Creation-Date: 2026-12-30T20:43:29+00:00\n"
+"Project-Id-Version: Tema Coletivo 3.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -184,12 +184,12 @@ msgid "opens in a new tab"
 msgstr ""
 
 #: inc/accessibility.php:36
-#: inc/block-patterns.php:88
+#: inc/block-patterns.php:97
 msgid "Pause the animations"
 msgstr ""
 
 #: inc/accessibility.php:37
-#: inc/block-patterns.php:89
+#: inc/block-patterns.php:98
 msgid "Play the animations"
 msgstr ""
 
@@ -227,7 +227,7 @@ msgid "Posts"
 msgstr ""
 
 #: inc/ai-agents.php:303
-#: inc/block-patterns.php:142
+#: inc/block-patterns.php:152
 #: patterns/contact.php:18
 msgid "Contact"
 msgstr ""
@@ -485,7 +485,7 @@ msgid "%s (blocks)"
 msgstr ""
 
 #: inc/block-converter.php:1318
-#: inc/block-patterns.php:178
+#: inc/block-patterns.php:188
 msgid "You are not allowed to create pages."
 msgstr ""
 
@@ -546,54 +546,62 @@ msgstr ""
 msgid "Without markers"
 msgstr ""
 
-#: inc/block-patterns.php:45
-msgid "Background slides"
-msgstr ""
-
-#: inc/block-patterns.php:53
-msgid "Light background"
+#: inc/block-patterns.php:42
+msgid "Pills"
 msgstr ""
 
 #: inc/block-patterns.php:54
+msgid "Background slides"
+msgstr ""
+
+#: inc/block-patterns.php:62
+msgid "Light background"
+msgstr ""
+
+#: inc/block-patterns.php:63
 msgid "Dark background"
 msgstr ""
 
-#: inc/block-patterns.php:55
+#: inc/block-patterns.php:64
 msgid "Primary color background"
 msgstr ""
 
-#: inc/block-patterns.php:137
+#: inc/block-patterns.php:146
 msgid "Home"
 msgstr ""
 
-#: inc/block-patterns.php:138
+#: inc/block-patterns.php:147
 msgid "About"
 msgstr ""
 
-#: inc/block-patterns.php:139
+#: inc/block-patterns.php:148
 #: patterns/services.php:19
 msgid "Services"
 msgstr ""
 
-#: inc/block-patterns.php:140
+#: inc/block-patterns.php:149
 #: patterns/features.php:39
 #: patterns/projects.php:18
 msgid "Projects"
 msgstr ""
 
-#: inc/block-patterns.php:141
+#: inc/block-patterns.php:150
 msgid "Event"
 msgstr ""
 
-#: inc/block-patterns.php:193
+#: inc/block-patterns.php:151
+msgid "Blog"
+msgstr ""
+
+#: inc/block-patterns.php:203
 msgid "Pages ready to use"
 msgstr ""
 
-#: inc/block-patterns.php:194
+#: inc/block-patterns.php:204
 msgid "Create a draft with the sections in place and change the texts and photos in the editor. Your current pages are not changed."
 msgstr ""
 
-#: inc/block-patterns.php:220
+#: inc/block-patterns.php:230
 msgid "The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel."
 msgstr ""
 
@@ -1957,6 +1965,14 @@ msgstr ""
 msgid "Hide site tagline"
 msgstr ""
 
+#: inc/customizer/site-identity.php:47
+msgid "Logo width, in pixels"
+msgstr ""
+
+#: inc/customizer/site-identity.php:48
+msgid "Leave empty to use the size of the image. Send an image with twice this width to be sharp on all screens."
+msgstr ""
+
 #: inc/dark-mode.php:25
 msgid "Automatic, same as the device of the visitor"
 msgstr ""
@@ -2088,6 +2104,18 @@ msgstr ""
 msgid "Hooray! There are no required actions for you right now."
 msgstr ""
 
+#: inc/external-posts.php:43
+msgid "Published in another site"
+msgstr ""
+
+#: inc/external-posts.php:56
+msgid "Address of the original text"
+msgstr ""
+
+#: inc/external-posts.php:59
+msgid "The links of this post go straight to this address. Write a summary in the excerpt."
+msgstr ""
+
 #: inc/page-builders.php:195
 msgid "Titles"
 msgstr ""
@@ -2122,6 +2150,18 @@ msgstr ""
 
 #: inc/page-options.php:32
 msgid "Hide Page Title"
+msgstr ""
+
+#: inc/protect-email.php:46
+msgid "Show e-mail"
+msgstr ""
+
+#: inc/protect-email.php:71
+msgid "Hide the e-mails from robots"
+msgstr ""
+
+#: inc/protect-email.php:72
+msgid "The links to e-mails become buttons that show the address after a click. It reduces spam without the need of a form."
 msgstr ""
 
 #: inc/recommended-plugins.php:20
@@ -2506,6 +2546,24 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
+#: patterns/blog.php:3
+msgctxt "Pattern title"
+msgid "Blog with categories"
+msgstr ""
+
+#: patterns/blog.php:18
+msgctxt "title of a page"
+msgid "Blog"
+msgstr ""
+
+#: patterns/blog.php:22
+msgid "Say in one sentence what you write about."
+msgstr ""
+
+#: patterns/blog.php:49
+msgid "The first texts are on the way."
+msgstr ""
+
 #: patterns/call-to-action.php:3
 msgctxt "Pattern title"
 msgid "Call to action"
@@ -2674,6 +2732,11 @@ msgstr ""
 #: patterns/page-about.php:3
 msgctxt "Pattern title"
 msgid "About page"
+msgstr ""
+
+#: patterns/page-blog.php:3
+msgctxt "Pattern title"
+msgid "Blog page"
 msgstr ""
 
 #: patterns/page-contact.php:3

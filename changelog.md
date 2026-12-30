@@ -2,6 +2,14 @@
 CHANGELOG
 =========
 
+## 3.1
+* Posts published in another site: fill in the address in the post editor, and the links of the post go straight to the original text. The name of the site is shown beside the date, and the post stays out of the sitemap
+* Hide the e-mails from robots, in Customizer > Theme Options > Global: the links to e-mails become buttons that show the address after a click. It is off until it is turned on
+* Logo width, in Customizer > Site Identity
+* New style for the blocks of categories, tags and terms: Pills
+* New patterns: Blog with categories, and the Blog page, also in Appearance > Coletivo Theme
+* The cards of the lists of posts in blocks have the same height
+
 ## 3.0
 * Site Editor: the header, the footer and the templates can be changed with blocks. It is off until it is turned on in Appearance > Coletivo Theme, can be tried before without changing the site, and can be turned off at any time. The sites that do not turn it on do not change
 * The Site Editor starts with the colors, the fonts, the logo, the menu, the button of the header and the widgets already chosen, and has ready combinations of colors and fonts
