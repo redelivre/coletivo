@@ -624,6 +624,12 @@
         text-decoration: underline;
       }
     }
+    .site-developer img {
+      display: inline-block;
+      max-height: 32px;
+      width: auto;
+      vertical-align: middle;
+    }
   }
   .btt a {
     border-radius: 0px 20px 0 0;

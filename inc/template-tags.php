@@ -1075,6 +1075,28 @@ function coletivo_gallery_generate( $echo = true ){
 }
 
 
+if ( ! function_exists( 'coletivo_footer_developer' ) ) {
+    /**
+     * Print the logo or the name of who developed the site.
+     *
+     * @since 1.9.3
+     */
+    function coletivo_footer_developer() {
+        $logo = get_theme_mod( 'coletivo_footer_dev_logo' );
+        $name = get_theme_mod( 'coletivo_footer_dev_name' );
+        $link = get_theme_mod( 'coletivo_footer_dev_link' );
+        if ( ! get_theme_mod( 'coletivo_footer_dev_show' ) || ( ! $logo && ! $name ) ) {
+            return;
+        }
+        $html = $logo ? '<img src="' . esc_url( $logo ) . '" alt="' . esc_attr( $name ) . '">' : esc_html( $name );
+        if ( $link ) {
+            $html = '<a href="' . esc_url( $link ) . '" target="_blank" rel="noopener noreferrer">' . $html . '</a>';
+        }
+        /* translators: %s: logo or name of the developer */
+        echo ' <span class="sep"> &ndash; </span> <span class="site-developer">' . sprintf( esc_html__( 'Developed by %s', 'coletivo' ), $html ) . '</span>';
+    }
+}
+
 if ( ! function_exists( 'coletivo_footer_site_info' ) ) {
     /**
      * Add Copyright and Credit text to footer
@@ -1092,6 +1114,7 @@ if ( ! function_exists( 'coletivo_footer_site_info' ) ) {
         <?php printf(esc_html__('%2$s %1$s', 'coletivo'), esc_attr(date('Y')), esc_attr(get_bloginfo())); ?>
         <span class="sep"> &ndash; </span>
         <?php printf(esc_html__('Proudly Powered by %1$s', 'coletivo'), '<a href="' . esc_url('https://br.wordpress.org', 'coletivo') . '">WordPress</a>'); ?>
+        <?php coletivo_footer_developer(); ?>
         <?php
     }
 }

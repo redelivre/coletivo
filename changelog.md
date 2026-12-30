@@ -2,6 +2,9 @@
 CHANGELOG
 =========
 
+## 1.9.3
+* Footer: option to show the logo and link of who developed the site ([#6](https://github.com/redelivre/coletivo/issues/6))
+
 ## 1.9.2
 * Pages: option to hide the page title ([#7](https://github.com/redelivre/coletivo/issues/7))
 

@@ -1373,6 +1373,24 @@ msgstr "Opções da página"
 msgid "Hide Page Title"
 msgstr "Esconder título da página"
 
+msgid "Show who developed the site?"
+msgstr "Mostrar quem desenvolveu o site?"
+
+msgid "Developer Logo"
+msgstr "Logo do desenvolvedor"
+
+msgid "Developer Name"
+msgstr "Nome do desenvolvedor"
+
+msgid "Shown when there is no logo and read by screen readers."
+msgstr "Aparece quando não há logo e é lido por leitores de tela."
+
+msgid "Developer Link"
+msgstr "Link do desenvolvedor"
+
+msgid "Developed by %s"
+msgstr "Desenvolvido por %s"
+
 #~ msgid "Install Required Plugins"
 #~ msgstr "Instale os plugins requeridos"
 

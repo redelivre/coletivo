@@ -326,6 +326,62 @@ function coletivo_customize_register( $wp_customize ) {
 			)
 		);
 
+        // Developer logo
+        $wp_customize->add_setting( 'coletivo_footer_dev_show',
+            array(
+                'sanitize_callback' => 'coletivo_sanitize_checkbox',
+                'default'           => '',
+            )
+        );
+        $wp_customize->add_control( 'coletivo_footer_dev_show',
+            array(
+                'type'    => 'checkbox',
+                'label'   => esc_html__( 'Show who developed the site?', 'coletivo' ),
+                'section' => 'coletivo_footer_settings',
+            )
+        );
+        $wp_customize->add_setting( 'coletivo_footer_dev_logo',
+            array(
+                'sanitize_callback' => 'esc_url_raw',
+                'default'           => '',
+            )
+        );
+        $wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'coletivo_footer_dev_logo',
+            array(
+                'label'           => esc_html__( 'Developer Logo', 'coletivo' ),
+                'section'         => 'coletivo_footer_settings',
+                'active_callback' => 'coletivo_is_footer_dev_enabled',
+            )
+        ) );
+        $wp_customize->add_setting( 'coletivo_footer_dev_name',
+            array(
+                'sanitize_callback' => 'sanitize_text_field',
+                'default'           => '',
+            )
+        );
+        $wp_customize->add_control( 'coletivo_footer_dev_name',
+            array(
+                'label'           => esc_html__( 'Developer Name', 'coletivo' ),
+                'description'     => esc_html__( 'Shown when there is no logo and read by screen readers.', 'coletivo' ),
+                'section'         => 'coletivo_footer_settings',
+                'active_callback' => 'coletivo_is_footer_dev_enabled',
+            )
+        );
+        $wp_customize->add_setting( 'coletivo_footer_dev_link',
+            array(
+                'sanitize_callback' => 'esc_url_raw',
+                'default'           => '',
+            )
+        );
+        $wp_customize->add_control( 'coletivo_footer_dev_link',
+            array(
+                'type'            => 'url',
+                'label'           => esc_html__( 'Developer Link', 'coletivo' ),
+                'section'         => 'coletivo_footer_settings',
+                'active_callback' => 'coletivo_is_footer_dev_enabled',
+            )
+        );
+
         // Footer Info BG Color
         $wp_customize->add_setting( 'coletivo_footer_info_bg', array(
             'sanitize_callback' => 'sanitize_hex_color_no_hash',
@@ -2749,6 +2805,18 @@ function coletivo_hero_fullscreen_callback ( $control ) {
     }
 }
 
+
+/**
+ * Show the developer fields only when the credit is enabled.
+ *
+ * @since 1.9.3
+ *
+ * @param WP_Customize_Control $control
+ * @return bool
+ */
+function coletivo_is_footer_dev_enabled( $control ) {
+	return 1 == $control->manager->get_setting( 'coletivo_footer_dev_show' )->value();
+}
 
 function coletivo_sanitize_number( $input ) {
     return is_numeric( $input ) ? $input + 0 : '';
