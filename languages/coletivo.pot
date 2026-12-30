@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-30T19:34:08+00:00\n"
+"POT-Creation-Date: 2026-12-30T19:39:35+00:00\n"
 "Project-Id-Version: Tema Coletivo 2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/coletivo\n"
 "X-Domain: coletivo\n"
@@ -184,10 +184,12 @@ msgid "opens in a new tab"
 msgstr ""
 
 #: inc/accessibility.php:36
+#: inc/block-patterns.php:88
 msgid "Pause the animations"
 msgstr ""
 
 #: inc/accessibility.php:37
+#: inc/block-patterns.php:89
 msgid "Play the animations"
 msgstr ""
 
@@ -225,7 +227,7 @@ msgid "Posts"
 msgstr ""
 
 #: inc/ai-agents.php:296
-#: inc/block-patterns.php:52
+#: inc/block-patterns.php:142
 #: patterns/contact.php:18
 msgid "Contact"
 msgstr ""
@@ -324,42 +326,58 @@ msgstr ""
 msgid "Without markers"
 msgstr ""
 
-#: inc/block-patterns.php:47
+#: inc/block-patterns.php:45
+msgid "Background slides"
+msgstr ""
+
+#: inc/block-patterns.php:53
+msgid "Light background"
+msgstr ""
+
+#: inc/block-patterns.php:54
+msgid "Dark background"
+msgstr ""
+
+#: inc/block-patterns.php:55
+msgid "Primary color background"
+msgstr ""
+
+#: inc/block-patterns.php:137
 msgid "Home"
 msgstr ""
 
-#: inc/block-patterns.php:48
+#: inc/block-patterns.php:138
 msgid "About"
 msgstr ""
 
-#: inc/block-patterns.php:49
+#: inc/block-patterns.php:139
 #: patterns/services.php:19
 msgid "Services"
 msgstr ""
 
-#: inc/block-patterns.php:50
+#: inc/block-patterns.php:140
 #: patterns/features.php:39
 #: patterns/projects.php:18
 msgid "Projects"
 msgstr ""
 
-#: inc/block-patterns.php:51
+#: inc/block-patterns.php:141
 msgid "Event"
 msgstr ""
 
-#: inc/block-patterns.php:88
+#: inc/block-patterns.php:178
 msgid "You are not allowed to create pages."
 msgstr ""
 
-#: inc/block-patterns.php:103
+#: inc/block-patterns.php:193
 msgid "Pages ready to use"
 msgstr ""
 
-#: inc/block-patterns.php:104
+#: inc/block-patterns.php:194
 msgid "Create a draft with the sections in place and change the texts and photos in the editor. Your current pages are not changed."
 msgstr ""
 
-#: inc/block-patterns.php:130
+#: inc/block-patterns.php:220
 msgid "The page now uses the Blocks template, without title and sidebar. You can change it in the Page panel."
 msgstr ""
 
@@ -861,6 +879,7 @@ msgstr ""
 
 #: inc/customizer/section-contact.php:80
 #: patterns/call-to-action.php:29
+#: patterns/hero-slides.php:37
 #: patterns/hero-split.php:28
 #: patterns/hero.php:27
 #: section-parts/section-contact.php:8
@@ -1640,6 +1659,7 @@ msgid "Check this box to hide footer social section."
 msgstr ""
 
 #: inc/customizer/section-social.php:56
+#: patterns/social.php:17
 #: section-parts/section-social.php:8
 msgid "Keep Updated"
 msgstr ""
@@ -1718,6 +1738,7 @@ msgid "The button opens the store page. Leave empty to hide it."
 msgstr ""
 
 #: inc/customizer/section-store.php:70
+#: patterns/store.php:42
 #: section-parts/section-store.php:10
 msgid "Browse our store"
 msgstr ""
@@ -2474,19 +2495,26 @@ msgstr ""
 msgid "Photos of the last meetings."
 msgstr ""
 
-#: patterns/hero-split.php:3
+#: patterns/hero-slides.php:3
 msgctxt "Pattern title"
-msgid "Hero with text and photo"
+msgid "Hero with several photos"
 msgstr ""
 
+#: patterns/hero-slides.php:28
 #: patterns/hero-split.php:19
 #: patterns/hero.php:18
 msgid "Say what you do in one sentence"
 msgstr ""
 
+#: patterns/hero-slides.php:32
 #: patterns/hero-split.php:23
 #: patterns/hero.php:22
 msgid "Tell who it is for and what changes in the life of who arrives here."
+msgstr ""
+
+#: patterns/hero-split.php:3
+msgctxt "Pattern title"
+msgid "Hero with text and photo"
 msgstr ""
 
 #: patterns/hero.php:3
@@ -2569,6 +2597,27 @@ msgstr ""
 #: patterns/page-services.php:3
 msgctxt "Pattern title"
 msgid "Services page"
+msgstr ""
+
+#: patterns/partners.php:3
+msgctxt "Pattern title"
+msgid "Partners, with logos"
+msgstr ""
+
+#: patterns/partners.php:18
+msgid "Who is with us"
+msgstr ""
+
+#: patterns/partners.php:22
+msgid "Organizations that make this work possible."
+msgstr ""
+
+#: patterns/partners.php:28
+#: patterns/partners.php:32
+#: patterns/partners.php:36
+#: patterns/partners.php:40
+#: patterns/partners.php:44
+msgid "Name of the partner"
 msgstr ""
 
 #: patterns/pricing.php:3
@@ -2736,6 +2785,11 @@ msgstr ""
 msgid "Visual identity for groups and collectives"
 msgstr ""
 
+#: patterns/social.php:3
+msgctxt "Pattern title"
+msgid "Social networks"
+msgstr ""
+
 #: patterns/steps.php:3
 msgctxt "Pattern title"
 msgid "How it works, in steps"
@@ -2771,6 +2825,19 @@ msgstr ""
 
 #: patterns/steps.php:65
 msgid "Bring only what you want to use."
+msgstr ""
+
+#: patterns/store.php:3
+msgctxt "Pattern title"
+msgid "Products of the store"
+msgstr ""
+
+#: patterns/store.php:20
+msgid "Our store"
+msgstr ""
+
+#: patterns/store.php:24
+msgid "What we make also helps to keep the doors open."
 msgstr ""
 
 #: patterns/team.php:3
@@ -2837,6 +2904,19 @@ msgstr ""
 
 #: patterns/testimonials.php:52
 msgid "Name, project"
+msgstr ""
+
+#: patterns/video.php:3
+msgctxt "Pattern title"
+msgid "Video"
+msgstr ""
+
+#: patterns/video.php:18
+msgid "See how it was"
+msgstr ""
+
+#: patterns/video.php:22
+msgid "A few minutes of the last meeting."
 msgstr ""
 
 #: search.php:20

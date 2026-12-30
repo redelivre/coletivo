@@ -2637,3 +2637,56 @@ msgctxt "Template part name"
 msgid "Sidebar"
 msgstr "Barra lateral"
 
+msgctxt "Pattern title"
+msgid "Partners, with logos"
+msgstr "Colaboradores, con logos"
+
+msgctxt "Pattern title"
+msgid "Social networks"
+msgstr "Redes sociales"
+
+msgctxt "Pattern title"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "Pattern title"
+msgid "Products of the store"
+msgstr "Productos de la tienda"
+
+msgctxt "Pattern title"
+msgid "Hero with several photos"
+msgstr "Hero con varias fotos"
+
+msgid "Who is with us"
+msgstr "Quién está con nosotros"
+
+msgid "Organizations that make this work possible."
+msgstr "Organizaciones que hacen posible este trabajo."
+
+msgid "Name of the partner"
+msgstr "Nombre del colaborador"
+
+msgid "See how it was"
+msgstr "Mira cómo fue"
+
+msgid "A few minutes of the last meeting."
+msgstr "Unos minutos del último encuentro."
+
+msgid "Our store"
+msgstr "Nuestra tienda"
+
+msgid "What we make also helps to keep the doors open."
+msgstr "Lo que hacemos también ayuda a mantener las puertas abiertas."
+
+msgid "Light background"
+msgstr "Fondo claro"
+
+msgid "Dark background"
+msgstr "Fondo oscuro"
+
+msgid "Primary color background"
+msgstr "Fondo en el color principal"
+
+msgid "Background slides"
+msgstr "Fotos de fondo que se alternan"
+

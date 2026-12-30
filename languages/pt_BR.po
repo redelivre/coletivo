@@ -2744,6 +2744,59 @@ msgctxt "Template part name"
 msgid "Sidebar"
 msgstr "Barra lateral"
 
+msgctxt "Pattern title"
+msgid "Partners, with logos"
+msgstr "Parceiros, com logos"
+
+msgctxt "Pattern title"
+msgid "Social networks"
+msgstr "Redes sociais"
+
+msgctxt "Pattern title"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "Pattern title"
+msgid "Products of the store"
+msgstr "Produtos da loja"
+
+msgctxt "Pattern title"
+msgid "Hero with several photos"
+msgstr "Hero com várias fotos"
+
+msgid "Who is with us"
+msgstr "Quem está com a gente"
+
+msgid "Organizations that make this work possible."
+msgstr "Organizações que tornam este trabalho possível."
+
+msgid "Name of the partner"
+msgstr "Nome do parceiro"
+
+msgid "See how it was"
+msgstr "Veja como foi"
+
+msgid "A few minutes of the last meeting."
+msgstr "Alguns minutos do último encontro."
+
+msgid "Our store"
+msgstr "Nossa loja"
+
+msgid "What we make also helps to keep the doors open."
+msgstr "O que fazemos também ajuda a manter as portas abertas."
+
+msgid "Light background"
+msgstr "Fundo claro"
+
+msgid "Dark background"
+msgstr "Fundo escuro"
+
+msgid "Primary color background"
+msgstr "Fundo na cor principal"
+
+msgid "Background slides"
+msgstr "Fotos de fundo que se alternam"
+
 #~ msgid "Try looking in the monthly archives. %1$s"
 #~ msgstr "Tente procurar por arquivos mensais. %1$s"
 
